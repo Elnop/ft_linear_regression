@@ -1,5 +1,7 @@
 import { useId } from 'react';
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
+import { PredictErrors } from '@/features/dashboard/features/prediction/components/presenters/PredictErrors.tsx';
+import { PredictField } from '@/features/dashboard/features/prediction/components/presenters/PredictField.tsx';
+import { PredictOutput } from '@/features/dashboard/features/prediction/components/presenters/PredictOutput.tsx';
 import '@/features/dashboard/shared/features/panels/panels.css';
 import '@/features/dashboard/features/prediction/styles/prediction.css';
 
@@ -19,38 +21,9 @@ export function PredictPanel({ value, onChange, invalid, outOfRange, price }: Pr
       <label htmlFor={id} className="label">
         Prédire · kilométrage
       </label>
-      <div className="km-field" data-invalid={invalid}>
-        <input
-          id={id}
-          type="text"
-          inputMode="decimal"
-          autoComplete="off"
-          spellCheck={false}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          aria-invalid={invalid}
-          aria-describedby={invalid ? `${id}-error` : undefined}
-        />
-        <span aria-hidden="true" className="km-unit">
-          km
-        </span>
-      </div>
-      <div className="predict-output">
-        <span className="predict-formula">θ0 + θ1 × km</span>
-        <output htmlFor={id} className="predict-price" aria-live="polite">
-          {price === null ? '—' : `${formatNumber(price)} €`}
-        </output>
-      </div>
-      {invalid && (
-        <span id={`${id}-error`} className="predict-error" role="alert">
-          kilométrage invalide : un nombre positif, sans signe ni exposant
-        </span>
-      )}
-      {outOfRange && (
-        <span className="predict-error" role="status">
-          prix hors de l'échelle affichable pour ce kilométrage
-        </span>
-      )}
+      <PredictField id={id} value={value} onChange={onChange} invalid={invalid} />
+      <PredictOutput id={id} price={price} />
+      <PredictErrors id={id} invalid={invalid} outOfRange={outOfRange} />
     </div>
   );
 }

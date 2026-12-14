@@ -12,24 +12,6 @@
       "count": 1
     }
   },
-  "src/features/dashboard/features/prediction/components/orchestrators/WallMarkerContainer.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/prediction/components/presenters/PredictPanel.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/prediction/components/presenters/WallMarker.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/dashboard/features/regression-readout/components/presenters/CostPanel.tsx": {
     "component-roles/no-restricted-syntax": {
       "count": 3
