@@ -1,41 +1,61 @@
 import { chartTicks, formatTick } from '@/features/dashboard/features/views/lib/ticks.ts';
+import type {
+  AxisLayout,
+  Label,
+  Segment,
+} from '@/features/dashboard/features/views/types/AxisLayoutTypes.ts';
 import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 
 const BASELINE_SHIFT = 0.36;
 
-type Segment = { key: number; x1: number; y1: number; x2: number; y2: number };
-type Label = { key: number; text: string; x: number; y: number };
-
-export function axisLayout(chart: ChartMapping, fontSize: number, labelGap: number) {
-  const { area, domain } = chart;
-  const bottom = area.y + area.height;
-  const right = area.x + area.width;
-  const { kmTicks, priceTicks } = chartTicks(domain);
-  const priceGrid = priceTicks.map((price): Segment => ({
+function priceGridLines(chart: ChartMapping, priceTicks: number[], right: number): Segment[] {
+  return priceTicks.map((price) => ({
     key: price,
-    x1: area.x,
+    x1: chart.area.x,
     x2: right,
     y1: chart.y(price),
     y2: chart.y(price),
   }));
-  const kmGrid = kmTicks.map((km): Segment => ({
+}
+
+function kmGridLines(chart: ChartMapping, kmTicks: number[], bottom: number): Segment[] {
+  return kmTicks.map((km) => ({
     key: km,
     x1: chart.x(km),
     x2: chart.x(km),
-    y1: area.y,
+    y1: chart.area.y,
     y2: bottom,
   }));
-  const kmLabels = kmTicks.map((km): Label => ({
-    key: km,
-    text: formatTick(km),
-    x: chart.x(km),
-    y: bottom + labelGap + fontSize,
-  }));
-  const priceLabels = priceTicks.map((price): Label => ({
+}
+
+function kmTickLabels(chart: ChartMapping, kmTicks: number[], y: number): Label[] {
+  return kmTicks.map((km) => ({ key: km, text: formatTick(km), x: chart.x(km), y }));
+}
+
+function priceTickLabels(
+  chart: ChartMapping,
+  priceTicks: number[],
+  offsets: { labelGap: number; fontSize: number },
+): Label[] {
+  return priceTicks.map((price) => ({
     key: price,
     text: formatTick(price),
-    x: area.x - labelGap,
-    y: chart.y(price) + fontSize * BASELINE_SHIFT,
+    x: chart.area.x - offsets.labelGap,
+    y: chart.y(price) + offsets.fontSize * BASELINE_SHIFT,
   }));
-  return { bottom, right, priceGrid, kmGrid, kmLabels, priceLabels };
+}
+
+export function axisLayout(chart: ChartMapping, fontSize: number, labelGap: number): AxisLayout {
+  const { area } = chart;
+  const { kmTicks, priceTicks } = chartTicks(chart.domain);
+  const bottom = area.y + area.height;
+  const right = area.x + area.width;
+  return {
+    bottom,
+    right,
+    priceGrid: priceGridLines(chart, priceTicks, right),
+    kmGrid: kmGridLines(chart, kmTicks, bottom),
+    kmLabels: kmTickLabels(chart, kmTicks, bottom + labelGap + fontSize),
+    priceLabels: priceTickLabels(chart, priceTicks, { labelGap, fontSize }),
+  };
 }

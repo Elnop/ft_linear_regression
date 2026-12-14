@@ -12,61 +12,8 @@
       "count": 1
     }
   },
-  "src/features/dashboard/features/views/components/orchestrators/DatasetPanelContainer.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/views/components/orchestrators/PlainChartContainer.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/views/components/presenters/DatasetPanel.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "react/no-array-index-key": {
-      "count": 1
-    }
-  },
   "src/features/dashboard/features/views/components/presenters/PlainChart.tsx": {
-    "component-roles/no-restricted-syntax": {
-      "count": 1
-    },
-    "function-size/max-variables": {
-      "count": 1
-    },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/views/components/presenters/ViewToggles.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/views/components/presenters/WallAxes.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/views/lib/axisLayout.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/shared/features/formatting/formatNumber.ts": {
-    "function-size/max-variables": {
       "count": 1
     }
   },
