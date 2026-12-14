@@ -1,5 +1,6 @@
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
+import { thousands } from '@/features/docs/lib/thousands.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 
 const FIGURES = figures();
@@ -37,8 +38,8 @@ export const REGRESSION: DocStep[] = [
       <Formula>{`m = ${FIGURES.sampleCount}   exemples (lignes)
 n = 1    feature  (le km)
 
-x[1] = ${FIRST.km.toLocaleString('fr-FR')} km   y[1] = ${FIRST.price.toLocaleString('fr-FR')} €
-x[2] = ${SECOND.km.toLocaleString('fr-FR')} km   y[2] = ${SECOND.price.toLocaleString('fr-FR')} €
+x[1] = ${thousands(FIRST.km)} km   y[1] = ${thousands(FIRST.price)} €
+x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 …`}</Formula>
     ),
     children: (

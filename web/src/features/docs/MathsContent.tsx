@@ -1,5 +1,7 @@
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
+import { fixed } from '@/features/docs/lib/fixed.ts';
+import { thousands } from '@/features/docs/lib/thousands.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 
 const FIGURES = figures();
@@ -7,11 +9,11 @@ const FIGURES = figures();
 const SLOPE = FIGURES.descent.theta1;
 const INTERCEPT = Math.round(FIGURES.descent.theta0 / 100) * 100;
 const DROP = Math.round((-SLOPE * FIGURES.exampleMileage) / 10) * 10;
-const SLOPE_TEXT = SLOPE.toFixed(4).replace('-', '−');
-const INTERCEPT_TEXT = INTERCEPT.toLocaleString('fr-FR');
-const MILEAGE_TEXT = FIGURES.exampleMileage.toLocaleString('fr-FR');
-const DROP_TEXT = DROP.toLocaleString('fr-FR');
-const ESTIMATE_TEXT = (INTERCEPT - DROP).toLocaleString('fr-FR');
+const SLOPE_TEXT = fixed(SLOPE, 4).replace('-', '−');
+const INTERCEPT_TEXT = thousands(INTERCEPT);
+const MILEAGE_TEXT = thousands(FIGURES.exampleMileage);
+const DROP_TEXT = thousands(DROP);
+const ESTIMATE_TEXT = thousands(INTERCEPT - DROP);
 
 export const MATHS: DocStep[] = [
   {

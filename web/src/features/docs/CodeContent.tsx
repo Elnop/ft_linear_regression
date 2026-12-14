@@ -7,6 +7,7 @@ import trainSource from '@core/trainSteps.ts?raw';
 import { Code } from '@/features/docs/components/presenters/Code.tsx';
 import { pick } from '@/features/docs/lib/pick.ts';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
+import { fixed } from '@/features/docs/lib/fixed.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 
 const FIGURES = figures();
@@ -66,7 +67,7 @@ export const CODE: DocStep[] = [
         </p>
         <p>
           Le R² mesure la part de la variance des prix expliquée par la droite :{' '}
-          {FIGURES.r2.toFixed(3)} sur ce dataset. RMSE et MAE donnent l'erreur typique en euros.
+          {fixed(FIGURES.r2, 3)} sur ce dataset. RMSE et MAE donnent l'erreur typique en euros.
         </p>
       </>
     ),
