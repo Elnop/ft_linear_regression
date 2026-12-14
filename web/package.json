@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.test.json",
     "lint": "oxlint --type-aware src test oxlint.config.ts vite.config.ts vitest.config.ts vitest.setup.ts playwright.config.ts",
-    "deps": "depcruise '{src,test}/**/*.{ts,tsx}' --output-type err-long --ignore-known",
+    "deps": "depcruise '{src,test}/**/*.{ts,tsx}' --output-type err-long",
     "tree": "check-tree src",
     "check": "brutal-check",
     "test": "vitest run",
@@ -75,7 +75,6 @@
   },
   "check-exceptions": {
     "newRules": {
-      "dependency-cruiser unit-test-own-source": 6,
       "oxlint-suppressions max-lines-per-function": 54,
       "oxlint-suppressions component-roles/no-restricted-syntax": 26,
       "oxlint-suppressions function-size/max-variables": 43,

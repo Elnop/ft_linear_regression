@@ -1,16 +1,10 @@
+import { fakeLayer } from '@test-support/fakeLayer.ts';
 import { expect, test } from 'vitest';
-import { PaintLayer } from '@/features/graffiti/features/canvas/lib/PaintLayer.ts';
 import { Scheduler } from '@/features/graffiti/features/canvas/lib/Scheduler.ts';
+import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import type { Job } from '@/features/graffiti/shared/features/paint-engine/types/SprayTypes.ts';
 
-function layer() {
-  return new PaintLayer(
-    { color: '#ff2bd6', bounds: { x: 0, y: 0, width: 8, height: 8 } },
-    { at: () => 0.5 },
-  );
-}
-
-function job(owner: PaintLayer, seconds: number): Job & { elapsed: number } {
+function job(owner: Layer, seconds: number): Job & { elapsed: number } {
   return {
     layer: owner,
     position: { x: 0, y: 0 },
@@ -31,7 +25,7 @@ async function settled(promise: Promise<void>) {
 
 test('a job advances once per tick and settles when it ends', async () => {
   const scheduler = new Scheduler();
-  const running = job(layer(), 0.25);
+  const running = job(fakeLayer(), 0.25);
   const promise = scheduler.run(running);
   scheduler.advanceJobs(0.1);
   expect(running.elapsed).toBe(0.1);
@@ -43,8 +37,8 @@ test('a job advances once per tick and settles when it ends', async () => {
 
 test('the current job is the last one started', () => {
   const scheduler = new Scheduler();
-  const first = job(layer(), 1);
-  const second = job(layer(), 1);
+  const first = job(fakeLayer(), 1);
+  const second = job(fakeLayer(), 1);
   void scheduler.run(first);
   void scheduler.run(second);
   expect(scheduler.currentJob).toBe(second);
@@ -53,7 +47,7 @@ test('the current job is the last one started', () => {
 
 test('a tween eases to its target and settles', async () => {
   const scheduler = new Scheduler();
-  const target = layer();
+  const target = fakeLayer();
   target.opacity = 0;
   const promise = scheduler.fade(target, { opacity: 1, gray: 0.5 }, 0.4);
   expect(scheduler.advanceTweens(0.2)).toBe(true);
@@ -67,7 +61,7 @@ test('a tween eases to its target and settles', async () => {
 
 test('a new fade on the same layer settles the previous one', async () => {
   const scheduler = new Scheduler();
-  const target = layer();
+  const target = fakeLayer();
   const first = scheduler.fade(target, { opacity: 0, gray: 0 }, 1);
   void scheduler.fade(target, { opacity: 1, gray: 0 }, 1);
   expect(await settled(first)).toBe(true);
@@ -77,8 +71,8 @@ test('a new fade on the same layer settles the previous one', async () => {
 
 test('keepOnly drops the work of the other layers and settles it', async () => {
   const scheduler = new Scheduler();
-  const kept = layer();
-  const dropped = layer();
+  const kept = fakeLayer();
+  const dropped = fakeLayer();
   const keptJob = scheduler.run(job(kept, 1));
   const droppedJob = scheduler.run(job(dropped, 1));
   const droppedTween = scheduler.fade(dropped, { opacity: 0, gray: 0 }, 1);
