@@ -119,7 +119,7 @@ knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Pla
 | Composant | un presenter seul, par ses props et ses interactions | Vitest browser mode et `vitest-browser-react`, dans Chromium | `test/unit/…/SkipButton.test.tsx`, au chemin de `SkipButton.tsx` | `npm run test:component` |
 | E2e | un parcours dans le site buildé, servi par `vite preview` | `@playwright/test`, dans Chromium | `web/test/e2e/<sujet>.spec.ts` | `npm run e2e` |
 
-- Un test unitaire est dans `web/test/unit/`, au chemin de sa source sous `web/src/` (`src/shared/features/lib/x.ts` a son test dans `test/unit/shared/features/lib/x.test.ts`). L'extension choisit le type : `.test.ts` tourne dans Node, `.test.tsx` dans le navigateur.
+- Un test unitaire est dans `web/test/unit/`, au chemin de sa source sous `web/src/` (`src/shared/features/<concept>/lib/x.ts` a son test dans `test/unit/shared/features/<concept>/lib/x.test.ts`). L'extension choisit le type : `.test.ts` tourne dans Node, `.test.tsx` dans le navigateur.
 - On cherche un élément par son rôle et son nom accessible (`getByRole('button', { name: /PASSER/ })`), jamais par une classe CSS.
 - On attend avec une assertion qui réessaie (`expect.element(...)` en composant, les locators en e2e), jamais avec un `setTimeout`.
 - On ne teste en composant que les presenters, qui reçoivent tout par props. Les containers et les layouts lisent des stores : l'e2e les couvre.
@@ -128,7 +128,7 @@ knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Pla
 
 ## Tests
 
-Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui remet la taille de police de `<html>` à zéro après chaque test. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
+Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui efface après chaque test la taille de police posée sur `<html>`. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
 
 Chaque test unitaire du web est dans `web/test/unit/`, au chemin du fichier qu'il teste : le test de `src/…/Timeline.ts` est `test/unit/…/Timeline.test.ts`. Dans le web, `npm run test:unit` ne lance que ces tests. `npm run test:watch` relance les tests unitaires et de composant à chaque modification (il ouvre donc aussi Chromium). `npm run coverage` mesure la couverture, sans seuil.
 

@@ -79,9 +79,9 @@ Restent en `px`, parce qu'ils doivent garder la même épaisseur quel que soit l
 - les ombres et les flous (`box-shadow`, `blur`, `backdrop-filter`) ;
 - le scotch (`.tape`) et la technique `.sr-only` (1 px).
 
-On ne pose jamais `font-size` sur `<html>`. Les media queries résolvent leurs `em` avec la taille de police initiale du navigateur, et `readRem()` lit la taille de la racine : les deux ne sont égaux que si rien ne touche à `html`. `web/test/unit/shared/scene/configs/SceneConfig.test.ts` échoue si une feuille de style pose `font-size` ou `font` sur `html` ou `:root`.
+On ne pose jamais `font-size` sur `<html>`. Les media queries résolvent leurs `em` avec la taille de police initiale du navigateur, et `readRem()` lit la taille de la racine : les deux ne sont égaux que si rien ne touche à `html`. `web/test/unit/shared/features/scene/configs/SceneConfig.test.ts` échoue si une feuille de style pose `font-size` ou `font` sur `html` ou `:root`.
 
-Deux tests dans `web/test/unit/shared/type-scale/TypeScaleConfig.test.ts` gardent la règle :
+Deux tests dans `web/test/unit/shared/features/type-scale/TypeScaleConfig.test.ts` gardent la règle :
 
 - aucune feuille de style ne donne une taille de texte en `px` ou en `vw` nu ;
 - aucun composant de `web/src/features/dashboard` ou `web/src/features/docs` n'écrit une taille de police en dur (`fontSize={12}`, `fontSize="12"`).

@@ -30,7 +30,7 @@
   "docLinks": {
     "pathPrefixes": [
       "web/src/",
-      "web/test/e2e/",
+      "web/test/",
       "core/",
       "cli/",
       "docs/",
