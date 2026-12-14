@@ -1,5 +1,5 @@
-import { CLI, TREE } from '@/features/docs/content/ProjectCardsContent.ts';
-import { REPOSITORY } from '@/features/docs/content/SourcesContent.ts';
+import { CLI, TREE } from '@/features/docs/ProjectCardsContent.ts';
+import { REPOSITORY } from '@/features/docs/SourcesContent.ts';
 import '@/features/docs/styles/cards.css';
 import '@/features/docs/styles/code.css';
 

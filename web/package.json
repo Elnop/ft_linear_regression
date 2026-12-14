@@ -75,7 +75,6 @@
   },
   "check-exceptions": {
     "newRules": {
-      "check-tree not-a-kind-folder": 1,
       "dependency-cruiser unit-test-own-source": 6,
       "oxlint-suppressions max-lines-per-function": 54,
       "oxlint-suppressions component-roles/no-restricted-syntax": 26,

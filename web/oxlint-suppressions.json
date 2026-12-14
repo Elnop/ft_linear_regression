@@ -148,22 +148,22 @@
       "count": 1
     }
   },
-  "src/features/docs/content/CodeContent.tsx": {
+  "src/features/docs/CodeContent.tsx": {
     "component-roles/no-restricted-syntax": {
       "count": 1
     }
   },
-  "src/features/docs/content/theory/MathsContent.tsx": {
+  "src/features/docs/MathsContent.tsx": {
     "component-roles/no-restricted-syntax": {
       "count": 5
     }
   },
-  "src/features/docs/content/theory/ProjectContent.tsx": {
+  "src/features/docs/ProjectContent.tsx": {
     "component-roles/no-restricted-syntax": {
       "count": 8
     }
   },
-  "src/features/docs/content/theory/RegressionContent.tsx": {
+  "src/features/docs/RegressionContent.tsx": {
     "component-roles/no-restricted-syntax": {
       "count": 4
     }

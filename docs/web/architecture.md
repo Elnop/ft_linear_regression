@@ -97,7 +97,7 @@ Chaque niveau range ses fichiers dans les mêmes dossiers :
 | `types/` | types exportés, un `XTypes.ts` par domaine |
 | `configs/` | constantes exportées, un `XConfig.ts` par domaine |
 | `styles/` | CSS |
-| `content/` | textes de la documentation, un `XContent.ts` par sujet (seulement dans `docs/`) |
+| `XContent.ts` | textes de la documentation, un `XContent.ts` par sujet, à la racine de la feature (seulement dans `docs/`) |
 
 Un dossier de catégorie qui ne contient qu'un fichier disparaît et le fichier remonte d'un niveau. `check-tree` le vérifie, et refuse aussi deux CSS dans un même dossier sans `styles/`, et un CSS posé à côté d'un dossier `styles/`.
 
