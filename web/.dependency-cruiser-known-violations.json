@@ -29,20 +29,6 @@
   },
   {
     "type": "dependency",
-    "from": "test/unit/features/graffiti/features/canvas/lib/PaintLayer.test.ts",
-    "to": "src/features/graffiti/shared/features/paint-engine/lib/stepFlow.ts",
-    "unresolvedTo": "@/features/graffiti/shared/features/paint-engine/lib/stepFlow.ts",
-    "dependencyTypes": [
-      "undetermined",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "unit-test-own-source"
-    }
-  },
-  {
-    "type": "dependency",
     "from": "test/unit/features/graffiti/features/canvas/lib/Scheduler.test.ts",
     "to": "src/features/graffiti/features/canvas/lib/PaintLayer.ts",
     "unresolvedTo": "@/features/graffiti/features/canvas/lib/PaintLayer.ts",
