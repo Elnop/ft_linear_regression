@@ -12,19 +12,6 @@
       "count": 1
     }
   },
-  "src/features/dashboard/features/training/components/orchestrators/ControlBarContainer.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/training/components/presenters/ControlBar.tsx": {
-    "component-roles/no-restricted-syntax": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/dashboard/features/views/components/orchestrators/DatasetPanelContainer.tsx": {
     "function-size/max-variables": {
       "count": 1
