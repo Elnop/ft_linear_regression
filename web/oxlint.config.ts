@@ -1,9 +1,12 @@
 import { reactViteConfig } from '@brutalway/oxlint-config-react-vite';
+import { testingConfig } from '@brutalway/oxlint-config-testing';
+import { typescriptConfig } from '@brutalway/oxlint-config-typescript';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  extends: [reactViteConfig],
+  extends: [typescriptConfig(), reactViteConfig, testingConfig],
   ignorePatterns: ['dist'],
+  overrides: [{ files: ['*.config.ts'], rules: { 'no-restricted-imports': 'off' } }],
   rules: {
     'no-restricted-imports': [
       'error',
@@ -11,8 +14,7 @@ export default defineConfig({
         patterns: [
           {
             regex: '^\\.\\.?/',
-            message:
-              'Relative imports are not allowed: import through an alias (@/, @core/, @test-support/, @test-e2e/).',
+            message: 'No relative imports: use an alias (@/, @core/, @test-support/, @test-e2e/).',
           },
         ],
       },

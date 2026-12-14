@@ -16,6 +16,7 @@
     "../core",
     "vite.config.ts",
     "vitest.config.ts",
+    "vitest.setup.ts",
     "oxlint.config.ts",
     "playwright.config.ts"
   ],
