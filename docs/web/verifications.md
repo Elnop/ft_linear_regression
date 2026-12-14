@@ -6,12 +6,14 @@ Tout ce qui suit tourne en local et dans la CI. Les tests de composant et `npm r
 
 | Commande (à la racine) | Ce qu'elle lance |
 |---|---|
-| `npm run check` | `brutal-check` (`@brutalway/check`) lance en parallèle les contrôles du web et nomme ceux qui échouent : Prettier `--check` (sauf le Markdown), `tsc` sur le code de prod (`web/tsconfig.app.json`) puis sur les tests et l'e2e (`web/tsconfig.test.json`), Oxlint sur `src/` et `test/`, stylelint (une couleur est un token de `globals.css`), dependency-cruiser sur `src/` et `test/`, `check-tree` sur `web/src/`, jscpd (aucun doublon), knip et `check-exceptions` |
+| `npm run check` | `brutal-check` (`@brutalway/check`) lance en parallèle les contrôles du web et nomme ceux qui échouent : Prettier `--check` (sauf le Markdown), `tsc` sur le code de prod (`web/tsconfig.app.json`) puis sur les tests et l'e2e (`web/tsconfig.test.json`), Oxlint sur `src/`, `test/` et les fichiers de config, stylelint (une couleur est un token de `globals.css`), dependency-cruiser sur `src/` et `test/`, `check-tree` sur `web/src/`, jscpd (aucun doublon), knip (le projet, puis `knip --production` pour le code de prod seul), `check-exceptions`, et trois contrôles du dépôt lancés depuis la racine : `check-repo` (versions exactes), `check-doc-length`, `check-doc-sources` et `check-doc-links` (les docs), `check-secrets` (aucun secret) |
 | `npm run format -w web` | Prettier en écriture sur `web/` (guillemets simples, virgules finales, 100 colonnes, config `@brutalway/prettier-config` déclarée dans `web/package.json`) |
 | `npm test` | les tests du web (Vitest) : unitaires dans Node, composants dans Chromium |
 | `npm run e2e` | build du web, puis les tests de `web/test/e2e/` avec Playwright, dans Chromium headless contre `vite preview` |
 
 `npm run check` contient déjà tout le typecheck, et `npm run build` ne lance plus que `vite build`. Le workflow [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) tourne sur chaque pull request avec les mêmes deux jobs que [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml), qui lui a deux jobs en parallèle : `build` installe Chromium headless pour les tests de composant, puis lance `npm run check` (le clone complet, `fetch-depth: 0`, sert à `check-exceptions` qui compare à la branche d'origine), `npm test` et le build, `e2e` installe Chromium headless et lance `npm run e2e`. Chaque vérification ne tourne qu'une fois, et le déploiement attend les deux jobs. Les actions utilisées (`checkout@v7`, `setup-node@v7`, `upload-pages-artifact@v5`, `deploy-pages@v5`) tournent sur Node 24, le projet est testé sur Node 26.
+
+Les trois contrôles du dépôt tournent à la racine (`cd ..` dans les scripts `docs`, `repo` et `secrets` de `web/package.json`) pour lire `docs/`, `AGENTS.md` et les `package.json` du dépôt. `check-doc-length` refuse un Markdown de plus de 300 lignes, `check-doc-sources` liste les fichiers modifiés qu'une doc cite alors que la doc n'a pas changé (il n'échoue jamais : la liste est à relire avant de livrer), `check-doc-links` refuse un lien relatif, une ancre ou un chemin cité en code (préfixes de `docLinks.pathPrefixes` dans le `package.json` racine) qui n'existe pas, et un lien `http` mort. `check-secrets` lance gitleaks, qu'il télécharge une fois dans le cache de l'utilisateur.
 
 Les violations déjà présentes quand une règle est arrivée sont écrites dans `web/oxlint-suppressions.json`, `web/.check-tree-known-violations.json`, `web/.dependency-cruiser-known-violations.json`. `check-exceptions` compare ces listes à la branche d'origine : une branche peut les raccourcir, jamais les allonger. Une règle nouvelle part de 0, sauf si son total de départ est écrit sous `check-exceptions.newRules` dans le `package.json`.
 
@@ -25,10 +27,14 @@ Les configs Oxlint et les plugins viennent de paquets npm publiés depuis [bruta
 
 | Où | Paquet | Contenu |
 |---|---|---|
-| `web/` | `@brutalway/oxlint-config-react-vite` | étend `@brutalway/oxlint-config-react` (hooks, props des composants), `@brutalway/oxlint-config-zustand` (stores et selectors), qui étendent tous les deux la base TypeScript, et `@brutalway/oxlint-config-vitest` (tests), et ajoute les réglages Vite |
+| `web/` | `@brutalway/oxlint-config-typescript` | la base TypeScript, en premier dans `extends` avec `typescriptConfig()` : largeur de ligne (100), taille des fonctions, placement des exports, noms de fichiers |
+| `web/` | `@brutalway/oxlint-config-react-vite` | étend `@brutalway/oxlint-config-react` (hooks, props des composants) et `@brutalway/oxlint-config-zustand` (stores et selectors), et ajoute les réglages Vite |
+| `web/` | `@brutalway/oxlint-config-testing` | les tests : un double d'un module de `src/` est typé contre sa source, un `vi.mock` vers `src/` prend un double, jamais un automock ni `importActual` |
 | `web/` | `@brutalway/check-tree` | binaire `check-tree` |
 
-Le `oxlint.config.ts` du web étend le preset (qui étend la base `@brutalway/oxlint-config-typescript`) et ne garde que le message de la règle des imports, qui cite les alias du projet.
+Le `oxlint.config.ts` du web étend `typescriptConfig()`, le preset React et Vite, puis la config des tests, comme le template Vite de brutalway. Il garde le message de la règle des imports, qui cite les alias du projet, et coupe cette règle dans les `*.config.ts`, qui importent leurs voisins par chemin relatif. `npm run lint` couvre aussi `oxlint.config.ts`, `vite.config.ts`, `vitest.config.ts`, `vitest.setup.ts` et `playwright.config.ts`.
+
+La largeur de ligne est une règle (`line-width`, 100 colonnes) et pas seulement un réglage de Prettier : une chaîne, une étiquette ARIA ou un chemin SVG trop long est coupé à la main (un tableau joint par `join(' ')`, ou une constante). Prettier ne coupe pas un texte JSX suivi de `{' '}` en bout de ligne, ce qui peut le faire dépasser : on déplace alors les mots. Une classe ne se type pas par un `XTypes.ts` qui l'importerait (voir [architecture.md](architecture.md#le-moteur)) : on décrit sa forme par un type de ce fichier et la classe l'implémente.
 
 Oxlint applique les catégories `correctness` et `suspicious`, plus des règles TypeScript typées (promesses non attendues, assertions de type inutiles, imports de types). Dans le web, il refuse aussi tout import relatif : on importe par `@/`, `@core/` ou `@dataset` (et `@test-support/` ou `@test-e2e/` dans les tests), même entre voisins. Dans `web/test/e2e/`, l'alias `@test-e2e/` (déclaré dans `web/tsconfig.test.json`, que Playwright lit) remplace `./`.
 
@@ -61,7 +67,7 @@ Les paquets imposent aussi un style commun, essayé ici avant d'être publié :
 - `typescript/switch-exhaustiveness-check` : un `switch` sur une union couvre tous les cas ;
 - `@brutalway/oxlint-config-vitest` : `it()` dans un `describe`, `test()` en dehors, mocks typés (`vi.fn<() => void>()`), `toThrow` avec le message attendu.
 
-Une config est de la donnée : `check-file/filename-blocklist` refuse un `XConfig.tsx`, et son JSX va dans un composant (les dessins des autocollants sont des presenters, `ArtsConfig.ts` ne garde que leurs dimensions et le composant à afficher). Un `XContent.tsx` reste accepté, la doc y est écrite en JSX.
+Une config est de la donnée : `check-file/filename-blocklist` refuse un `XConfig.tsx`, et son JSX va dans un composant (les dessins des autocollants sont des presenters, `ArtsConfig.ts` ne garde que leur nom et leurs dimensions, et `Sticker` choisit le presenter). Un `XContent.tsx` reste accepté, la doc y est écrite en JSX.
 
 Une deuxième série, essayée ici puis publiée (base TypeScript 0.3.0), impose une seule écriture pour chaque chose :
 
@@ -83,20 +89,23 @@ Les règles sur `interface` (base TypeScript) et sur les selectors (`@brutalway/
 
 ## Sens des dépendances
 
-dependency-cruiser vérifie le sens des dépendances. Les règles viennent de `@brutalway/dependency-cruiser-config`, et `web/.dependency-cruiser.cjs` n'ajoute que les options du parser (`swc`, parce que dependency-cruiser 18 ne lit pas TypeScript 7) :
+dependency-cruiser vérifie le sens des dépendances. Les règles viennent de `@brutalway/dependency-cruiser-config`, et `web/.dependency-cruiser.cjs` n'ajoute que les options du parser (`swc`, parce que dependency-cruiser 18 ne lit pas TypeScript 7 : il le dit en avertissement à chaque lancement). Depuis `@brutalway/dependency-cruiser-config` 0.18, un `import type` compte comme une dépendance partout, et `tsPreCompilationDeps` n'est plus coupé :
 
 - une couche n'importe que les couches en dessous d'elle : `web/src/shared/` ne connaît ni les features ni `web/src/app/`, et une feature ne remonte jamais vers `web/src/app/` ;
-- une feature n'importe jamais une autre feature (`no-cross-feature`), et une shared feature n'importe pas une autre shared feature (`no-cross-shared-feature`) ;
-- une sous-feature (`features/<x>/features/<y>/`) n'importe ni ses voisines ni la racine de sa feature, seulement le `shared/` de sa feature, et ce `shared/` ne connaît aucune sous-feature ;
+- une feature n'importe jamais une autre feature (`no-cross-feature`), et un concept partagé (`shared/features/<x>/`) n'importe pas un autre concept partagé (`no-cross-shared`) ;
+- une sous-feature (`features/<x>/features/<y>/`) n'importe ni ses voisines (`no-cross-sub-feature`) ni la racine de sa feature, seulement le `shared/features/` de sa feature, et ce `shared/features/` ne connaît aucune sous-feature (`no-cross-sub-shared`) ;
+- le `shared/` d'une feature est privé : `src/app/` importe l'orchestrateur de la feature, jamais son `shared/` (`feature-shared-private`) ;
+- un fichier `XConfig.ts`, `XTypes.ts`, `XKeys.ts` ou `XError.ts` est une valeur : il n'importe que des types, d'autres valeurs et du JSON, pas un fichier avec de la logique (`value-kinds-are-leaves`), pour que n'importe quel test puisse l'importer ;
+- un test unitaire n'importe à l'exécution que sa source et des valeurs (`unit-test-own-source`) : ce dont il a besoin d'autre est un double typé dans `web/test/support/` (voir `fakeEngine`), ou une valeur ;
 - un presenter n'importe aucun store ni aucun hook d'état, et un store vit à la racine ou dans le `stores/` de son niveau ;
 - aucun cycle d'imports ;
-- le code de prod n'importe jamais un fichier de test (`no-prod-to-tests`) ni une devDependency (`not-to-dev-dep`). Les imports de types ne comptent pas.
+- le code de prod n'importe jamais un fichier de test (`no-prod-to-tests`) ni une devDependency (`not-to-dev-dep`).
 
 `core/` tourne aussi dans le navigateur : il n'importe ni paquet, ni module `node:`, ni `cli/`, ni `web/`. Aucune règle ne le vérifie depuis que `core/` n'a plus de lint : le build du web échoue si `core/` importe un module Node.
 
-`check-tree` (paquet `@brutalway/check-tree`) refuse un dossier vide et un dossier de catégorie (`components`, `lib`, `types`...) qui ne contient qu'un fichier. Les fichiers `*.test.ts` et `*.test.tsx` ne comptent pas comme des fichiers du dossier : un test vit dans `web/test/unit/`, au chemin de sa source. Il refuse aussi deux CSS dans un dossier qui n'est pas `styles/`, et un CSS à côté d'un dossier `styles/`. Depuis la 0.2.0, il applique la même règle aux hooks (`useX.ts`), aux types (`xTypes.ts`), aux configs (`xConfig.ts`), aux stores (`xStore.ts`) et aux fichiers de `lib/` (les autres `.ts`, sauf `xContent.ts`) : un seul reste à la racine de son dossier, à partir de deux ils vont dans `hooks/`, `types/`, `configs/`, `stores/` ou `lib/`. Les composants suivent la même règle avec `components/` (un `.tsx` en PascalCase, sauf `XContent`), puis, à l'intérieur de `components/`, avec `orchestrators/` (`XContainer`, `XLayout`, `XPage`) et `presenters/` (les autres). Le nommage est celui de la règle `presenters-are-pure`. C'est pour ça que les deux hooks de la doc sont dans `web/src/features/docs/hooks/`. Un autre projet remplace la liste des dossiers de catégorie avec `--categories app,server,lib`.
+`check-tree` (paquet `@brutalway/check-tree`) vérifie l'arborescence en domaines : un `shared/` ne contient que `features/` (et `domains/`), un fichier utilisé par une seule feature remonte dans cette feature avec son test, et un concept partagé dont les fichiers forment deux groupes qui ne s'importent pas est coupé en deux concepts (c'est pourquoi `random` et `pixel-ratio` sont à côté de `paint-engine`). Il refuse aussi un dossier vide et un dossier de catégorie (`components`, `lib`, `types`...) qui ne contient qu'un fichier. Les fichiers `*.test.ts` et `*.test.tsx` ne comptent pas comme des fichiers du dossier : un test vit dans `web/test/unit/`, au chemin de sa source. Il refuse aussi deux CSS dans un dossier qui n'est pas `styles/`, et un CSS à côté d'un dossier `styles/`. Depuis la 0.2.0, il applique la même règle aux hooks (`useX.ts`), aux types (`xTypes.ts`), aux configs (`xConfig.ts`), aux stores (`xStore.ts`) et aux fichiers de `lib/` (les autres `.ts`, sauf `xContent.ts`) : un seul reste à la racine de son dossier, à partir de deux ils vont dans `hooks/`, `types/`, `configs/`, `stores/` ou `lib/`. Les composants suivent la même règle avec `components/` (un `.tsx` en PascalCase, sauf `XContent`), puis, à l'intérieur de `components/`, avec `orchestrators/` (`XContainer`, `XLayout`, `XPage`) et `presenters/` (les autres). Le nommage est celui de la règle `presenters-are-pure`. C'est pour ça que les deux hooks de la doc sont dans `web/src/features/docs/hooks/`. Un autre projet remplace la liste des dossiers de catégorie avec `--categories app,server,lib`.
 
-knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Playwright pour trouver les points d'entrée. Il refuse un export que personne n'importe, même si son propre fichier l'utilise, un fichier que rien n'importe, une dépendance inutilisée et un paquet importé sans être déclaré. Un import depuis un test compte. `@swc/core` est ignoré dans `web/` parce que dependency-cruiser le charge par son nom (`parser: 'swc'`), que knip ne voit pas.
+knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Playwright pour trouver les points d'entrée. Il tourne deux fois : sur tout le projet, puis avec `--production`, où seuls les fichiers de `src/` comptent (le `project` de `knip.json` marque `src/` par `!`). Il refuse un export que personne n'importe, même si son propre fichier l'utilise, un fichier que rien n'importe, une dépendance inutilisée et un paquet importé sans être déclaré. Un import depuis un test compte. `@swc/core` est ignoré dans `web/` parce que dependency-cruiser le charge par son nom (`parser: 'swc'`), que knip ne voit pas.
 
 `eslint-plugin-project-structure` a été essayé à la place des règles de placement : il se charge dans Oxlint mais vérifie le nom des types plutôt que l'annotation des props, ne sait pas exprimer « un seul export, même nom que le fichier », et ajoute ESLint et TypeScript 6 aux dépendances.
 
@@ -110,7 +119,7 @@ knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Pla
 | Composant | un presenter seul, par ses props et ses interactions | Vitest browser mode et `vitest-browser-react`, dans Chromium | `test/unit/…/SkipButton.test.tsx`, au chemin de `SkipButton.tsx` | `npm run test:component` |
 | E2e | un parcours dans le site buildé, servi par `vite preview` | `@playwright/test`, dans Chromium | `web/test/e2e/<sujet>.spec.ts` | `npm run e2e` |
 
-- Un test unitaire est dans `web/test/unit/`, au chemin de sa source sous `web/src/` (`src/shared/lib/x.ts` a son test dans `test/unit/shared/lib/x.test.ts`). L'extension choisit le type : `.test.ts` tourne dans Node, `.test.tsx` dans le navigateur.
+- Un test unitaire est dans `web/test/unit/`, au chemin de sa source sous `web/src/` (`src/shared/features/lib/x.ts` a son test dans `test/unit/shared/features/lib/x.test.ts`). L'extension choisit le type : `.test.ts` tourne dans Node, `.test.tsx` dans le navigateur.
 - On cherche un élément par son rôle et son nom accessible (`getByRole('button', { name: /PASSER/ })`), jamais par une classe CSS.
 - On attend avec une assertion qui réessaie (`expect.element(...)` en composant, les locators en e2e), jamais avec un `setTimeout`.
 - On ne teste en composant que les presenters, qui reçoivent tout par props. Les containers et les layouts lisent des stores : l'e2e les couvre.
@@ -119,7 +128,7 @@ knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Pla
 
 ## Tests
 
-Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset`. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
+Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui remet la taille de police de `<html>` à zéro après chaque test. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
 
 Chaque test unitaire du web est dans `web/test/unit/`, au chemin du fichier qu'il teste : le test de `src/…/Timeline.ts` est `test/unit/…/Timeline.test.ts`. Dans le web, `npm run test:unit` ne lance que ces tests. `npm run test:watch` relance les tests unitaires et de composant à chaque modification (il ouvre donc aussi Chromium). `npm run coverage` mesure la couverture, sans seuil.
 
