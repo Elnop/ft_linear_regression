@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
-import type { TABS } from '@/features/docs/configs/TabsConfig.ts';
+import type { TABS } from '@/features/docs/TabsConfig.ts';
 
 export type DocStep = {
   section: string;

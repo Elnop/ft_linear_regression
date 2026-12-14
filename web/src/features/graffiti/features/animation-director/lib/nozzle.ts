@@ -1,18 +1,18 @@
-import { smoothstep } from '@/features/graffiti/shared/paint-engine/lib/smoothstep.ts';
-import type { PaintLayer } from '@/features/graffiti/shared/paint-engine/lib/PaintLayer.ts';
+import { smoothstep } from '@/features/graffiti/shared/features/random/lib/smoothstep.ts';
+import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import {
   gaussian,
   mulberry32,
   noise1D,
   randomSeed,
-} from '@/features/graffiti/shared/paint-engine/lib/random.ts';
-import type { Vec2 } from '@/shared/scene/types/GeometryTypes.ts';
-import type { Job } from '@/features/graffiti/shared/paint-engine/types/SprayTypes.ts';
+} from '@/features/graffiti/shared/features/random/lib/random.ts';
+import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
+import type { Job } from '@/features/graffiti/shared/features/paint-engine/types/SprayTypes.ts';
 import type {
   SprayDotOptions,
   SprayPathOptions,
 } from '@/features/graffiti/features/animation-director/types/NozzleTypes.ts';
-import type { RandomGenerator } from '@/features/graffiti/shared/paint-engine/types/RandomTypes.ts';
+import type { RandomGenerator } from '@/features/graffiti/shared/features/random/RandomTypes.ts';
 import {
   DOT_DEFAULTS,
   NOMINAL_SPEED,
@@ -25,14 +25,14 @@ const MIST_CLUMPS = 0.12;
 const SPLATS_PER_SECOND = 2.2;
 const MIST_PER_MASS = 255 / 1.6;
 
-function droplet(layer: PaintLayer, random: RandomGenerator, x: number, y: number): void {
+function droplet(layer: Layer, random: RandomGenerator, x: number, y: number): void {
   const big = random() < 0.07;
   const radius = big ? 0.8 + random() * 0.8 : 0.3 + random() * 0.45;
   layer.depositMist(x, y, big ? 140 + random() * 115 : 40 + random() * 80, radius);
 }
 
 function spray(
-  layer: PaintLayer,
+  layer: Layer,
   random: RandomGenerator,
   x: number,
   y: number,
@@ -114,7 +114,7 @@ function samplePath(points: Vec2[]): SampledPath {
   };
 }
 
-export function pathJob(layer: PaintLayer, points: Vec2[], options: SprayPathOptions): Job {
+export function pathJob(layer: Layer, points: Vec2[], options: SprayPathOptions): Job {
   const random = mulberry32(options.seed ?? randomSeed());
   const path = samplePath(points);
   const length = path.length;
@@ -200,7 +200,7 @@ export function pathJob(layer: PaintLayer, points: Vec2[], options: SprayPathOpt
   };
 }
 
-export function moveJob(layer: PaintLayer, points: Vec2[], speed: number): Job {
+export function moveJob(layer: Layer, points: Vec2[], speed: number): Job {
   const path = samplePath(points);
   const position = { ...points[0] };
   let travelled = 0;
@@ -217,7 +217,7 @@ export function moveJob(layer: PaintLayer, points: Vec2[], speed: number): Job {
   };
 }
 
-export function dotJob(layer: PaintLayer, center: Vec2, options: SprayDotOptions): Job {
+export function dotJob(layer: Layer, center: Vec2, options: SprayDotOptions): Job {
   const random = mulberry32(options.seed ?? randomSeed());
   const duration = (options.duration ?? DOT_DEFAULTS.duration) / 1000;
   const sigma = (options.width ?? DOT_DEFAULTS.width) / DOT_DEFAULTS.sigmaDivisor;

@@ -1,7 +1,9 @@
 import { DescentFigure } from '@/features/docs/components/presenters/DescentFigure.tsx';
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { FIGURES } from '@/features/docs/configs/DocFiguresConfig.ts';
+import { figures } from '@/features/docs/lib/figures.ts';
+
+const FIGURES = figures();
 
 export const DESCENT: DocStep[] = [
   {
@@ -56,7 +58,9 @@ pente > 0  →  θ − (positif)  →  θ diminue`}</Formula>
 
 sur ce dataset (km normalisés) :
 α = ${String(FIGURES.learningRate).padEnd(5)}→  converge
-α = ${String(FIGURES.divergentLearningRate).padEnd(5)}→  diverge à l'itération ${FIGURES.divergenceIteration}`}</Formula>
+α = ${String(FIGURES.divergentLearningRate).padEnd(5)}→  diverge à l'itération ${
+        FIGURES.divergenceIteration
+      }`}</Formula>
     ),
     children: (
       <>

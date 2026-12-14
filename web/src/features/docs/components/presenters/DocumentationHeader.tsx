@@ -1,5 +1,7 @@
-import { FIGURES } from '@/features/docs/configs/DocFiguresConfig.ts';
+import { figures } from '@/features/docs/lib/figures.ts';
 import '@/features/docs/styles/page.css';
+
+const FIGURES = figures();
 
 export function DocumentationHeader() {
   return (

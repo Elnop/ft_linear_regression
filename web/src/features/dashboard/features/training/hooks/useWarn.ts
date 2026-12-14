@@ -1,4 +1,4 @@
-import { useRegression } from '@/features/dashboard/shared/dashboard-state/hooks/useRegression.ts';
+import { useRegression } from '@/features/dashboard/shared/features/dashboard-state/hooks/useRegression.ts';
 import { useTrainingOptions } from '@/features/dashboard/features/training/hooks/useTrainingOptions.ts';
 
 export function useWarn(): boolean {

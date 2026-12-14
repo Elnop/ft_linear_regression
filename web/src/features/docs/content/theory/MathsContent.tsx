@@ -1,10 +1,17 @@
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { FIGURES } from '@/features/docs/configs/DocFiguresConfig.ts';
+import { figures } from '@/features/docs/lib/figures.ts';
+
+const FIGURES = figures();
 
 const SLOPE = FIGURES.descent.theta1;
 const INTERCEPT = Math.round(FIGURES.descent.theta0 / 100) * 100;
 const DROP = Math.round((-SLOPE * FIGURES.exampleMileage) / 10) * 10;
+const SLOPE_TEXT = SLOPE.toFixed(4).replace('-', '−');
+const INTERCEPT_TEXT = INTERCEPT.toLocaleString('fr-FR');
+const MILEAGE_TEXT = FIGURES.exampleMileage.toLocaleString('fr-FR');
+const DROP_TEXT = DROP.toLocaleString('fr-FR');
+const ESTIMATE_TEXT = (INTERCEPT - DROP).toLocaleString('fr-FR');
 
 export const MATHS: DocStep[] = [
   {
@@ -48,8 +55,8 @@ J   la fonction coût`}</Formula>
 a   pente : variation de f quand x avance de 1
 b   ordonnée à l'origine : f(0)
 
-ici   a = θ1 ≈ ${SLOPE.toFixed(4).replace('-', '−')} €/km    b = θ0 ≈ ${INTERCEPT.toLocaleString('fr-FR')} €
-f(${FIGURES.exampleMileage.toLocaleString('fr-FR')}) ≈ ${INTERCEPT.toLocaleString('fr-FR')} − ${DROP.toLocaleString('fr-FR')} = ${(INTERCEPT - DROP).toLocaleString('fr-FR')} €`}</Formula>
+ici   a = θ1 ≈ ${SLOPE_TEXT} €/km    b = θ0 ≈ ${INTERCEPT_TEXT} €
+f(${MILEAGE_TEXT}) ≈ ${INTERCEPT_TEXT} − ${DROP_TEXT} = ${ESTIMATE_TEXT} €`}</Formula>
     ),
     children: (
       <>
@@ -84,8 +91,8 @@ for (let i = 1; i <= m; i++) s += u[i];`}</Formula>
           l'indice <code>i</code> du premier au dernier exemple et on additionne tous les termes.
         </p>
         <p>
-          En code, c'est une simple boucle <code>for</code> qui accumule. Diviser par <code>m</code>{' '}
-          une somme donne une moyenne.
+          En code, c'est une simple boucle <code>for</code> qui accumule. Diviser une somme par{' '}
+          <code>m</code> donne une moyenne.
         </p>
       </>
     ),
@@ -160,8 +167,8 @@ u = θ0 + θ1 · x − y
       <>
         <p>
           Une fonction composée applique une fonction au résultat d'une autre, comme le carré d'une
-          erreur. Sa dérivée est la dérivée de l'extérieur multipliée par celle de l'intérieur : la{' '}
-          <strong>règle de la chaîne</strong>.
+          erreur. Sa dérivée est la dérivée de l'extérieur multipliée par celle de l'intérieur :
+          c'est la <strong>règle de la chaîne</strong>.
         </p>
         <p>
           C'est elle qui donne les formules du sujet : l'erreur au carré se dérive en{' '}

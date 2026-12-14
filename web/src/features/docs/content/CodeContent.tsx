@@ -7,7 +7,9 @@ import trainSource from '@core/trainSteps.ts?raw';
 import { Code } from '@/features/docs/components/presenters/Code.tsx';
 import { pick } from '@/features/docs/lib/pick.ts';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { FIGURES } from '@/features/docs/configs/DocFiguresConfig.ts';
+import { figures } from '@/features/docs/lib/figures.ts';
+
+const FIGURES = figures();
 
 export const CODE: DocStep[] = [
   {
@@ -51,7 +53,9 @@ export const CODE: DocStep[] = [
     title: 'Coût et précision',
     aside: (
       <Code
-        code={`${pick(metricsSource, 'sumOfSquaredErrors')}\n\n${pick(metricsSource, 'cost')}\n\n${pick(metricsSource, 'r2')}`}
+        code={['sumOfSquaredErrors', 'cost', 'r2']
+          .map((name) => pick(metricsSource, name))
+          .join('\n\n')}
       />
     ),
     children: (
@@ -91,7 +95,9 @@ export const CODE: DocStep[] = [
     title: 'Normaliser le kilométrage',
     aside: (
       <Code
-        code={`${pick(normalizeSource, 'normalizeSamples')}\n\n${pick(normalizeSource, 'denormalizeThetas')}`}
+        code={['normalizeSamples', 'denormalizeThetas']
+          .map((name) => pick(normalizeSource, name))
+          .join('\n\n')}
       />
     ),
     children: (
@@ -119,7 +125,7 @@ export const CODE: DocStep[] = [
           coût devient infini : c'est la divergence.
         </p>
         <p>
-          La CLI le parcourt jusqu'au bout et écrit <code>model.json</code>. Cette page consomme le{' '}
+          La CLI le parcourt jusqu'au bout et écrit <code>model.json</code>. La page reprend le{' '}
           <strong>même générateur</strong> et peint un passage aux itérations 0, 1, 2, 4, 8… : la
           droite finale est exactement celle de la CLI.
         </p>

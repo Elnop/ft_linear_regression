@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-
-export type Art = { viewWidth: number; viewHeight: number; Body: () => ReactNode };
+export type ArtName =
+  'logo42' | 'piscine' | 'formula' | 'car' | 'typescript' | 'react' | 'norminette' | 'descent';
+export type Art = { name: ArtName; viewWidth: number; viewHeight: number };
 export type Corner = 'topLeft' | 'topRight' | 'bottomRight' | 'bottomLeft';
 type Wear = { seed: number; scrape: number };
 export type Damage = Wear &

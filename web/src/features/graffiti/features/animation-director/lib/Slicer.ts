@@ -1,3 +1,5 @@
+import type { Pacer } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
+
 function nextTask(): Promise<void> {
   return new Promise((resolve) => {
     const channel = new MessageChannel();
@@ -9,7 +11,7 @@ function nextTask(): Promise<void> {
   });
 }
 
-export class Slicer {
+export class Slicer implements Pacer {
   private budget: number;
   private readonly signal: AbortSignal;
   private sliceEnd = 0;

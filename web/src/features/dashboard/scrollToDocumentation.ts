@@ -1,5 +1,5 @@
-import { DOCUMENTATION_ID } from '@/shared/documentation/DocumentationConfig.ts';
-import { scrollToElement } from '@/shared/scroll/lib/scrollToElement.ts';
+import { DOCUMENTATION_ID } from '@/shared/features/documentation/DocumentationConfig.ts';
+import { scrollToElement } from '@/shared/features/scroll/lib/scrollToElement.ts';
 
 export function scrollToDocumentation(): void {
   scrollToElement(DOCUMENTATION_ID);

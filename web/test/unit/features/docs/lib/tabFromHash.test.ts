@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { tabFromHash } from '@/features/docs/lib/tabFromHash.ts';
-import { TABS } from '@/features/docs/configs/TabsConfig.ts';
+import { TABS } from '@/features/docs/TabsConfig.ts';
 
 test('a step anchor opens its tab', () => {
   expect(tabFromHash('#documentation-code-3', TABS)).toBe('code');

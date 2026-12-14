@@ -1,10 +1,9 @@
 import type { CostPoint, Sample, TrainStep } from '@core/types/CoreTypes.ts';
 import type { StoreApi } from 'zustand/vanilla';
-import type { AnimationPlayback } from '@/shared/animation-playback/AnimationPlaybackTypes.ts';
-import type { RegressionActions } from '@/shared/regression/RegressionTypes.ts';
-import type { PaintLayer } from '@/features/graffiti/shared/paint-engine/lib/PaintLayer.ts';
-import type { Slicer } from '@/features/graffiti/features/animation-director/lib/Slicer.ts';
-import type { Scene } from '@/shared/scene/types/SceneTypes.ts';
+import type { AnimationPlayback } from '@/shared/features/animation-playback/AnimationPlaybackTypes.ts';
+import type { RegressionActions } from '@/shared/features/regression/RegressionTypes.ts';
+import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
+import type { Scene } from '@/shared/features/scene/types/SceneTypes.ts';
 
 export type Run = {
   readonly instant: boolean;
@@ -43,17 +42,24 @@ export type FinalWallRecipe = {
   dry: boolean;
 };
 
-export type FanLayers = { fan: PaintLayer[]; topPoints: PaintLayer[] };
+export type Pacer = {
+  hurry: (budget: number) => void;
+  readonly due: boolean;
+  readonly stopped: boolean;
+  pause: () => Promise<void>;
+};
+
+export type FanLayers = { fan: Layer[]; topPoints: Layer[] };
 
 export type FinalWall = {
-  layers: PaintLayer[];
-  title: PaintLayer | null;
+  layers: Layer[];
+  title: Layer | null;
   fanLayers: FanLayers;
 };
 
 export type Build = {
   plan: Training;
-  slicer: Slicer;
+  slicer: Pacer;
   width: number;
   height: number;
   rem: number;

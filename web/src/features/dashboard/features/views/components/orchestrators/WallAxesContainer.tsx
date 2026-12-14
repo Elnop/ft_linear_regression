@@ -1,6 +1,6 @@
 import { WallAxes } from '@/features/dashboard/features/views/components/presenters/WallAxes.tsx';
-import { useViewShown } from '@/features/dashboard/shared/dashboard-state/hooks/useViewShown.ts';
-import { useScene } from '@/shared/scene/useScene.ts';
+import { useViewShown } from '@/features/dashboard/shared/features/dashboard-state/hooks/useViewShown.ts';
+import { useScene } from '@/shared/features/scene/useScene.ts';
 
 export function WallAxesContainer() {
   const { width, height, rem, chart } = useScene();

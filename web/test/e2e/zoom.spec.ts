@@ -36,7 +36,10 @@ function declareCases(): void {
       },
     ]) {
       test(
-        `no horizontal scroll and every control reachable (${viewport.width}×${viewport.height}, ${view.tag})`,
+        [
+          'no horizontal scroll and every control reachable',
+          `(${viewport.width}×${viewport.height}, ${view.tag})`,
+        ].join(' '),
         { tag: view.tag },
         async ({ page }) => {
           await page.setViewportSize(viewport);

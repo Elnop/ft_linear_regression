@@ -1,6 +1,6 @@
-import type { View } from '@/features/dashboard/shared/dashboard-state/DashboardTypes.ts';
+import type { View } from '@/features/dashboard/shared/features/dashboard-state/DashboardTypes.ts';
 import '@/features/dashboard/features/views/styles/view-toggles.css';
-import '@/features/dashboard/shared/panels/panels.css';
+import '@/features/dashboard/shared/features/panels/panels.css';
 
 type ViewTogglesProps = {
   view: View;

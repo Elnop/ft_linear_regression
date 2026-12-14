@@ -1,12 +1,12 @@
 import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
 
-import { readRem } from '@/shared/scene/lib/readRem.ts';
-import { sceneFor } from '@/shared/scene/lib/sceneFor.ts';
-import type { Surface } from '@/features/graffiti/shared/paint-engine/types/SurfaceTypes.ts';
-import type { PaintLayer } from '@/features/graffiti/shared/paint-engine/lib/PaintLayer.ts';
+import { readRem } from '@/shared/features/scene/lib/readRem.ts';
+import { sceneFor } from '@/shared/features/scene/lib/sceneFor.ts';
+import type { Surface } from '@/features/graffiti/shared/features/paint-engine/types/SurfaceTypes.ts';
+import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import { dotJob, pathJob } from '@/features/graffiti/features/animation-director/lib/nozzle.ts';
-import type { Rectangle } from '@/shared/scene/types/GeometryTypes.ts';
-import { lineSegment } from '@/shared/scene/lib/lineSegment.ts';
+import type { Rectangle } from '@/shared/features/scene/types/GeometryTypes.ts';
+import { lineSegment } from '@/shared/features/scene/lib/lineSegment.ts';
 import { fadeGray, fadeOpacity } from '@/features/graffiti/features/animation-director/lib/fade.ts';
 import { TIMING } from '@/features/graffiti/features/animation-director/configs/TimingConfig.ts';
 import type {
@@ -17,7 +17,7 @@ import type {
 } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
 import { isFinalPass } from '@/features/graffiti/features/animation-director/lib/training.ts';
 import { lineKindAt } from '@/features/graffiti/features/animation-director/lib/lineKindAt.ts';
-import type { ChartMapping } from '@/shared/scene/types/ChartTypes.ts';
+import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 import {
   STYLE,
   COLORS,
@@ -35,8 +35,8 @@ export class WallPainter {
 
   private readonly engine: Surface;
   private readonly samples: Sample[];
-  private topPoints: PaintLayer[] = [];
-  private fan: PaintLayer[] = [];
+  private topPoints: Layer[] = [];
+  private fan: Layer[] = [];
 
   constructor(engine: Surface, samples: Sample[]) {
     this.engine = engine;
@@ -44,7 +44,7 @@ export class WallPainter {
     this.chart = sceneFor(engine.width, engine.height, readRem()).chart;
   }
 
-  clear(keep: PaintLayer[] = []): void {
+  clear(keep: Layer[] = []): void {
     this.engine.clear(keep);
     this.topPoints = [];
     this.fan = [];

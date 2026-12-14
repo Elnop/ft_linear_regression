@@ -1,19 +1,19 @@
 import { useEffect } from 'react';
-import { useEngine } from '@/features/graffiti/shared/paint-engine/useEngine.ts';
-import type { PaintEngine } from '@/features/graffiti/shared/paint-engine/lib/PaintEngine.ts';
+import { useEngine } from '@/features/graffiti/shared/features/paint-engine/useEngine.ts';
+import type { Engine } from '@/features/graffiti/shared/features/paint-engine/types/EngineTypes.ts';
 import { AnimationDirector } from '@/features/graffiti/features/animation-director/lib/AnimationDirector.ts';
 import { PaintlessDirector } from '@/features/graffiti/features/animation-director/lib/PaintlessDirector.ts';
 import type {
   Director,
   DirectorDependencies,
 } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
-import { animationPlaybackStore } from '@/shared/animation-playback/animationPlaybackStore.ts';
-import { DATA } from '@/shared/regression/configs/DatasetConfig.ts';
-import { regressionActions } from '@/shared/regression/regressionStore.ts';
-import { prefersReducedMotion } from '@/shared/scroll/lib/prefersReducedMotion.ts';
-import { sceneStore } from '@/shared/scene/sceneStore.ts';
+import { animationPlaybackStore } from '@/shared/features/animation-playback/animationPlaybackStore.ts';
+import { DATA } from '@/shared/features/regression/configs/DatasetConfig.ts';
+import { regressionActions } from '@/shared/features/regression/regressionStore.ts';
+import { prefersReducedMotion } from '@/shared/features/scroll/lib/prefersReducedMotion.ts';
+import { sceneStore } from '@/shared/features/scene/sceneStore.ts';
 
-function createDirector(engine: PaintEngine | null, engineFailed: boolean): Director | null {
+function createDirector(engine: Engine | null, engineFailed: boolean): Director | null {
   const dependencies: DirectorDependencies = {
     playback: animationPlaybackStore,
     regression: regressionActions,

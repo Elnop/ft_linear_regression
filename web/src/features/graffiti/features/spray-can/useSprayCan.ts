@@ -6,12 +6,12 @@ import {
   CAN_SIZE,
   CAN_START,
 } from '@/features/graffiti/features/spray-can/configs/CanSizeConfig.ts';
-import type { PaintEngine } from '@/features/graffiti/shared/paint-engine/lib/PaintEngine.ts';
-import { pixelRatio } from '@/features/graffiti/shared/paint-engine/lib/pixelRatio.ts';
-import { sceneStore } from '@/shared/scene/sceneStore.ts';
-import { prefersReducedMotion } from '@/shared/scroll/lib/prefersReducedMotion.ts';
+import type { Engine } from '@/features/graffiti/shared/features/paint-engine/types/EngineTypes.ts';
+import { pixelRatio } from '@/features/graffiti/shared/features/pixel-ratio/pixelRatio.ts';
+import { sceneStore } from '@/shared/features/scene/sceneStore.ts';
+import { prefersReducedMotion } from '@/shared/features/scroll/lib/prefersReducedMotion.ts';
 
-export function useSprayCan(engine: PaintEngine | null) {
+export function useSprayCan(engine: Engine | null) {
   const box = useRef<HTMLDivElement>(null);
   const mist = useRef<HTMLCanvasElement>(null);
 
@@ -62,7 +62,9 @@ export function useSprayCan(engine: PaintEngine | null) {
       const holeY = HOLE.y * scale;
       element.style.width = `${canWidth}px`;
       element.style.transformOrigin = `${holeX}px ${holeY}px`;
-      element.style.transform = `translate(${pose.x - holeX}px, ${pose.y - holeY + pose.rattle * 2}px) rotate(${pose.angle}deg)`;
+      const shiftX = pose.x - holeX;
+      const shiftY = pose.y - holeY + pose.rattle * 2;
+      element.style.transform = `translate(${shiftX}px, ${shiftY}px) rotate(${pose.angle}deg)`;
       element.classList.toggle('pressed', pose.spraying);
       element.classList.toggle('gone', nozzle !== null && !nozzle.followable);
 

@@ -1,4 +1,4 @@
-import { formatNumber } from '@/features/dashboard/shared/formatting/formatNumber.ts';
+import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 import '@/features/dashboard/features/regression-readout/regression-readout.css';
 
 type HeaderChipsProps = {

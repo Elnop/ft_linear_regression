@@ -1,7 +1,9 @@
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { FIGURES } from '@/features/docs/configs/DocFiguresConfig.ts';
+import { figures } from '@/features/docs/lib/figures.ts';
 import { scientific } from '@/features/docs/lib/scientific.ts';
+
+const FIGURES = figures();
 
 const { descent, leastSquares } = FIGURES;
 
@@ -40,7 +42,9 @@ après l'entraînement :
     title: 'Vérifier le résultat',
     aside: (
       <Formula>{`                  θ0             θ1
-moindres carrés   ${leastSquares.theta0.toFixed(9)}  ${leastSquares.theta1.toFixed(12).replace('-', '−')}
+moindres carrés   ${leastSquares.theta0.toFixed(9)}  ${leastSquares.theta1
+        .toFixed(12)
+        .replace('-', '−')}
 descente          ${descent.theta0.toFixed(9)}  ${descent.theta1.toFixed(12).replace('-', '−')}
 
 R² = ${FIGURES.r2.toFixed(3)}`}</Formula>
