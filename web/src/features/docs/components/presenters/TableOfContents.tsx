@@ -1,5 +1,4 @@
-import { stepId, stepNumber } from '@/features/docs/lib/sections.ts';
-import { scrollToElement } from '@/shared/features/scroll/lib/scrollToElement.ts';
+import { TableOfContentsGroup } from '@/features/docs/components/presenters/TableOfContentsGroup.tsx';
 import '@/features/docs/styles/table-of-contents.css';
 import type { TableOfContentsSection } from '@/features/docs/DocsTypes.ts';
 
@@ -14,25 +13,7 @@ export function TableOfContents({ sections, prefix }: TableOfContentsProps) {
       <p className="label">Sommaire</p>
       <div className="table-of-contents-sections">
         {sections.map((section) => (
-          <div key={section.title}>
-            <p className="table-of-contents-title">{section.title}</p>
-            <ol>
-              {section.items.map(({ step, index }) => (
-                <li key={step.title}>
-                  <a
-                    href={`#${stepId(prefix, index)}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      scrollToElement(stepId(prefix, index));
-                    }}
-                  >
-                    <span>{stepNumber(index)}</span>
-                    {step.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <TableOfContentsGroup key={section.title} section={section} prefix={prefix} />
         ))}
       </div>
     </nav>

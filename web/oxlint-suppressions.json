@@ -112,52 +112,6 @@
       "count": 1
     }
   },
-  "src/features/docs/components/DocumentationPage.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/docs/components/presenters/Code.tsx": {
-    "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "src/features/docs/components/presenters/DescentFigure.tsx": {
-    "component-roles/no-restricted-syntax": {
-      "count": 1
-    },
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/docs/components/presenters/ProjectCards.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/docs/components/presenters/SourcesCard.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/docs/components/presenters/TableOfContents.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/docs/lib/docFigures.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/docs/lib/tokenize.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    }
-  },
   "src/features/graffiti/features/animation-director/lib/WallPainter.ts": {
     "function-size/max-variables": {
       "count": 1
