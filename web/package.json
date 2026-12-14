@@ -52,7 +52,7 @@
     "@brutalway/prettier-config": "0.3.0",
     "@brutalway/stylelint-config": "0.2.4",
     "@brutalway/tsconfig": "0.4.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@swc/core": "1.16.22",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
