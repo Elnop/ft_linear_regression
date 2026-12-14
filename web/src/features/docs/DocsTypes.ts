@@ -17,6 +17,7 @@ export type TableOfContentsSection = { title: string; items: { step: DocStep; in
 export type Token = {
   kind: 'string' | 'number' | 'keyword' | 'type' | 'call' | 'text';
   text: string;
+  offset: number;
 };
 
 export type DocFigures = {
@@ -37,4 +38,13 @@ export type DocFigures = {
   examplePrice: number;
   divergentLearningRate: number;
   divergenceIteration: number;
+};
+
+export type FigurePoint = { x: number; y: number };
+
+export type DescentGeometry = {
+  path: string;
+  start: FigurePoint;
+  dots: FigurePoint[];
+  strides: { from: FigurePoint; to: FigurePoint }[];
 };

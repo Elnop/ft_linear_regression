@@ -26,6 +26,10 @@ function leastSquares(samples: Sample[]): Thetas {
   return { theta0: meanPrice - theta1 * meanKm, theta1 };
 }
 
+function divergenceIteration(samples: Sample[]): number {
+  return lastStep(samples, { ...DEFAULT_TRAIN, learningRate: DIVERGENT_LEARNING_RATE }).iteration;
+}
+
 export function docFigures(samples: Sample[]): DocFigures {
   const [first, second] = samples;
   if (!first || !second) throw new Error('the docs need at least two samples');
@@ -48,9 +52,6 @@ export function docFigures(samples: Sample[]): DocFigures {
     exampleMileage: EXAMPLE_MILEAGE,
     examplePrice: estimatePrice(descent, EXAMPLE_MILEAGE),
     divergentLearningRate: DIVERGENT_LEARNING_RATE,
-    divergenceIteration: lastStep(samples, {
-      ...DEFAULT_TRAIN,
-      learningRate: DIVERGENT_LEARNING_RATE,
-    }).iteration,
+    divergenceIteration: divergenceIteration(samples),
   };
 }

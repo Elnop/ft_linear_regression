@@ -7,11 +7,11 @@ export function Code({ code }: CodeProps) {
   return (
     <pre className="documentation-code" tabIndex={0}>
       <code>
-        {tokenize(code).map((token, i) =>
+        {tokenize(code).map((token) =>
           token.kind === 'text' ? (
             token.text
           ) : (
-            <span key={i} className={`token-${token.kind}`}>
+            <span key={token.offset} className={`token-${token.kind}`}>
               {token.text}
             </span>
           ),
