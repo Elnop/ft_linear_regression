@@ -1,4 +1,4 @@
-import type { ChartMapping } from '@/shared/scene/types/ChartTypes.ts';
+import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 
 const area = { x: 100, y: 208, width: 820, height: 456 };
 const domain = { kmMin: 0, kmMax: 250_000, priceMin: 3_000, priceMax: 9_000 };

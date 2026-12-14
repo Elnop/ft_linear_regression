@@ -17,35 +17,37 @@ web/src/
 ├── features/
 │   ├── graffiti/                       le mur peint
 │   │   ├── GraffitiLayout.tsx          assemble les sous-features et lance l'animation
-│   │   ├── shared/                     paint-engine (PaintEngine, Scheduler, PaintLayer, engineStore, aléatoire) et logo
+│   │   ├── shared/features/            paint-engine (contrat du moteur : Layer, Engine, Surface, Job, engineStore, physique du flux), random, pixel-ratio, logo
 │   │   └── features/
-│   │       ├── canvas/                 PaintWallContainer : crée le moteur et le publie
+│   │       ├── canvas/                 le moteur : PaintWallContainer, PaintEngine, PaintLayer, Scheduler, renderer WebGL
 │   │       ├── animation-director/     enchaîne titre, points et droites, sans interface
 │   │       ├── spray-can/              la bombe qui suit la buse
 │   │       └── stickers/               les autocollants
 │   ├── dashboard/                      l'interface posée sur le mur
 │   │   ├── components/                 DashboardLayout, HeadBar, Reveal
-│   │   ├── shared/                     dashboard-state (kilométrage, vue affichée, lecture de l'animation et de la régression), formatting, panels (style des panneaux)
+│   │   ├── shared/features/            dashboard-state (kilométrage, vue affichée, lecture de l'animation et de la régression), formatting, panels (style des panneaux)
 │   │   └── features/
 │   │       ├── training/               Taguer, effacer, learning rate, Passer
 │   │       ├── views/                  boutons GRAPHE et DATA, et les vues qu'ils affichent (axes du mur, graphe, dataset)
 │   │       ├── prediction/             champ kilométrage et marqueur du prix sur le mur
 │   │       └── regression-readout/     θ et itération, coût, précision (lecture seule)
 │   └── docs/                           documentation intégrée (contenu, onglets)
-└── shared/                             un dossier par concept, utilisé par plusieurs features
-    ├── regression/                     dataset, θ, métriques, historique du coût, divergence, learning rate
-    ├── animation-playback/             où en est l'animation : phase, points visibles, entraînement en cours, actions
-    ├── scene/                          la scène : mise en page, repère du graphe, titre, taille de la racine
-    ├── type-scale/                     les niveaux de texte fluides
-    ├── palette/                        les couleurs de la peinture, posées sur :root
-    ├── scroll/                         défilement doux, mouvement réduit
-    └── documentation/                  l'identifiant de la section de documentation
+└── shared/
+    └── features/                       un dossier par concept, utilisé par plusieurs features
+        ├── regression/                 dataset, θ, métriques, historique du coût, divergence, learning rate
+        ├── animation-playback/         où en est l'animation : phase, points visibles, entraînement en cours, actions
+        ├── scene/                      la scène : mise en page, repère du graphe, titre, taille de la racine
+        ├── type-scale/                 les niveaux de texte fluides
+        ├── palette/                    les couleurs de la peinture, posées sur :root
+        ├── scroll/                     défilement doux, mouvement réduit
+        └── documentation/              l'identifiant de la section de documentation
 ```
 
 Le code est rangé en couches, et une couche n'importe que les couches en dessous d'elle : `web/src/app/` → `web/src/features/` → `web/src/shared/`. Le principe vient de Feature-Sliced Design, mais on n'en garde que les couches : les dossiers à l'intérieur gardent leurs noms React.
 
-- Une feature range ses sous-features dans son propre dossier `features/`, à côté de son `shared/` et de ses dossiers techniques, comme `web/src/` le fait pour les features. Ce qui sert à plusieurs sous-features va dans le `shared/` de la feature.
-- Une feature n'importe jamais une autre feature. Ce que deux features partagent descend dans `web/src/shared/` : graffiti écrit `web/src/shared/regression` et `web/src/shared/animation-playback` pendant l'animation, et le dashboard les lit.
+- Une feature range ses sous-features dans son propre dossier `features/`, à côté de son `shared/features/` et de ses dossiers techniques, comme `web/src/` le fait pour les features. Ce qui sert à plusieurs sous-features va dans le `shared/features/` de la feature.
+- Un `shared/` ne contient que `features/` (et `domains/`), à tous les niveaux : un concept partagé est un dossier `shared/features/<concept>/`. Ce dossier n'importe ni un autre concept partagé, ni une sous-feature, et personne hors de la feature ne l'importe (`feature-shared-private`). Un fichier qui ne sert qu'une seule feature remonte dans cette feature, avec son test.
+- Une feature n'importe jamais une autre feature. Ce que deux features partagent descend dans `web/src/shared/features/` : graffiti écrit `web/src/shared/features/regression` et `web/src/shared/features/animation-playback` pendant l'animation, et le dashboard les lit.
 - Un état n'importe pas un autre état. Le lien entre l'animation et la régression est fait par le director de graffiti.
 
 La racine d'une feature assemble ses sous-features, et `App.tsx` n'utilise que ces assemblages :
@@ -57,7 +59,7 @@ Les types de résultat partagés avec la CLI (`Metrics`, `CostPoint`) sont dans 
 
 ## La scène
 
-La géométrie de la page est calculée à un seul endroit. `sceneFor(width, height, rem)` (`web/src/shared/scene/lib/sceneFor.ts`) renvoie la scène, où `Scene.rem` est la taille de la racine : marges, mode large ou étroit, repère du graphe, rectangle et lignes du titre, haut du dashboard. `web/src/shared/scene/sceneStore.ts` est le seul code qui lit la taille de la fenêtre : la largeur sans la scrollbar (`clientWidth`, comme le canvas fixe), la hauteur avec `innerHeight` (qui suit la barre d'adresse sur mobile). `rem` vient de `readRem()` (`web/src/shared/scene/lib/readRem.ts`). Il écoute `resize` et observe aussi `<html>`, dont la largeur change sans événement `resize` quand une scrollbar apparaît. Il recalcule au plus une fois par frame, et ne publie une nouvelle scène que si la taille ou `rem` a vraiment changé. Une taille de police changée dans le navigateur ne déclenche aucun événement : une sonde invisible (`height: 1rem`) est observée, et sa hauteur détecte le changement. Les composants la lisent avec `useScene()`, la brume de la bombe s'y abonne, et le director, qui n'est pas un composant, lit la scène du store qu'il reçoit. Quand `rem` change, `AnimationDirector` re-ancre le mur peint, comme pour un changement de taille de fenêtre.
+La géométrie de la page est calculée à un seul endroit. `sceneFor(width, height, rem)` (`web/src/shared/features/scene/lib/sceneFor.ts`) renvoie la scène, où `Scene.rem` est la taille de la racine : marges, mode large ou étroit, repère du graphe, rectangle et lignes du titre, haut du dashboard. `web/src/shared/features/scene/sceneStore.ts` est le seul code qui lit la taille de la fenêtre : la largeur sans la scrollbar (`clientWidth`, comme le canvas fixe), la hauteur avec `innerHeight` (qui suit la barre d'adresse sur mobile). `rem` vient de `readRem()` (`web/src/shared/features/scene/lib/readRem.ts`). Il écoute `resize` et observe aussi `<html>`, dont la largeur change sans événement `resize` quand une scrollbar apparaît. Il recalcule au plus une fois par frame, et ne publie une nouvelle scène que si la taille ou `rem` a vraiment changé. Une taille de police changée dans le navigateur ne déclenche aucun événement : une sonde invisible (`height: 1rem`) est observée, et sa hauteur détecte le changement. Les composants la lisent avec `useScene()`, la brume de la bombe s'y abonne, et le director, qui n'est pas un composant, lit la scène du store qu'il reçoit. Quand `rem` change, `AnimationDirector` re-ancre le mur peint, comme pour un changement de taille de fenêtre.
 
 Les deux vues du graphe (les axes posés sur le mur et le graphe sur fond uni du bouton GRAPHE) partagent `axisLayout` (`web/src/features/dashboard/features/views/lib/axisLayout.ts`) : à partir du repère, il calcule les lignes de grille et la position des graduations. Chaque vue garde son style.
 
@@ -74,6 +76,8 @@ L'état final coûte environ une seconde de simulation goutte par goutte (0,8 à
 Un resize ne recalcule rien tout de suite. Chaque couche est ancrée à une région de la scène (`anchor` : le graphe ou le titre), et `reanchor()` la redessine à sa nouvelle place à chaque événement, comme une image : les droites et le titre sont étirés avec leur région, les points sont seulement déplacés pour rester ronds. 300 ms après le dernier événement, l'état final est recalculé en tâche de fond à la nouvelle taille, puis il remplace la version étirée avec un fondu de 250 ms. Pendant l'intro, un changement de hauteur de moins de 15 % à largeur égale (la barre d'adresse sur mobile) ne déclenche pas ce recalcul, le mur est recalé à la fin de l'intro.
 
 ## Le moteur
+
+Le contrat du moteur est dans `web/src/features/graffiti/shared/features/paint-engine/types/` : `Layer`, `Surface`, `Engine`, `Job`. Le type `Renderer` est dans `web/src/features/graffiti/features/canvas/types/RendererTypes.ts`, privé à `canvas`. L'implémentation (`PaintEngine`, `PaintLayer`, `Scheduler`, le renderer WebGL) est privée à la sous-feature `canvas`, qui crée le moteur et le publie dans `engineStore`. Les autres sous-features ne dépendent que du contrat : `animation-director` et `spray-can` reçoivent un `Engine`. Un fichier `XTypes.ts` est une valeur sans logique, qui n'importe que des types et d'autres valeurs : il ne peut pas nommer une classe, donc `PaintLayer implements Layer`, `PaintEngine implements Engine` et `Slicer implements Pacer`. Le mouvement de l'encre (`stepFlow`, `flowLayer`) est partagé entre le moteur et le calcul hors écran, il reste dans `paint-engine`.
 
 `PaintEngine` garde le canvas WebGL, le renderer, les couches et la boucle d'animation, et suit la taille du canvas et la densité de l'écran. Il implémente `Surface`, comme `OffscreenWall`, donc le même code peint à l'écran ou hors écran. `Scheduler` fait avancer les jobs de la buse et les fondus des couches, et règle leurs promesses, y compris celles du travail abandonné par un `clear()`. Il n'a pas de DOM, ce qui permet de le tester. La rugosité du mur n'est recalculée qu'à la première couche créée après un resize.
 
@@ -112,15 +116,15 @@ L'état partagé vit dans des stores Zustand, un par domaine, chacun avec un seu
 
 | Store | Contenu | Écrit par |
 |---|---|---|
-| `web/src/features/graffiti/shared/paint-engine/engineStore.ts` | le moteur de peinture, ou son échec | `PaintWallContainer` (`engineActions`) |
-| `web/src/shared/scene/sceneStore.ts` | la scène calculée pour la taille de la fenêtre | l'écouteur `resize` et l'observateur de `<html>` |
-| `web/src/shared/animation-playback/animationPlaybackStore.ts` | phase, points visibles, entraînement en cours, mur peint ou non, actions | le director actif |
-| `web/src/shared/regression/regressionStore.ts` | dataset, θ, itération, métriques, historique du coût, divergence | le director actif, à travers les `regressionActions` qu'il reçoit |
+| `web/src/features/graffiti/shared/features/paint-engine/engineStore.ts` | le moteur de peinture, ou son échec | `PaintWallContainer` (`engineActions`) |
+| `web/src/shared/features/scene/sceneStore.ts` | la scène calculée pour la taille de la fenêtre | l'écouteur `resize` et l'observateur de `<html>` |
+| `web/src/shared/features/animation-playback/animationPlaybackStore.ts` | phase, points visibles, entraînement en cours, mur peint ou non, actions | le director actif |
+| `web/src/shared/features/regression/regressionStore.ts` | dataset, θ, itération, métriques, historique du coût, divergence | le director actif, à travers les `regressionActions` qu'il reçoit |
 | `web/src/features/dashboard/features/training/trainingOptionsStore.ts` | learning rate et avertissement de divergence | le slider du dashboard (`setLearningRate`) |
-| `web/src/features/dashboard/shared/dashboard-state/stores/predictionStore.ts` | kilométrage saisi | le champ de prédiction (`predictionActions`) |
-| `web/src/features/dashboard/shared/dashboard-state/stores/viewStore.ts` | vue affichée (mur, graphe, données) | les boutons GRAPHE et DATA (`viewActions`) |
+| `web/src/features/dashboard/shared/features/dashboard-state/stores/predictionStore.ts` | kilométrage saisi | le champ de prédiction (`predictionActions`) |
+| `web/src/features/dashboard/shared/features/dashboard-state/stores/viewStore.ts` | vue affichée (mur, graphe, données) | les boutons GRAPHE et DATA (`viewActions`) |
 
-Les composants lisent les états avec `useAnimationPlayback`, `useRegression` et `useTrainingOptions`, les stores du dashboard avec `useKm` et `useView`, le moteur avec `useEngine`. Les sélecteurs du dashboard (`selectIntro`, `selectCanSkip`, `selectUsableThetas`...) sont dans `web/src/features/dashboard/shared/dashboard-state/lib/`.
+Les composants lisent les états avec `useAnimationPlayback`, `useRegression` et `useTrainingOptions`, les stores du dashboard avec `useKm` et `useView`, le moteur avec `useEngine`. Les sélecteurs du dashboard (`selectIntro`, `selectCanSkip`, `selectUsableThetas`...) sont dans `web/src/features/dashboard/shared/features/dashboard-state/lib/`.
 
 Le dashboard lit `selectCanSkip` pour afficher *Passer* pendant l'intro et pendant un entraînement relancé. `useView` ne renvoie pas toujours la vue choisie : quand le director annonce qu'il ne peint pas (`painted: false`, posé par `PaintlessDirector`), la vue « mur » est remplacée par le graphe (`shownView`).
 

@@ -1,7 +1,7 @@
 import { ControlBar } from '@/features/dashboard/features/training/components/presenters/ControlBar.tsx';
 import { useWarn } from '@/features/dashboard/features/training/hooks/useWarn.ts';
-import { selectIntro } from '@/features/dashboard/shared/dashboard-state/lib/animationPlaybackSelectors.ts';
-import { useAnimationPlayback } from '@/features/dashboard/shared/dashboard-state/hooks/useAnimationPlayback.ts';
+import { selectIntro } from '@/features/dashboard/shared/features/dashboard-state/lib/animationPlaybackSelectors.ts';
+import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashboard-state/hooks/useAnimationPlayback.ts';
 import { useTrainingOptions } from '@/features/dashboard/features/training/hooks/useTrainingOptions.ts';
 
 export function ControlBarContainer() {

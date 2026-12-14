@@ -2,10 +2,10 @@ import { motion } from 'motion/react';
 import { axisLayout } from '@/features/dashboard/features/views/lib/axisLayout.ts';
 import { formatTick } from '@/features/dashboard/features/views/lib/ticks.ts';
 
-import { textSize } from '@/shared/type-scale/lib/typeScale.ts';
+import { textSize } from '@/shared/features/type-scale/lib/typeScale.ts';
 import { COMPACT_BELOW_REM } from '@/features/dashboard/features/views/DashboardLayoutConfig.ts';
 import '@/features/dashboard/features/views/styles/wall-axes.css';
-import type { ChartMapping } from '@/shared/scene/types/ChartTypes.ts';
+import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 
 type WallAxesProps = {
   chart: ChartMapping;
@@ -32,7 +32,10 @@ export function WallAxes({ chart, width, height, rem, visible }: WallAxesProps) 
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label={`Graphe du prix (${formatTick(domain.priceMin)} à ${formatTick(domain.priceMax)} €) en fonction du kilométrage (${formatTick(domain.kmMin)} à ${formatTick(domain.kmMax)} km)`}
+      aria-label={[
+        `Graphe du prix (${formatTick(domain.priceMin)} à ${formatTick(domain.priceMax)} €)`,
+        `en fonction du kilométrage (${formatTick(domain.kmMin)} à ${formatTick(domain.kmMax)} km)`,
+      ].join(' ')}
       initial={false}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.8 }}

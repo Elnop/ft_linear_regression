@@ -1,34 +1,36 @@
-import type { PaintEngine } from '@/features/graffiti/shared/paint-engine/lib/PaintEngine.ts';
-import type { PaintLayer } from '@/features/graffiti/shared/paint-engine/lib/PaintLayer.ts';
+import type { Engine } from '@/features/graffiti/shared/features/paint-engine/types/EngineTypes.ts';
 import type { Slicer } from '@/features/graffiti/features/animation-director/lib/Slicer.ts';
-import { flowLayer } from '@/features/graffiti/shared/paint-engine/lib/flowLayer.ts';
-import type { LayerOptions } from '@/features/graffiti/shared/paint-engine/types/LayerTypes.ts';
-import type { Job } from '@/features/graffiti/shared/paint-engine/types/SprayTypes.ts';
-import type { Surface } from '@/features/graffiti/shared/paint-engine/types/SurfaceTypes.ts';
+import { flowLayer } from '@/features/graffiti/shared/features/paint-engine/lib/flowLayer.ts';
+import type {
+  Layer,
+  LayerOptions,
+} from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
+import type { Job } from '@/features/graffiti/shared/features/paint-engine/types/SprayTypes.ts';
+import type { Surface } from '@/features/graffiti/shared/features/paint-engine/types/SurfaceTypes.ts';
 import {
   FLOW_STEP,
   MAX_DELTA_SECONDS,
-} from '@/features/graffiti/shared/paint-engine/configs/FlowConfig.ts';
+} from '@/features/graffiti/shared/features/paint-engine/FlowConfig.ts';
 
 const SETTLE_SECONDS = 1.5;
 
 export class OffscreenWall implements Surface {
   readonly width: number;
   readonly height: number;
-  layers: PaintLayer[] = [];
+  layers: Layer[] = [];
 
-  private readonly engine: PaintEngine;
+  private readonly engine: Engine;
   private readonly slicer: Slicer;
   private readonly pending = new Set<Promise<void>>();
 
-  constructor(engine: PaintEngine, slicer: Slicer) {
+  constructor(engine: Engine, slicer: Slicer) {
     this.engine = engine;
     this.slicer = slicer;
     this.width = engine.width;
     this.height = engine.height;
   }
 
-  createLayer(options: LayerOptions): PaintLayer {
+  createLayer(options: LayerOptions): Layer {
     const layer = this.engine.detachedLayer(options);
     const at = this.layers.findIndex((other) => other.z > layer.z);
     if (at < 0) this.layers.push(layer);
@@ -46,26 +48,21 @@ export class OffscreenWall implements Surface {
     return running;
   }
 
-  fadeLayer(
-    layer: PaintLayer,
-    opacity: number,
-    _durationMs: number,
-    gray = layer.gray,
-  ): Promise<void> {
+  fadeLayer(layer: Layer, opacity: number, _durationMs: number, gray = layer.gray): Promise<void> {
     layer.opacity = opacity;
     layer.gray = gray;
     return Promise.resolve();
   }
 
-  removeLayer(layer: PaintLayer): void {
+  removeLayer(layer: Layer): void {
     this.layers = this.layers.filter((other) => other !== layer);
   }
 
-  clear(keep: PaintLayer[] = []): void {
+  clear(keep: Layer[] = []): void {
     this.layers = this.layers.filter((layer) => keep.includes(layer));
   }
 
-  async finish({ dry }: { dry: boolean }): Promise<PaintLayer[]> {
+  async finish({ dry }: { dry: boolean }): Promise<Layer[]> {
     while (this.pending.size > 0) await Promise.all(this.pending);
     await this.slicer.pause();
     for (const layer of this.layers) {

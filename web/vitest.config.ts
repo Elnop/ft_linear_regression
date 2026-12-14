@@ -15,13 +15,16 @@ export default mergeConfig(
       ],
     },
     test: {
+      passWithNoTests: true,
+      setupFiles: ['vitest.setup.ts'],
       projects: [
         {
           extends: true,
           test: {
             name: 'unit',
+            mockReset: true,
             environment: 'node',
-            include: ['test/unit/**/*.test.ts'],
+            include: ['test/{unit,integration}/**/*.test.ts'],
             css: true,
           },
         },
@@ -29,7 +32,8 @@ export default mergeConfig(
           extends: true,
           test: {
             name: 'component',
-            include: ['test/unit/**/*.test.tsx'],
+            mockReset: true,
+            include: ['test/{unit,integration}/**/*.test.tsx'],
             browser: {
               enabled: true,
               provider: playwright(),

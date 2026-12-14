@@ -1,6 +1,8 @@
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { FIGURES } from '@/features/docs/configs/DocFiguresConfig.ts';
+import { figures } from '@/features/docs/lib/figures.ts';
+
+const FIGURES = figures();
 
 const [FIRST, SECOND] = FIGURES.firstSamples;
 
@@ -106,8 +108,8 @@ au carré               → 1 000 000 dans les deux cas`}</Formula>
         </p>
         <p>
           <code>J</code> ne dépend que de <code>θ0</code> et <code>θ1</code> : le dataset, lui, ne
-          change pas. Trouver la meilleure droite revient à trouver les θ qui rendent <code>J</code>{' '}
-          minimal.
+          change pas. Trouver la meilleure droite revient à trouver les θ qui minimisent{' '}
+          <code>J</code>.
         </p>
       </>
     ),

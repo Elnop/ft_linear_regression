@@ -30,7 +30,8 @@ export async function overflowingText(page: Page, containers: string): Promise<s
       return box.width > 0 && box.height > 0 && getComputedStyle(element).visibility !== 'hidden';
     }
     function label(element: Element) {
-      return `${element.tagName.toLowerCase()}${element.classList.length ? `.${[...element.classList].join('.')}` : ''}`;
+      const classes = [...element.classList].map((name) => `.${name}`).join('');
+      return `${element.tagName.toLowerCase()}${classes}`;
     }
     for (const container of document.querySelectorAll(selector)) {
       if (!visible(container)) {
@@ -81,10 +82,11 @@ export async function controlsOutOfReach(page: Page): Promise<string[]> {
     });
     if (!fits) {
       out.push(
-        await control.evaluate(
-          (element) =>
-            `${element.tagName.toLowerCase()}${[...element.classList].map((name) => `.${name}`).join('')}: ${(element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40)}`,
-        ),
+        await control.evaluate((element) => {
+          const classes = [...element.classList].map((name) => `.${name}`).join('');
+          const text = element.getAttribute('aria-label') ?? element.textContent ?? '';
+          return `${element.tagName.toLowerCase()}${classes}: ${text.trim().slice(0, 40)}`;
+        }),
       );
     }
   }

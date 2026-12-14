@@ -1,12 +1,36 @@
 import { useId } from 'react';
-import type { PlacedSticker } from '@/features/graffiti/features/stickers/StickersTypes.ts';
+import type { ReactNode } from 'react';
+import { Logo42Art } from '@/features/graffiti/features/stickers/components/presenters/Logo42Art.tsx';
+import { PiscineArt } from '@/features/graffiti/features/stickers/components/presenters/PiscineArt.tsx';
+import { FormulaArt } from '@/features/graffiti/features/stickers/components/presenters/FormulaArt.tsx';
+import { CarArt } from '@/features/graffiti/features/stickers/components/presenters/CarArt.tsx';
+import { TypescriptArt } from '@/features/graffiti/features/stickers/components/presenters/TypescriptArt.tsx';
+import { ReactArt } from '@/features/graffiti/features/stickers/components/presenters/ReactArt.tsx';
+import { NorminetteArt } from '@/features/graffiti/features/stickers/components/presenters/NorminetteArt.tsx';
+import { DescentArt } from '@/features/graffiti/features/stickers/components/presenters/DescentArt.tsx';
+import type {
+  ArtName,
+  PlacedSticker,
+} from '@/features/graffiti/features/stickers/StickersTypes.ts';
 import { peelGeometry, tornEdge } from '@/features/graffiti/features/stickers/lib/damage.ts';
 
 type StickerProps = PlacedSticker;
 
+const BODIES: Record<ArtName, () => ReactNode> = {
+  logo42: Logo42Art,
+  piscine: PiscineArt,
+  formula: FormulaArt,
+  car: CarArt,
+  typescript: TypescriptArt,
+  react: ReactArt,
+  norminette: NorminetteArt,
+  descent: DescentArt,
+};
+
 export function Sticker({ art, damage, width, x, y, rotation }: StickerProps) {
   const id = useId();
-  const { viewWidth, viewHeight, Body } = art;
+  const { viewWidth, viewHeight, name } = art;
+  const Body = BODIES[name];
   const peel = damage.peel && peelGeometry(viewWidth, viewHeight, damage.peel);
   const tearX = damage.tear !== undefined ? damage.tear * viewWidth : undefined;
   const scrape = damage.scrape;

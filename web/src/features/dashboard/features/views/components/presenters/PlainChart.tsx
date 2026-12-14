@@ -2,11 +2,11 @@ import type { Sample } from '@core/types/CoreTypes.ts';
 import { axisLayout } from '@/features/dashboard/features/views/lib/axisLayout.ts';
 import { predictionLabel } from '@/features/dashboard/features/views/lib/predictionLabel.ts';
 
-import { formatNumber } from '@/features/dashboard/shared/formatting/formatNumber.ts';
-import { textSize } from '@/shared/type-scale/lib/typeScale.ts';
-import type { Rectangle, Vec2 } from '@/shared/scene/types/GeometryTypes.ts';
+import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
+import { textSize } from '@/shared/features/type-scale/lib/typeScale.ts';
+import type { Rectangle, Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
 import '@/features/dashboard/features/views/styles/plain-chart.css';
-import type { ChartMapping } from '@/shared/scene/types/ChartTypes.ts';
+import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 
 const BOLD_DIGIT_MAX_ADVANCE_EM = 0.6;
 
@@ -54,7 +54,10 @@ export function PlainChart({
       height={rectangle.height}
       viewBox={`${rectangle.x} ${rectangle.y} ${rectangle.width} ${rectangle.height}`}
       role="img"
-      aria-label={`Prix en fonction du kilométrage : ${samples.length} voitures et droite de régression`}
+      aria-label={[
+        `Prix en fonction du kilométrage : ${samples.length} voitures`,
+        'et droite de régression',
+      ].join(' ')}
       fontSize={fontSize}
     >
       <g className="plain-grid">

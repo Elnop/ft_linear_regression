@@ -1,11 +1,11 @@
 import { DEFAULT_TRAIN } from '@core/configs/TrainingConfig.ts';
 import type { TrainOptions } from '@core/types/CoreTypes.ts';
 import { paintTitle } from '@/features/graffiti/features/animation-director/lib/paintTitle.ts';
-import type { PaintEngine } from '@/features/graffiti/shared/paint-engine/lib/PaintEngine.ts';
-import type { PaintLayer } from '@/features/graffiti/shared/paint-engine/lib/PaintLayer.ts';
+import type { Engine } from '@/features/graffiti/shared/features/paint-engine/types/EngineTypes.ts';
+import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import { OffscreenWall } from '@/features/graffiti/features/animation-director/lib/OffscreenWall.ts';
 import { Slicer } from '@/features/graffiti/features/animation-director/lib/Slicer.ts';
-import { shuffled } from '@/features/graffiti/shared/paint-engine/lib/random.ts';
+import { shuffled } from '@/features/graffiti/shared/features/random/lib/random.ts';
 import type {
   Build,
   Director,
@@ -14,9 +14,9 @@ import type {
   SceneSource,
   Training,
 } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
-import type { AnimationPlaybackState } from '@/shared/animation-playback/AnimationPlaybackTypes.ts';
+import type { AnimationPlaybackState } from '@/shared/features/animation-playback/AnimationPlaybackTypes.ts';
 import { WallPainter } from '@/features/graffiti/features/animation-director/lib/WallPainter.ts';
-import { IDLE_PLAYBACK } from '@/shared/animation-playback/AnimationPlaybackStateConfig.ts';
+import { IDLE_PLAYBACK } from '@/shared/features/animation-playback/AnimationPlaybackStateConfig.ts';
 import { Timeline } from '@/features/graffiti/features/animation-director/lib/Timeline.ts';
 import { TIMING } from '@/features/graffiti/features/animation-director/configs/TimingConfig.ts';
 import { BUILD_SLICE_MS } from '@/features/graffiti/features/animation-director/configs/BuildConfig.ts';
@@ -33,14 +33,14 @@ const MINOR_INTRO_RESIZE = 0.15;
 export class AnimationDirector implements Director {
   private readonly timeline = new Timeline();
   private readonly builds = new Timeline();
-  private readonly engine: PaintEngine;
+  private readonly engine: Engine;
   private readonly dependencies: DirectorDependencies;
   private readonly painter: WallPainter;
 
   private order: number[] = [];
   private training: Training | null = null;
   private build: Build | null = null;
-  private title: PaintLayer | null = null;
+  private title: Layer | null = null;
   private readonly scene: SceneSource;
   private readonly unsubscribeResize: () => void;
   private readonly unsubscribeScene: () => void;
@@ -49,7 +49,7 @@ export class AnimationDirector implements Director {
   private paintedHeight: number;
   private paintedRem: number;
 
-  constructor(engine: PaintEngine, dependencies: DirectorDependencies, scene: SceneSource) {
+  constructor(engine: Engine, dependencies: DirectorDependencies, scene: SceneSource) {
     this.engine = engine;
     this.dependencies = dependencies;
     this.painter = new WallPainter(engine, dependencies.samples);

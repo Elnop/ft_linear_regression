@@ -1,8 +1,8 @@
 import '@/features/docs/styles/code.css';
 import '@/features/docs/styles/figure.css';
 import { useRenderedWidth } from '@/features/docs/hooks/useRenderedWidth.ts';
-import { readRem } from '@/shared/scene/lib/readRem.ts';
-import { textSize } from '@/shared/type-scale/lib/typeScale.ts';
+import { readRem } from '@/shared/features/scene/lib/readRem.ts';
+import { textSize } from '@/shared/features/type-scale/lib/typeScale.ts';
 
 const VIEWBOX_WIDTH = 400;
 
@@ -29,7 +29,10 @@ export function DescentFigure() {
         ref={ref}
         viewBox="0 0 400 230"
         role="img"
-        aria-label="Courbe du coût J en forme de bol, avec des pas successifs qui descendent vers le minimum"
+        aria-label={[
+          'Courbe du coût J en forme de bol,',
+          'avec des pas successifs qui descendent vers le minimum',
+        ].join(' ')}
       >
         <line x1="20" y1="210" x2="390" y2="210" className="figure-axis" />
         <line x1="20" y1="10" x2="20" y2="210" className="figure-axis" />

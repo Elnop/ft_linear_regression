@@ -1,5 +1,5 @@
-import { formatNumber } from '@/features/dashboard/shared/formatting/formatNumber.ts';
-import '@/features/dashboard/shared/panels/panels.css';
+import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
+import '@/features/dashboard/shared/features/panels/panels.css';
 import '@/features/dashboard/features/regression-readout/regression-readout.css';
 
 type PrecisionPanelProps = {

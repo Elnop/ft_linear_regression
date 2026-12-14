@@ -2,7 +2,7 @@ import {
   VIEW_HEIGHT,
   VIEW_WIDTH,
 } from '@/features/graffiti/features/spray-can/configs/ShapeConfig.ts';
-import { LOGO_42 } from '@/features/graffiti/shared/logo/LogoConfig.ts';
+import { LOGO_42 } from '@/features/graffiti/shared/features/logo/LogoConfig.ts';
 
 const BODY = 'M20 108 H120 V306 Q120 316 110 316 H30 Q20 316 20 306 Z';
 const CAP = 'M52 54 V31 Q52 20 63 20 H80 Q90 20 90 31 V54 Z';
@@ -60,7 +60,11 @@ export function SprayCanArt() {
       <path d={BODY} fill="#111115" />
       <rect x="20" y="120" width="100" height="7" style={paint} />
       <path
-        d="M90 127 V176 a4.2 4.2 0 0 0 8.4 0 V127Z M103 127 V150 a2.6 2.6 0 0 0 5.2 0 V127Z M40 127 V139 a2 2 0 0 0 4 0 V127Z"
+        d={[
+          'M90 127 V176 a4.2 4.2 0 0 0 8.4 0 V127Z',
+          'M103 127 V150 a2.6 2.6 0 0 0 5.2 0 V127Z',
+          'M40 127 V139 a2 2 0 0 0 4 0 V127Z',
+        ].join(' ')}
         style={paint}
       />
       <g transform="translate(35.7 152) scale(.5)" fill="#f5f5f7">

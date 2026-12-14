@@ -24,12 +24,12 @@ export default defineConfig({
   projects: [
     {
       name: 'paintless',
-      grep: /@paintless/,
+      grep: /@paintless/u,
       use: { launchOptions: { args: ['--disable-webgl', '--disable-webgl2'] } },
     },
     {
       name: 'painting',
-      grep: /@painting/,
+      grep: /@painting/u,
       timeout: 90_000,
       use: { launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } },
     },

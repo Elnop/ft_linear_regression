@@ -1,29 +1,24 @@
+import { fakeEngine } from '@test-support/fakeEngine.ts';
 import { afterEach, expect, test, vi } from 'vitest';
 import { createStore } from 'zustand/vanilla';
 import { AnimationDirector } from '@/features/graffiti/features/animation-director/lib/AnimationDirector.ts';
 import { wallRegions } from '@/features/graffiti/features/animation-director/lib/wallRegions.ts';
-import { PaintEngine } from '@/features/graffiti/shared/paint-engine/lib/PaintEngine.ts';
-import type { AnimationPlayback } from '@/shared/animation-playback/AnimationPlaybackTypes.ts';
+import type { AnimationPlayback } from '@/shared/features/animation-playback/AnimationPlaybackTypes.ts';
 import {
   IDLE_PLAYBACK,
   IDLE_PLAYBACK_ACTIONS,
-} from '@/shared/animation-playback/AnimationPlaybackStateConfig.ts';
-import { sceneFor } from '@/shared/scene/lib/sceneFor.ts';
-import type { Scene } from '@/shared/scene/types/SceneTypes.ts';
+} from '@/shared/features/animation-playback/AnimationPlaybackStateConfig.ts';
+import { sceneFor } from '@/shared/features/scene/lib/sceneFor.ts';
+import type { Scene } from '@/shared/features/scene/types/SceneTypes.ts';
 
-const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 const cleanups: (() => void)[] = [];
 
 afterEach(() => {
   for (const cleanup of cleanups.splice(0)) cleanup();
-  document.documentElement.style.fontSize = '';
 });
 
 function setup() {
-  const container = document.createElement('div');
-  document.body.append(container);
-  const engine = new PaintEngine(container, PIXEL);
-  engine.ready.catch(() => {});
+  const engine = fakeEngine(1280, 720);
   const reanchor = vi.spyOn(engine, 'reanchor');
   const playback = createStore<AnimationPlayback>()(() => ({
     ...IDLE_PLAYBACK,
@@ -39,7 +34,6 @@ function setup() {
   cleanups.push(() => {
     director.destroy();
     engine.destroy();
-    container.remove();
   });
   return { engine, reanchor, scene, director };
 }

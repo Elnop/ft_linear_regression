@@ -1,27 +1,27 @@
-import { PALETTE } from '@/shared/palette/PaletteConfig.ts';
-import type { Surface } from '@/features/graffiti/shared/paint-engine/types/SurfaceTypes.ts';
-import type { PaintLayer } from '@/features/graffiti/shared/paint-engine/lib/PaintLayer.ts';
+import { PALETTE } from '@/shared/features/palette/PaletteConfig.ts';
+import type { Surface } from '@/features/graffiti/shared/features/paint-engine/types/SurfaceTypes.ts';
+import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import {
   dotJob,
   moveJob,
   pathJob,
 } from '@/features/graffiti/features/animation-director/lib/nozzle.ts';
-import type { Vec2 } from '@/shared/scene/types/GeometryTypes.ts';
+import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
 import {
   mulberry32,
   randomSeed,
   seedFrom,
-} from '@/features/graffiti/shared/paint-engine/lib/random.ts';
-import { readRem } from '@/shared/scene/lib/readRem.ts';
-import { sceneFor } from '@/shared/scene/lib/sceneFor.ts';
-import { titleLetters } from '@/shared/scene/lib/titleLetters.ts';
+} from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { readRem } from '@/shared/features/scene/lib/readRem.ts';
+import { sceneFor } from '@/shared/features/scene/lib/sceneFor.ts';
+import { titleLetters } from '@/shared/features/scene/lib/titleLetters.ts';
 import type { Run } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
-import type { Stroke, TitleLine } from '@/shared/scene/types/TitleTypes.ts';
+import type { Stroke, TitleLine } from '@/shared/features/scene/types/TitleTypes.ts';
 import { NOMINAL_SPEED } from '@/features/graffiti/features/animation-director/configs/NozzleConfig.ts';
-import { STROKE } from '@/shared/scene/configs/TitleConfig.ts';
+import { STROKE } from '@/shared/features/scene/configs/TitleConfig.ts';
 import { TITLE_PAINT } from '@/features/graffiti/features/animation-director/configs/TitlePaintConfig.ts';
 
-export async function paintTitle(engine: Surface, run: Run): Promise<PaintLayer> {
+export async function paintTitle(engine: Surface, run: Run): Promise<Layer> {
   const layout = sceneFor(engine.width, engine.height, readRem()).title;
   const random = mulberry32(randomSeed());
   const { rectangle, em } = layout;
@@ -70,7 +70,7 @@ const STAMP_SPEED = 1e5;
 
 function stamp(
   engine: Surface,
-  layer: PaintLayer,
+  layer: Layer,
   stroke: Stroke,
   width: number,
   pace: number,

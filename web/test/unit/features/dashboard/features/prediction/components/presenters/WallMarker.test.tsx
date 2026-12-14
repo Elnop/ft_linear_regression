@@ -1,7 +1,7 @@
-import { afterEach, beforeAll, expect, test } from 'vitest';
+import { beforeAll, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { WallMarker } from '@/features/dashboard/features/prediction/components/presenters/WallMarker.tsx';
-import { TEXT_STEPS } from '@/shared/type-scale/TypeScaleConfig.ts';
+import { TEXT_STEPS } from '@/shared/features/type-scale/TypeScaleConfig.ts';
 
 const root = document.documentElement;
 
@@ -18,9 +18,6 @@ beforeAll(() => {
   for (const [step, value] of Object.entries(SPACES)) {
     root.style.setProperty(`--space-${step}`, value);
   }
-});
-afterEach(() => {
-  root.style.fontSize = '';
 });
 
 async function renderMarker(props: { x: number; width: number; rem: number; price: number }) {
