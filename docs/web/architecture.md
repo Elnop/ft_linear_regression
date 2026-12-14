@@ -53,7 +53,7 @@ Le code est rangé en couches, et une couche n'importe que les couches en dessou
 La racine d'une feature assemble ses sous-features, et `App.tsx` n'utilise que ces assemblages :
 
 - `web/src/features/graffiti/GraffitiLayout.tsx` place le canvas, les autocollants et la bombe, et lance l'animation (`useAnimationDirector`) ;
-- `web/src/features/dashboard/components/DashboardLayout.tsx` place tous les panneaux du dashboard et reçoit la documentation en prop (`documentation={<DocumentationPage />}`), ce qui lui évite d'importer la feature docs.
+- `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` place tous les panneaux du dashboard et reçoit la documentation en prop (`documentation={<DocumentationPage />}`), ce qui lui évite d'importer la feature docs.
 
 Les types de résultat partagés avec la CLI (`Metrics`, `CostPoint`) sont dans `core/types/CoreTypes.ts`.
 

@@ -1,22 +1,4 @@
 {
-  "src/features/dashboard/components/DashboardLayout.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/components/presenters/Reveal.tsx": {
-    "component-roles/no-restricted-syntax": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/dashboard/features/views/components/presenters/PlainChart.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/graffiti/features/animation-director/lib/WallPainter.ts": {
     "function-size/max-variables": {
       "count": 1

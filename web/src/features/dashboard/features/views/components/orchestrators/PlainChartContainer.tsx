@@ -17,9 +17,7 @@ export function PlainChartContainer() {
         chart={scene.chart}
         scale={{ width: scene.width, rem: scene.rem }}
         rectangle={rectangle}
-        samples={data.samples}
-        line={data.line}
-        prediction={data.prediction}
+        data={data}
       />
     </OverlayPanel>
   );
