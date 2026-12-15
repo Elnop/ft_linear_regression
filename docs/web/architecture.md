@@ -17,14 +17,14 @@ web/src/
 ├── features/
 │   ├── graffiti/                       le mur peint
 │   │   ├── GraffitiLayout.tsx          assemble les sous-features et lance l'animation
-│   │   ├── shared/features/            paint-engine (contrat du moteur : Layer, Engine, Surface, Job, engineStore, physique du flux), random, pixel-ratio, logo
+│   │   ├── shared/features/            paint-engine (contrat du moteur : Layer, Engine, Surface, Job, engineStore, physique du flux), random, easing, pixel-ratio, logo
 │   │   └── features/
 │   │       ├── canvas/                 le moteur : PaintWallContainer, PaintEngine, PaintLayer, Scheduler, renderer WebGL
 │   │       ├── animation-director/     enchaîne titre, points et droites, sans interface
 │   │       ├── spray-can/              la bombe qui suit la buse
 │   │       └── stickers/               les autocollants
 │   ├── dashboard/                      l'interface posée sur le mur
-│   │   ├── components/                 DashboardLayout, HeadBar, Reveal
+│   │   ├── components/                 orchestrators/ (les Dashboard*Layout) et presenters/
 │   │   ├── shared/features/            dashboard-state (kilométrage, vue affichée, lecture de l'animation et de la régression), formatting, panels (style des panneaux)
 │   │   └── features/
 │   │       ├── training/               Taguer, effacer, learning rate, Passer
@@ -102,7 +102,7 @@ Chaque niveau range ses fichiers dans les mêmes dossiers :
 Un dossier de catégorie qui ne contient qu'un fichier disparaît et le fichier remonte d'un niveau. `check-tree` le vérifie, et refuse aussi deux CSS dans un même dossier sans `styles/`, et un CSS posé à côté d'un dossier `styles/`.
 
 - Un fichier qui n'exporte qu'une chose porte son nom (`hexToRgb.ts`, `PaintEngine.ts`, `pick.ts`).
-- Une famille de fonctions du même métier partage un fichier en minuscules nommé par ce métier (`random.ts`, `nozzle.ts`, `training.ts`, `animationPlaybackSelectors.ts`). Deux métiers différents vont dans deux fichiers.
+- Une famille de fonctions du même métier partage un fichier en minuscules nommé par ce métier (`nozzle.ts`, `training.ts`, `animationPlaybackSelectors.ts`). Deux métiers différents vont dans deux fichiers.
 - Un store suit la même forme partout : `xStore.ts` exporte le store et ses actions (`xActions`), et un hook `useX.ts` le lit.
 - Les props d'un composant `X` ont un type nommé `XProps`, jamais un objet écrit dans la signature.
 
