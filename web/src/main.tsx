@@ -9,7 +9,7 @@ applyPalette(document.documentElement);
 applyTypeScale(document.documentElement);
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+	<StrictMode>
+		<App />
+	</StrictMode>,
 );

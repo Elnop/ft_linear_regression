@@ -15,23 +15,23 @@ const USAGE = `Usage: npm run train -- [dataset.csv] [--lr <rate>] [--iterations
   -h, --help        show this help`;
 
 function parseLearningRate(text: string): number {
-  const value = Number(text);
-  if (text.trim() === '' || !Number.isFinite(value) || value <= 0) {
-    fail(`--lr must be a positive number, got "${text}"`);
-  }
-  return value;
+	const value = Number(text);
+	if (text.trim() === '' || !Number.isFinite(value) || value <= 0) {
+		fail(`--lr must be a positive number, got "${text}"`);
+	}
+	return value;
 }
 
 function parseIterations(text: string): number {
-  if (!/^\d+$/u.test(text)) fail(`--iterations must be a non-negative integer, got "${text}"`);
-  const value = Number(text);
-  if (!Number.isSafeInteger(value)) fail(`--iterations is too large: "${text}"`);
-  return value;
+	if (!/^\d+$/u.test(text)) fail(`--iterations must be a non-negative integer, got "${text}"`);
+	const value = Number(text);
+	if (!Number.isSafeInteger(value)) fail(`--iterations is too large: "${text}"`);
+	return value;
 }
 
 const { values, datasetPath } = parseCli(USAGE, {
-  lr: { type: 'string', default: String(DEFAULT_TRAIN.learningRate) },
-  iterations: { type: 'string', default: String(DEFAULT_TRAIN.iterations) },
+	lr: { type: 'string', default: String(DEFAULT_TRAIN.learningRate) },
+	iterations: { type: 'string', default: String(DEFAULT_TRAIN.iterations) },
 });
 const learningRate = parseLearningRate(values.lr);
 const iterations = parseIterations(values.iterations);
@@ -42,15 +42,15 @@ console.log(`Training: lr=${learningRate}, iterations=${iterations}`);
 
 let last: TrainStep | undefined;
 try {
-  for (const step of trainSteps(data, { learningRate, iterations })) last = step;
+	for (const step of trainSteps(data, { learningRate, iterations })) last = step;
 } catch (error) {
-  fail(errorMessage(error));
+	fail(errorMessage(error));
 }
 
 if (!last || hasDiverged(last)) {
-  fail(
-    `training diverged at iteration ${last?.iteration ?? 0}, model not saved (try a smaller --lr)`,
-  );
+	fail(
+		`training diverged at iteration ${last?.iteration ?? 0}, model not saved (try a smaller --lr)`,
+	);
 }
 
 console.log(`Done: theta0=${last.theta0}  theta1=${last.theta1}  cost=${last.cost.toFixed(2)}`);

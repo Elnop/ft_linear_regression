@@ -1,38 +1,38 @@
 .documentation-tabs {
-  display: flex;
-  gap: var(--space-8);
-  margin-bottom: calc(var(--space-16) * -1);
+	display: flex;
+	gap: var(--space-8);
+	margin-bottom: calc(var(--space-16) * -1);
 }
 .documentation-tab {
-  min-height: 2.75rem;
-  padding: 0 1.375rem;
-  border-radius: var(--space-12);
-  border: 1px solid var(--glass-line);
-  background: var(--black-28);
-  color: var(--ink-dimmed);
-  cursor: pointer;
-  font: 500 var(--text-sm) var(--monospace);
-  letter-spacing: 0.02em;
-  transition:
-    color 0.2s,
-    background 0.2s,
-    border-color 0.2s;
+	min-height: 2.75rem;
+	padding: 0 1.375rem;
+	border-radius: var(--space-12);
+	border: 1px solid var(--glass-line);
+	background: var(--black-28);
+	color: var(--ink-dimmed);
+	cursor: pointer;
+	font: 500 var(--text-sm) var(--monospace);
+	letter-spacing: 0.02em;
+	transition:
+		color 0.2s,
+		background 0.2s,
+		border-color 0.2s;
 }
 .documentation-tab:hover {
-  color: var(--ink);
+	color: var(--ink);
 }
 .documentation-tab[aria-selected='true'] {
-  color: var(--background);
-  background: var(--acid);
-  border-color: var(--acid);
+	color: var(--background);
+	background: var(--acid);
+	border-color: var(--acid);
 }
 .documentation-tab:focus-visible {
-  outline: 3px solid var(--cyan);
-  outline-offset: 2px;
+	outline: 3px solid var(--cyan);
+	outline-offset: 2px;
 }
 
 @media (max-width: 63.99em) {
-  .documentation-tabs {
-    margin-bottom: calc(var(--space-8) * -1);
-  }
+	.documentation-tabs {
+		margin-bottom: calc(var(--space-8) * -1);
+	}
 }

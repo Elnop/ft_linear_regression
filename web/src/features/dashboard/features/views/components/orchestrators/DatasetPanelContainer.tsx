@@ -6,13 +6,13 @@ import { useViewShown } from '@/features/dashboard/shared/features/dashboard-sta
 import { useScene } from '@/shared/features/scene/useScene.ts';
 
 export function DatasetPanelContainer() {
-  const { width, chart } = useScene();
-  const visible = useViewShown('dataset');
-  const rows = useDatasetRows();
+	const { width, chart } = useScene();
+	const visible = useViewShown('dataset');
+	const rows = useDatasetRows();
 
-  return (
-    <OverlayPanel visible={visible} rectangle={overlayRectangle(chart, width)}>
-      <DatasetPanel rows={rows} />
-    </OverlayPanel>
-  );
+	return (
+		<OverlayPanel visible={visible} rectangle={overlayRectangle(chart, width)}>
+			<DatasetPanel rows={rows} />
+		</OverlayPanel>
+	);
 }

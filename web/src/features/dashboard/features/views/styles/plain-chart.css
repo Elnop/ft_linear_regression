@@ -1,41 +1,41 @@
 .plain-grid line {
-  stroke: color-mix(in srgb, var(--ink) 8%, transparent);
-  stroke-width: 1;
+	stroke: color-mix(in srgb, var(--ink) 8%, transparent);
+	stroke-width: 1;
 }
 .plain-axis {
-  fill: none;
-  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
-  stroke-width: 1.5;
+	fill: none;
+	stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+	stroke-width: 1.5;
 }
 .plain-text text {
-  fill: var(--ink-dimmed);
-  font-variant-numeric: tabular-nums;
+	fill: var(--ink-dimmed);
+	font-variant-numeric: tabular-nums;
 }
 .plain-line {
-  stroke: var(--magenta);
-  stroke-width: 2.5;
-  stroke-linecap: round;
+	stroke: var(--magenta);
+	stroke-width: 2.5;
+	stroke-linecap: round;
 }
 .plain-points circle {
-  fill: var(--cyan);
-  stroke: var(--panel);
-  stroke-width: 1.5;
+	fill: var(--cyan);
+	stroke: var(--panel);
+	stroke-width: 1.5;
 }
 .plain-prediction line {
-  stroke: var(--acid);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 5;
+	stroke: var(--acid);
+	stroke-width: 1.5;
+	stroke-dasharray: 3 5;
 }
 .plain-prediction circle {
-  fill: var(--acid);
-  stroke: var(--panel);
-  stroke-width: 2;
+	fill: var(--acid);
+	stroke: var(--panel);
+	stroke-width: 2;
 }
 .plain-prediction text {
-  fill: var(--acid);
-  font-weight: 500;
-  paint-order: stroke;
-  stroke: var(--panel);
-  stroke-width: 4px;
-  stroke-linejoin: round;
+	fill: var(--acid);
+	font-weight: 500;
+	paint-order: stroke;
+	stroke: var(--panel);
+	stroke-width: 4px;
+	stroke-linejoin: round;
 }

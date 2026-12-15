@@ -1,3 +1,3 @@
 export function normalizeMileage(text: string): string {
-  return text.replaceAll(/\s/gu, '').replace(',', '.');
+	return text.replaceAll(/\s/gu, '').replace(',', '.');
 }

@@ -3,6 +3,6 @@ import { viewActions } from '@/features/dashboard/shared/features/dashboard-stat
 import { useView } from '@/features/dashboard/shared/features/dashboard-state/hooks/useView.ts';
 
 export function ViewTogglesContainer() {
-  const view = useView();
-  return <ViewToggles view={view} onToggle={viewActions.toggle} />;
+	const view = useView();
+	return <ViewToggles view={view} onToggle={viewActions.toggle} />;
 }

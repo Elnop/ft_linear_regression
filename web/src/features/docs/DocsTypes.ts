@@ -3,11 +3,11 @@ import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
 import type { TABS } from '@/features/docs/TabsConfig.ts';
 
 export type DocStep = {
-  section: string;
-  label: string;
-  title: string;
-  aside: ReactNode;
-  children: ReactNode;
+	section: string;
+	label: string;
+	title: string;
+	aside: ReactNode;
+	children: ReactNode;
 };
 
 export type TabId = (typeof TABS)[number]['id'];
@@ -15,36 +15,36 @@ export type TabId = (typeof TABS)[number]['id'];
 export type TableOfContentsSection = { title: string; items: { step: DocStep; index: number }[] };
 
 export type Token = {
-  kind: 'string' | 'number' | 'keyword' | 'type' | 'call' | 'text';
-  text: string;
-  offset: number;
+	kind: 'string' | 'number' | 'keyword' | 'type' | 'call' | 'text';
+	text: string;
+	offset: number;
 };
 
 export type DocFigures = {
-  sampleCount: number;
-  firstSamples: [Sample, Sample];
-  kmMin: number;
-  kmMax: number;
-  meanSquaredKm: number;
-  learningRate: number;
-  iterations: number;
-  descent: Thetas & { cost: number };
-  leastSquares: Thetas;
-  r2: number;
-  rmse: number;
-  mae: number;
-  meanPrice: number;
-  exampleMileage: number;
-  examplePrice: number;
-  divergentLearningRate: number;
-  divergenceIteration: number;
+	sampleCount: number;
+	firstSamples: [Sample, Sample];
+	kmMin: number;
+	kmMax: number;
+	meanSquaredKm: number;
+	learningRate: number;
+	iterations: number;
+	descent: Thetas & { cost: number };
+	leastSquares: Thetas;
+	r2: number;
+	rmse: number;
+	mae: number;
+	meanPrice: number;
+	exampleMileage: number;
+	examplePrice: number;
+	divergentLearningRate: number;
+	divergenceIteration: number;
 };
 
 export type FigurePoint = { x: number; y: number };
 
 export type DescentGeometry = {
-  path: string;
-  start: FigurePoint;
-  dots: FigurePoint[];
-  strides: { from: FigurePoint; to: FigurePoint }[];
+	path: string;
+	start: FigurePoint;
+	dots: FigurePoint[];
+	strides: { from: FigurePoint; to: FigurePoint }[];
 };

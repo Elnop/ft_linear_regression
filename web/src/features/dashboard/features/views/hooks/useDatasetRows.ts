@@ -4,10 +4,10 @@ import { useRegression } from '@/features/dashboard/shared/features/dashboard-st
 import type { DatasetRow } from '@/features/dashboard/features/views/types/DatasetPanelTypes.ts';
 
 export function useDatasetRows(): DatasetRow[] {
-  const thetas = useRegression(selectUsableThetas);
-  const samples = useRegression((state) => state.samples);
-  return samples.map((sample) => ({
-    ...sample,
-    estimate: displayableEstimate(thetas, sample.km),
-  }));
+	const thetas = useRegression(selectUsableThetas);
+	const samples = useRegression((state) => state.samples);
+	return samples.map((sample) => ({
+		...sample,
+		estimate: displayableEstimate(thetas, sample.km),
+	}));
 }

@@ -4,7 +4,7 @@ import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashb
 import { prefersReducedMotion } from '@/shared/features/scroll/lib/prefersReducedMotion.ts';
 
 export function SkipButtonContainer() {
-  const canSkip = useAnimationPlayback(selectCanSkip);
-  const skip = useAnimationPlayback((state) => state.skip);
-  return <SkipButton visible={canSkip && !prefersReducedMotion()} onSkip={skip} />;
+	const canSkip = useAnimationPlayback(selectCanSkip);
+	const skip = useAnimationPlayback((state) => state.skip);
+	return <SkipButton visible={canSkip && !prefersReducedMotion()} onSkip={skip} />;
 }

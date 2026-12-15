@@ -8,7 +8,7 @@ export const SHOULDER = 'M20 106 C20 82 42 68 58 63 H82 C98 68 120 82 120 106 Z'
 export const MONOSPACE_FONT = 'JetBrains Mono, monospace';
 export const PAINT_FILL = { fill: 'var(--paint)' };
 export const DRIPS = [
-  'M90 127 V176 a4.2 4.2 0 0 0 8.4 0 V127Z',
-  'M103 127 V150 a2.6 2.6 0 0 0 5.2 0 V127Z',
-  'M40 127 V139 a2 2 0 0 0 4 0 V127Z',
+	'M90 127 V176 a4.2 4.2 0 0 0 8.4 0 V127Z',
+	'M103 127 V150 a2.6 2.6 0 0 0 5.2 0 V127Z',
+	'M40 127 V139 a2 2 0 0 0 4 0 V127Z',
 ].join(' ');

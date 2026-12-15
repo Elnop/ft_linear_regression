@@ -5,13 +5,13 @@ import { useScene } from '@/shared/features/scene/useScene.ts';
 import '@/features/graffiti/features/stickers/stickers.css';
 
 export function StickersContainer() {
-  const scene = useScene();
-  const stickers = useMemo(() => placeStickers(scene), [scene]);
-  return (
-    <div className="wall-stickers" aria-hidden="true">
-      {stickers.map((sticker) => (
-        <Sticker key={`${sticker.art.name}-${sticker.damage.seed}`} {...sticker} />
-      ))}
-    </div>
-  );
+	const scene = useScene();
+	const stickers = useMemo(() => placeStickers(scene), [scene]);
+	return (
+		<div className="wall-stickers" aria-hidden="true">
+			{stickers.map((sticker) => (
+				<Sticker key={`${sticker.art.name}-${sticker.damage.seed}`} {...sticker} />
+			))}
+		</div>
+	);
 }

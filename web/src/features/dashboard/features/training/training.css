@@ -1,112 +1,112 @@
 .dashboard-bar {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.875rem 1.625rem;
-  padding: var(--space-12) 1.125rem;
-  border-radius: 1.125rem;
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.875rem 1.625rem;
+	padding: var(--space-12) 1.125rem;
+	border-radius: 1.125rem;
 }
 .bar-buttons {
-  display: flex;
-  gap: var(--space-10);
+	display: flex;
+	gap: var(--space-10);
 }
 .button-train {
-  display: flex;
-  align-items: center;
-  gap: var(--space-10);
-  height: var(--space-48);
-  padding: 0 1.375rem;
-  border-radius: var(--space-12);
-  border: 0;
-  cursor: pointer;
-  background: var(--magenta);
-  color: var(--on-accent);
-  font-family: var(--anton);
-  font-size: var(--text-lg);
-  letter-spacing: 0.06em;
-  box-shadow: 3px 4px 0 var(--black-55);
+	display: flex;
+	align-items: center;
+	gap: var(--space-10);
+	height: var(--space-48);
+	padding: 0 1.375rem;
+	border-radius: var(--space-12);
+	border: 0;
+	cursor: pointer;
+	background: var(--magenta);
+	color: var(--on-accent);
+	font-family: var(--anton);
+	font-size: var(--text-lg);
+	letter-spacing: 0.06em;
+	box-shadow: 3px 4px 0 var(--black-55);
 }
 .button-train:disabled {
-  cursor: default;
-  opacity: 0.55;
+	cursor: default;
+	opacity: 0.55;
 }
 .button-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-48);
-  height: var(--space-48);
-  border-radius: var(--space-12);
-  cursor: pointer;
-  background: var(--white-07);
-  border: 1px solid var(--white-20);
-  color: var(--ink);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--space-48);
+	height: var(--space-48);
+	border-radius: var(--space-12);
+	cursor: pointer;
+	background: var(--white-07);
+	border: 1px solid var(--white-20);
+	color: var(--ink);
 }
 .button-icon:disabled {
-  cursor: default;
-  opacity: 0.45;
+	cursor: default;
+	opacity: 0.45;
 }
 /* The slider and its value move under the label when both no longer fit on one line. */
 .learning-rate {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-6) var(--space-12);
-  flex: 1 1 auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-6) var(--space-12);
+	flex: 1 1 auto;
 }
 .learning-rate .label {
-  white-space: nowrap;
+	white-space: nowrap;
 }
 .learning-rate-slider {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  flex: 1 1 10rem;
+	display: flex;
+	align-items: center;
+	gap: var(--space-12);
+	flex: 1 1 10rem;
 }
 .learning-rate input {
-  flex: 1 1 auto;
-  min-width: 5rem;
-  accent-color: var(--magenta);
+	flex: 1 1 auto;
+	min-width: 5rem;
+	accent-color: var(--magenta);
 }
 .learning-rate output {
-  font-size: var(--text-base);
-  font-weight: 500;
-  min-width: 2.75rem;
-  color: var(--white);
-  font-variant-numeric: tabular-nums;
+	font-size: var(--text-base);
+	font-weight: 500;
+	min-width: 2.75rem;
+	color: var(--white);
+	font-variant-numeric: tabular-nums;
 }
 .training-hint {
-  position: absolute;
-  right: 1.375rem;
-  top: -1.875rem;
-  font-family: var(--marker);
-  font-size: var(--text-md);
-  color: var(--danger);
-  transform: rotate(-3deg);
-  text-shadow: 2px 2px 0 var(--black-80);
-  white-space: nowrap;
-  pointer-events: none;
+	position: absolute;
+	right: 1.375rem;
+	top: -1.875rem;
+	font-family: var(--marker);
+	font-size: var(--text-md);
+	color: var(--danger);
+	transform: rotate(-3deg);
+	text-shadow: 2px 2px 0 var(--black-80);
+	white-space: nowrap;
+	pointer-events: none;
 }
 .button-skip {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  height: 2.75rem;
-  padding: 0 1.125rem;
-  border-radius: var(--space-12);
-  cursor: pointer;
-  color: var(--ink);
-  font: 500 var(--text-sm) var(--monospace);
-  letter-spacing: 0.02em;
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: var(--space-8);
+	height: 2.75rem;
+	padding: 0 1.125rem;
+	border-radius: var(--space-12);
+	cursor: pointer;
+	color: var(--ink);
+	font: 500 var(--text-sm) var(--monospace);
+	letter-spacing: 0.02em;
 }
 
 @media (max-width: 63.99em) {
-  .dashboard-bar {
-    gap: 0.875rem 1.125rem;
-  }
-  .training-hint {
-    position: static;
-  }
+	.dashboard-bar {
+		gap: 0.875rem 1.125rem;
+	}
+	.training-hint {
+		position: static;
+	}
 }

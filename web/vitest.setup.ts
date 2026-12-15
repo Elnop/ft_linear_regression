@@ -1,5 +1,5 @@
 import { afterEach } from 'vitest';
 
 afterEach(() => {
-  if (typeof document !== 'undefined') document.documentElement.style.fontSize = '';
+	if (typeof document !== 'undefined') document.documentElement.style.fontSize = '';
 });

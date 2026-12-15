@@ -3,5 +3,5 @@ import { animationPlaybackStore } from '@/shared/features/animation-playback/ani
 import type { AnimationPlayback } from '@/shared/features/animation-playback/AnimationPlaybackTypes.ts';
 
 export function useAnimationPlayback<T>(selector: (state: AnimationPlayback) => T): T {
-  return useStore(animationPlaybackStore, selector);
+	return useStore(animationPlaybackStore, selector);
 }

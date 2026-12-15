@@ -4,15 +4,15 @@ import { predictionActions } from '@/features/dashboard/shared/features/dashboar
 import { useKm } from '@/features/dashboard/shared/features/dashboard-state/hooks/useKm.ts';
 
 export function PredictPanelContainer() {
-  const km = useKm();
-  const { invalid, outOfRange, price } = usePrediction();
-  return (
-    <PredictPanel
-      value={km}
-      onChange={predictionActions.setKm}
-      invalid={invalid}
-      outOfRange={outOfRange}
-      price={price}
-    />
-  );
+	const km = useKm();
+	const { invalid, outOfRange, price } = usePrediction();
+	return (
+		<PredictPanel
+			value={km}
+			onChange={predictionActions.setKm}
+			invalid={invalid}
+			outOfRange={outOfRange}
+			price={price}
+		/>
+	);
 }

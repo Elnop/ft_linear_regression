@@ -2,7 +2,7 @@ import { useRegression } from '@/features/dashboard/shared/features/dashboard-st
 import { useTrainingOptions } from '@/features/dashboard/features/training/hooks/useTrainingOptions.ts';
 
 export function useWarn(): boolean {
-  const diverged = useRegression((state) => state.diverged);
-  const willDiverge = useTrainingOptions((state) => state.willDiverge);
-  return diverged || willDiverge;
+	const diverged = useRegression((state) => state.diverged);
+	const willDiverge = useTrainingOptions((state) => state.willDiverge);
+	return diverged || willDiverge;
 }

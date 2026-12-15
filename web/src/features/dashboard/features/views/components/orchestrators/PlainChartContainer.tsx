@@ -6,19 +6,19 @@ import { useViewShown } from '@/features/dashboard/shared/features/dashboard-sta
 import { useScene } from '@/shared/features/scene/useScene.ts';
 
 export function PlainChartContainer() {
-  const scene = useScene();
-  const visible = useViewShown('chart');
-  const rectangle = overlayRectangle(scene.chart, scene.width);
-  const data = usePlainChartData(scene.chart);
+	const scene = useScene();
+	const visible = useViewShown('chart');
+	const rectangle = overlayRectangle(scene.chart, scene.width);
+	const data = usePlainChartData(scene.chart);
 
-  return (
-    <OverlayPanel visible={visible} rectangle={rectangle}>
-      <PlainChart
-        chart={scene.chart}
-        scale={{ width: scene.width, rem: scene.rem }}
-        rectangle={rectangle}
-        data={data}
-      />
-    </OverlayPanel>
-  );
+	return (
+		<OverlayPanel visible={visible} rectangle={rectangle}>
+			<PlainChart
+				chart={scene.chart}
+				scale={{ width: scene.width, rem: scene.rem }}
+				rectangle={rectangle}
+				data={data}
+			/>
+		</OverlayPanel>
+	);
 }

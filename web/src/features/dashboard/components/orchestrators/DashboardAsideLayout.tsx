@@ -6,18 +6,18 @@ import { selectInterfaceVisible } from '@/features/dashboard/shared/features/das
 import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashboard-state/hooks/useAnimationPlayback.ts';
 
 export function DashboardAsideLayout() {
-  const visible = useAnimationPlayback(selectInterfaceVisible);
-  return (
-    <Reveal
-      visible={visible}
-      from={{ x: 24 }}
-      as="aside"
-      label="Prédiction et précision"
-      className="dashboard-aside"
-    >
-      <PredictPanelContainer />
-      <CostPanelContainer />
-      <PrecisionPanelContainer />
-    </Reveal>
-  );
+	const visible = useAnimationPlayback(selectInterfaceVisible);
+	return (
+		<Reveal
+			visible={visible}
+			from={{ x: 24 }}
+			as="aside"
+			label="Prédiction et précision"
+			className="dashboard-aside"
+		>
+			<PredictPanelContainer />
+			<CostPanelContainer />
+			<PrecisionPanelContainer />
+		</Reveal>
+	);
 }

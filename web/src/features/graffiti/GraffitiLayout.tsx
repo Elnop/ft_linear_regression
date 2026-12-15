@@ -4,12 +4,12 @@ import { StickersContainer } from '@/features/graffiti/features/stickers/compone
 import { useAnimationDirector } from '@/features/graffiti/features/animation-director/useAnimationDirector.ts';
 
 export function GraffitiLayout() {
-  useAnimationDirector();
-  return (
-    <>
-      <PaintWallContainer />
-      <StickersContainer />
-      <SprayCanContainer />
-    </>
-  );
+	useAnimationDirector();
+	return (
+		<>
+			<PaintWallContainer />
+			<StickersContainer />
+			<SprayCanContainer />
+		</>
+	);
 }

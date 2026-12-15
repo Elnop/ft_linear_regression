@@ -2,29 +2,29 @@ import { CostCurve } from '@/features/dashboard/features/regression-readout/comp
 import { COST_CHART } from '@/features/dashboard/features/regression-readout/CostChartConfig.ts';
 
 type CostChartProps = {
-  points: string;
-  color: string;
-  iterations: number;
+	points: string;
+	color: string;
+	iterations: number;
 };
 
 export function CostChart({ points, color, iterations }: CostChartProps) {
-  return (
-    <svg
-      viewBox={`0 0 ${COST_CHART.width} ${COST_CHART.height}`}
-      role="img"
-      aria-label={`Évolution du coût sur ${iterations} itérations`}
-      className="cost-chart"
-    >
-      <line
-        className="cost-baseline"
-        x1="0"
-        y1={COST_CHART.height}
-        x2={COST_CHART.width}
-        y2={COST_CHART.height}
-        strokeWidth="1"
-        strokeDasharray="3 5"
-      />
-      {points && <CostCurve points={points} color={color} />}
-    </svg>
-  );
+	return (
+		<svg
+			viewBox={`0 0 ${COST_CHART.width} ${COST_CHART.height}`}
+			role="img"
+			aria-label={`Évolution du coût sur ${iterations} itérations`}
+			className="cost-chart"
+		>
+			<line
+				className="cost-baseline"
+				x1="0"
+				y1={COST_CHART.height}
+				x2={COST_CHART.width}
+				y2={COST_CHART.height}
+				strokeWidth="1"
+				strokeDasharray="3 5"
+			/>
+			{points && <CostCurve points={points} color={color} />}
+		</svg>
+	);
 }

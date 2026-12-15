@@ -3,11 +3,11 @@ import { CanNameLabel } from '@/features/graffiti/features/spray-can/components/
 import { CanVolumeLabel } from '@/features/graffiti/features/spray-can/components/presenters/CanVolumeLabel.tsx';
 
 export function CanLabels() {
-  return (
-    <>
-      <CanNameLabel />
-      <CanFormulaLabel />
-      <CanVolumeLabel />
-    </>
-  );
+	return (
+		<>
+			<CanNameLabel />
+			<CanFormulaLabel />
+			<CanVolumeLabel />
+		</>
+	);
 }

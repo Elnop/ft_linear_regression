@@ -6,12 +6,12 @@ import { WearResidue } from '@/features/graffiti/features/stickers/components/pr
 type WearFilterProps = { id: string; seed: number; scrape: number };
 
 export function WearFilter({ id, seed, scrape }: WearFilterProps) {
-  return (
-    <filter id={`${id}-wear`} x="0" y="0" width="100%" height="100%">
-      <WearBlob seed={seed} scrape={scrape} />
-      <WearPrint seed={seed} />
-      <WearResidue seed={seed} />
-      <WearHoles />
-    </filter>
-  );
+	return (
+		<filter id={`${id}-wear`} x="0" y="0" width="100%" height="100%">
+			<WearBlob seed={seed} scrape={scrape} />
+			<WearPrint seed={seed} />
+			<WearResidue seed={seed} />
+			<WearHoles />
+		</filter>
+	);
 }

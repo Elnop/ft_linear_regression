@@ -5,7 +5,7 @@ import type { View } from '@/features/dashboard/shared/features/dashboard-state/
 import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashboard-state/hooks/useAnimationPlayback.ts';
 
 export function useView(): View {
-  const chosen = useStore(viewStore, (state) => state.view);
-  const painted = useAnimationPlayback((state) => state.painted);
-  return shownView(chosen, painted);
+	const chosen = useStore(viewStore, (state) => state.view);
+	const painted = useAnimationPlayback((state) => state.painted);
+	return shownView(chosen, painted);
 }

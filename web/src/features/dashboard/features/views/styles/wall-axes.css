@@ -1,20 +1,20 @@
 .wall-axes {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 3;
 }
 .wall-axes-grid {
-  stroke: color-mix(in srgb, var(--ink) 9%, transparent);
+	stroke: color-mix(in srgb, var(--ink) 9%, transparent);
 }
 .wall-axes-chalk {
-  stroke: color-mix(in srgb, var(--ink) 62%, transparent);
+	stroke: color-mix(in srgb, var(--ink) 62%, transparent);
 }
 .axis-text {
-  font-family: var(--marker);
-  fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--night-85);
-  stroke-width: 4px;
-  stroke-linejoin: round;
+	font-family: var(--marker);
+	fill: var(--ink);
+	paint-order: stroke;
+	stroke: var(--night-85);
+	stroke-width: 4px;
+	stroke-linejoin: round;
 }

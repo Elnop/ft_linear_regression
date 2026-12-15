@@ -6,11 +6,11 @@ import type { Damage } from '@/features/graffiti/features/stickers/StickersTypes
 type StickerFiltersProps = { id: string; damage: Damage };
 
 export function StickerFilters({ id, damage }: StickerFiltersProps) {
-  return (
-    <>
-      <WearFilter id={id} seed={damage.seed} scrape={damage.scrape} />
-      <ResidueFilter id={id} seed={damage.seed} />
-      <BackFilter id={id} />
-    </>
-  );
+	return (
+		<>
+			<WearFilter id={id} seed={damage.seed} scrape={damage.scrape} />
+			<ResidueFilter id={id} seed={damage.seed} />
+			<BackFilter id={id} />
+		</>
+	);
 }

@@ -3,23 +3,23 @@ import { NorminetteOuterBorder } from '@/features/graffiti/features/stickers/com
 import { NorminetteStamp } from '@/features/graffiti/features/stickers/components/presenters/NorminetteStamp.tsx';
 
 export function NorminetteArt() {
-  return (
-    <>
-      <rect width="180" height="82" rx="8" fill="#f6f2e8" />
-      <NorminetteOuterBorder />
-      <NorminetteInnerBorder />
-      <text
-        x="90"
-        y="44"
-        textAnchor="middle"
-        fontFamily="var(--anton)"
-        fontSize="26"
-        fill="#1f9d55"
-        letterSpacing="2"
-      >
-        NORMINETTE
-      </text>
-      <NorminetteStamp />
-    </>
-  );
+	return (
+		<>
+			<rect width="180" height="82" rx="8" fill="#f6f2e8" />
+			<NorminetteOuterBorder />
+			<NorminetteInnerBorder />
+			<text
+				x="90"
+				y="44"
+				textAnchor="middle"
+				fontFamily="var(--anton)"
+				fontSize="26"
+				fill="#1f9d55"
+				letterSpacing="2"
+			>
+				NORMINETTE
+			</text>
+			<NorminetteStamp />
+		</>
+	);
 }

@@ -5,8 +5,8 @@ import { selectIntro } from '@/features/dashboard/shared/features/dashboard-stat
 import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashboard-state/hooks/useAnimationPlayback.ts';
 
 export function ControlBarContainer() {
-  const intro = useAnimationPlayback(selectIntro);
-  const training = useTrainingControl();
-  const learningRate = useLearningRateControl();
-  return <ControlBar disabled={intro} training={training} learningRate={learningRate} />;
+	const intro = useAnimationPlayback(selectIntro);
+	const training = useTrainingControl();
+	const learningRate = useLearningRateControl();
+	return <ControlBar disabled={intro} training={training} learningRate={learningRate} />;
 }

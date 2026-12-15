@@ -10,19 +10,19 @@ import { TypescriptArt } from '@/features/graffiti/features/stickers/components/
 import type { ArtName } from '@/features/graffiti/features/stickers/StickersTypes.ts';
 
 const BODIES: Record<ArtName, () => ReactNode> = {
-  logo42: Logo42Art,
-  piscine: PiscineArt,
-  formula: FormulaArt,
-  car: CarArt,
-  typescript: TypescriptArt,
-  react: ReactArt,
-  norminette: NorminetteArt,
-  descent: DescentArt,
+	logo42: Logo42Art,
+	piscine: PiscineArt,
+	formula: FormulaArt,
+	car: CarArt,
+	typescript: TypescriptArt,
+	react: ReactArt,
+	norminette: NorminetteArt,
+	descent: DescentArt,
 };
 
 type StickerBodyProps = { name: ArtName };
 
 export function StickerBody({ name }: StickerBodyProps) {
-  const Body = BODIES[name];
-  return <Body />;
+	const Body = BODIES[name];
+	return <Body />;
 }

@@ -3,11 +3,11 @@ import { PiscineSubtitle } from '@/features/graffiti/features/stickers/component
 import { PiscineTitle } from '@/features/graffiti/features/stickers/components/presenters/PiscineTitle.tsx';
 
 export function PiscineArt() {
-  return (
-    <>
-      <PiscineBadge />
-      <PiscineTitle />
-      <PiscineSubtitle />
-    </>
-  );
+	return (
+		<>
+			<PiscineBadge />
+			<PiscineTitle />
+			<PiscineSubtitle />
+		</>
+	);
 }
