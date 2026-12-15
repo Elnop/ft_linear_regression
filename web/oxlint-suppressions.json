@@ -99,46 +99,6 @@
       "count": 1
     }
   },
-  "src/shared/features/scene/lib/chartMapping.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/shared/features/scene/lib/lineSegment.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/shared/features/scene/lib/smoothStroke.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/shared/features/scene/lib/titleLayout.ts": {
-    "function-size/max-variables": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "src/shared/features/scene/lib/titleLetters.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "test/e2e/fixtures.ts": {
     "function-size/max-functions": {
       "count": 1
