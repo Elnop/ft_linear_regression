@@ -22,7 +22,7 @@ export function DatasetPanel({ rows }: DatasetPanelProps) {
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <DatasetTableRow key={`${row.km}-${row.price}`} row={row} rank={index + 1} />
+            <DatasetTableRow key={row.line} row={row} rank={index + 1} />
           ))}
         </tbody>
       </table>

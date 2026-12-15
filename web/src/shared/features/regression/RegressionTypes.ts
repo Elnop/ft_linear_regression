@@ -1,7 +1,7 @@
-import type { CostPoint, Metrics, Sample, Thetas } from '@core/types/CoreTypes.ts';
+import type { CostPoint, DatasetSample, Metrics, Thetas } from '@core/types/CoreTypes.ts';
 
 export type RegressionState = {
-  samples: Sample[];
+  samples: DatasetSample[];
   thetas: Thetas | null;
   iteration: number | null;
   metrics: Metrics | null;

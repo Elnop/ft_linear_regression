@@ -7,7 +7,7 @@ const figures = docFigures(parseDataset(raw));
 
 test('the figures of data.csv', () => {
   expect(figures.sampleCount).toBe(24);
-  expect(figures.firstSamples[0]).toStrictEqual({ km: 240000, price: 3650 });
+  expect(figures.firstSamples[0]).toStrictEqual({ km: 240000, price: 3650, line: 2 });
   expect(figures.kmMin).toBe(22899);
   expect(figures.kmMax).toBe(240000);
   expect(figures.divergenceIteration).toBe(392);
