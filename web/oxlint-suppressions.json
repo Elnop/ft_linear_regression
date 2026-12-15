@@ -98,10 +98,5 @@
     "function-size/max-variables": {
       "count": 1
     }
-  },
-  "test/e2e/fixtures.ts": {
-    "function-size/max-functions": {
-      "count": 1
-    }
   }
 }
