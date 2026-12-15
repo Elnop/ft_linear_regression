@@ -90,13 +90,5 @@
     "max-params": {
       "count": 1
     }
-  },
-  "src/features/graffiti/shared/features/random/lib/random.ts": {
-    "function-size/max-functions": {
-      "count": 1
-    },
-    "function-size/max-variables": {
-      "count": 1
-    }
   }
 }
