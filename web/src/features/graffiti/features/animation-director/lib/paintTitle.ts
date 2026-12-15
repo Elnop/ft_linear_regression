@@ -7,11 +7,9 @@ import {
   pathJob,
 } from '@/features/graffiti/features/animation-director/lib/nozzle.ts';
 import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
-import {
-  mulberry32,
-  randomSeed,
-  seedFrom,
-} from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/mulberry32.ts';
+import { randomSeed } from '@/features/graffiti/features/animation-director/lib/randomSeed.ts';
+import { seedFrom } from '@/features/graffiti/features/animation-director/lib/seedFrom.ts';
 import { readRem } from '@/shared/features/scene/lib/readRem.ts';
 import { sceneFor } from '@/shared/features/scene/lib/sceneFor.ts';
 import { titleLetters } from '@/shared/features/scene/lib/titleLetters.ts';

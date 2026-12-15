@@ -10,7 +10,8 @@ import type {
 } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import { anchoredRectangle } from '@/features/graffiti/features/canvas/lib/anchoredRectangle.ts';
 
-import { mulberry32, noise2D } from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/mulberry32.ts';
+import { noise2D } from '@/features/graffiti/features/canvas/lib/noise2D.ts';
 import type { Roughness } from '@/features/graffiti/features/canvas/types/RoughnessTypes.ts';
 import { FILM_SCALE } from '@/features/graffiti/features/canvas/configs/LayerConfig.ts';
 import { DRY_GLOSS } from '@/features/graffiti/shared/features/paint-engine/FlowConfig.ts';

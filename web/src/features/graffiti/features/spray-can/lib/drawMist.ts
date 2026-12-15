@@ -1,4 +1,4 @@
-import { gaussian } from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { gaussian } from '@/features/graffiti/shared/features/random/lib/gaussian.ts';
 import type { MistOptions } from '@/features/graffiti/features/spray-can/SprayCanTypes.ts';
 
 const SPECK_COUNT = 26;

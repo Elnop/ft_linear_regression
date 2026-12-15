@@ -1,4 +1,4 @@
-import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/mulberry32.ts';
 import { coverRectangle } from '@/features/graffiti/features/canvas/lib/coverRectangle.ts';
 import type { Roughness } from '@/features/graffiti/features/canvas/types/RoughnessTypes.ts';
 

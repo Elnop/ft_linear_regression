@@ -1,11 +1,9 @@
-import { smoothstep } from '@/features/graffiti/shared/features/random/lib/smoothstep.ts';
+import { smoothstep } from '@/features/graffiti/shared/features/easing/smoothstep.ts';
 import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
-import {
-  gaussian,
-  mulberry32,
-  noise1D,
-  randomSeed,
-} from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { gaussian } from '@/features/graffiti/shared/features/random/lib/gaussian.ts';
+import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/mulberry32.ts';
+import { noise1D } from '@/features/graffiti/features/animation-director/lib/noise1D.ts';
+import { randomSeed } from '@/features/graffiti/features/animation-director/lib/randomSeed.ts';
 import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
 import type { Job } from '@/features/graffiti/shared/features/paint-engine/types/SprayTypes.ts';
 import type {

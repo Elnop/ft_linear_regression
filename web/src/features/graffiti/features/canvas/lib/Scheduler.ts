@@ -1,4 +1,4 @@
-import { smoothstep } from '@/features/graffiti/shared/features/random/lib/smoothstep.ts';
+import { smoothstep } from '@/features/graffiti/shared/features/easing/smoothstep.ts';
 import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import type { Job } from '@/features/graffiti/shared/features/paint-engine/types/SprayTypes.ts';
 

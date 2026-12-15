@@ -1,4 +1,4 @@
-import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { mulberry32 } from '@/features/graffiti/shared/features/random/lib/mulberry32.ts';
 import { peelCorner } from '@/features/graffiti/features/stickers/lib/peelCorner.ts';
 import { toPoints } from '@/features/graffiti/features/stickers/lib/toPoints.ts';
 import type {

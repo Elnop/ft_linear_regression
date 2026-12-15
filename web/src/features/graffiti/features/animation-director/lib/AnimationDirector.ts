@@ -5,7 +5,7 @@ import type { Engine } from '@/features/graffiti/shared/features/paint-engine/ty
 import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import { OffscreenWall } from '@/features/graffiti/features/animation-director/lib/OffscreenWall.ts';
 import { Slicer } from '@/features/graffiti/features/animation-director/lib/Slicer.ts';
-import { shuffled } from '@/features/graffiti/shared/features/random/lib/random.ts';
+import { shuffled } from '@/features/graffiti/features/animation-director/lib/shuffled.ts';
 import type {
   Build,
   Director,
