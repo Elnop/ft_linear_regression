@@ -91,38 +91,6 @@
       "count": 1
     }
   },
-  "src/features/graffiti/features/spray-can/components/SprayCanArt.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/spray-can/lib/CanMotion.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/spray-can/lib/drawMist.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/spray-can/useSprayCan.ts": {
-    "function-size/max-variables": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 3
-    }
-  },
   "src/features/graffiti/features/stickers/components/StickersContainer.tsx": {
     "react/no-array-index-key": {
       "count": 1

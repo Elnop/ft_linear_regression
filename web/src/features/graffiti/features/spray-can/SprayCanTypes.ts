@@ -7,3 +7,10 @@ export type CanPose = {
   resting: boolean;
   color: string;
 };
+
+export type MistOptions = {
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  color: string;
+  canWidth: number;
+};
