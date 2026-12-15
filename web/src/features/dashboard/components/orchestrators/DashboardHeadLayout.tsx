@@ -6,10 +6,10 @@ import { selectInterfaceVisible } from '@/features/dashboard/shared/features/das
 import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashboard-state/hooks/useAnimationPlayback.ts';
 
 export function DashboardHeadLayout() {
-  const visible = useAnimationPlayback(selectInterfaceVisible);
-  return (
-    <Reveal visible={visible} from={{ y: -12 }} className="dashboard-head-slot">
-      <HeadBar chips={<HeaderChipsContainer />} toggles={<ViewTogglesContainer />} />
-    </Reveal>
-  );
+	const visible = useAnimationPlayback(selectInterfaceVisible);
+	return (
+		<Reveal visible={visible} from={{ y: -12 }} className="dashboard-head-slot">
+			<HeadBar chips={<HeaderChipsContainer />} toggles={<ViewTogglesContainer />} />
+		</Reveal>
+	);
 }

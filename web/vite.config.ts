@@ -3,17 +3,17 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 function path(relative: string) {
-  return fileURLToPath(new URL(relative, import.meta.url));
+	return fileURLToPath(new URL(relative, import.meta.url));
 }
 
 export default defineConfig({
-  base: '/ft_linear_regression/',
-  plugins: [react()],
-  resolve: {
-    alias: [
-      { find: /^@\//u, replacement: path('./src/') },
-      { find: /^@core\//u, replacement: path('../core/') },
-      { find: /^@dataset/u, replacement: path('../data.csv') },
-    ],
-  },
+	base: '/ft_linear_regression/',
+	plugins: [react()],
+	resolve: {
+		alias: [
+			{ find: /^@\//u, replacement: path('./src/') },
+			{ find: /^@core\//u, replacement: path('../core/') },
+			{ find: /^@dataset/u, replacement: path('../data.csv') },
+		],
+	},
 });

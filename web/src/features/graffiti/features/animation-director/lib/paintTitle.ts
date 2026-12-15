@@ -11,10 +11,10 @@ import { sceneFor } from '@/shared/features/scene/lib/sceneFor.ts';
 import { titleLetters } from '@/shared/features/scene/lib/titleLetters.ts';
 
 export async function paintTitle(engine: Surface, run: Run): Promise<Layer> {
-  const layout = sceneFor(engine.width, engine.height, readRem()).title;
-  const random = mulberry32(randomSeed());
-  const layer = engine.createLayer(titleLayerOptions(layout));
-  const brush = new TitleBrush(engine, layer, layout.em, run.instant);
-  for (const line of letterLines(titleLetters(layout, random))) await brush.paintLine(line, random);
-  return layer;
+	const layout = sceneFor(engine.width, engine.height, readRem()).title;
+	const random = mulberry32(randomSeed());
+	const layer = engine.createLayer(titleLayerOptions(layout));
+	const brush = new TitleBrush(engine, layer, layout.em, run.instant);
+	for (const line of letterLines(titleLetters(layout, random))) await brush.paintLine(line, random);
+	return layer;
 }

@@ -1,9 +1,9 @@
 {
-  "$schema": "https://unpkg.com/knip@6/schema.json",
-  "project": ["src/**/*.{ts,tsx}!", "{,test/**/}*.{ts,tsx}"],
-  "ignoreDependencies": [
-    "@swc/core",
-    "@brutalway/agent-hook",
-    "@brutalway/dependency-cruiser-config"
-  ]
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"project": ["src/**/*.{ts,tsx}!", "{,test/**/}*.{ts,tsx}"],
+	"ignoreDependencies": [
+		"@swc/core",
+		"@brutalway/agent-hook",
+		"@brutalway/dependency-cruiser-config"
+	]
 }

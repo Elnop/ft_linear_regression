@@ -1,13 +1,13 @@
 .wall-stickers {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  filter: brightness(0.74) saturate(0.9);
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	filter: brightness(0.74) saturate(0.9);
 }
 .wall-stickers svg {
-  position: absolute;
-  overflow: visible;
-  filter: drop-shadow(0 2px 2px var(--black-55));
-  user-select: none;
+	position: absolute;
+	overflow: visible;
+	filter: drop-shadow(0 2px 2px var(--black-55));
+	user-select: none;
 }

@@ -8,31 +8,31 @@ import { DOCUMENTATION_ID } from '@/shared/features/documentation/DocumentationC
 import { scrollToElement } from '@/shared/features/scroll/lib/scrollToElement.ts';
 
 export function useDocumentationTabs() {
-  const [tab, setTab] = useState<TabId>(() => tabFromHash(location.hash, TABS) ?? 'theory');
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+	const [tab, setTab] = useState<TabId>(() => tabFromHash(location.hash, TABS) ?? 'theory');
+	const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  useEffect(() => {
-    const target = location.hash.slice(1);
-    if (target === DOCUMENTATION_ID || target.startsWith(`${DOCUMENTATION_ID}-`)) {
-      scrollToElement(target);
-    }
-  }, []);
+	useEffect(() => {
+		const target = location.hash.slice(1);
+		if (target === DOCUMENTATION_ID || target.startsWith(`${DOCUMENTATION_ID}-`)) {
+			scrollToElement(target);
+		}
+	}, []);
 
-  function selectTab(next: TabId) {
-    setTab(next);
-    if (location.hash.startsWith(`#${DOCUMENTATION_ID}-`)) {
-      history.replaceState(null, '', `#${DOCUMENTATION_ID}`);
-    }
-  }
+	function selectTab(next: TabId) {
+		setTab(next);
+		if (location.hash.startsWith(`#${DOCUMENTATION_ID}-`)) {
+			history.replaceState(null, '', `#${DOCUMENTATION_ID}`);
+		}
+	}
 
-  function onTabKeyDown(event: KeyboardEvent, i: number) {
-    const next = nextTab(event.key, i, TABS.length);
-    const target = next === null ? undefined : TABS[next];
-    if (next === null || !target) return;
-    event.preventDefault();
-    selectTab(target.id);
-    tabRefs.current[next]?.focus();
-  }
+	function onTabKeyDown(event: KeyboardEvent, i: number) {
+		const next = nextTab(event.key, i, TABS.length);
+		const target = next === null ? undefined : TABS[next];
+		if (next === null || !target) return;
+		event.preventDefault();
+		selectTab(target.id);
+		tabRefs.current[next]?.focus();
+	}
 
-  return { tab, selectTab, tabRefs, onTabKeyDown };
+	return { tab, selectTab, tabRefs, onTabKeyDown };
 }

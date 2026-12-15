@@ -5,25 +5,25 @@ import type { PlainChartData } from '@/features/dashboard/features/views/types/P
 import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 
 type PlainMarksProps = {
-  chart: ChartMapping;
-  data: PlainChartData;
-  bottom: number;
-  fontSize: number;
+	chart: ChartMapping;
+	data: PlainChartData;
+	bottom: number;
+	fontSize: number;
 };
 
 export function PlainMarks({ chart, data, bottom, fontSize }: PlainMarksProps) {
-  return (
-    <>
-      {data.line && <PlainLine line={data.line} />}
-      <PlainPoints chart={chart} samples={data.samples} />
-      {data.prediction && (
-        <PlainPredictionMark
-          prediction={data.prediction}
-          area={chart.area}
-          bottom={bottom}
-          fontSize={fontSize}
-        />
-      )}
-    </>
-  );
+	return (
+		<>
+			{data.line && <PlainLine line={data.line} />}
+			<PlainPoints chart={chart} samples={data.samples} />
+			{data.prediction && (
+				<PlainPredictionMark
+					prediction={data.prediction}
+					area={chart.area}
+					bottom={bottom}
+					fontSize={fontSize}
+				/>
+			)}
+		</>
+	);
 }

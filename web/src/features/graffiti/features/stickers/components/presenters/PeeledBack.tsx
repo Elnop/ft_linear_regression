@@ -4,13 +4,13 @@ import type { ArtName } from '@/features/graffiti/features/stickers/StickersType
 type PeeledBackProps = { id: string; name: ArtName; matrix: string };
 
 export function PeeledBack({ id, name, matrix }: PeeledBackProps) {
-  return (
-    <g transform={matrix}>
-      <g clipPath={`url(#${id}-cut)`}>
-        <g filter={`url(#${id}-back)`}>
-          <StickerBody name={name} />
-        </g>
-      </g>
-    </g>
-  );
+	return (
+		<g transform={matrix}>
+			<g clipPath={`url(#${id}-cut)`}>
+				<g filter={`url(#${id}-back)`}>
+					<StickerBody name={name} />
+				</g>
+			</g>
+		</g>
+	);
 }

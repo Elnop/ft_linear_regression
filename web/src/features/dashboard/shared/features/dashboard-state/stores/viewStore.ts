@@ -4,6 +4,6 @@ import type { View } from '@/features/dashboard/shared/features/dashboard-state/
 export const viewStore = createStore<{ view: View }>()(() => ({ view: 'wall' }));
 
 export const viewActions = {
-  toggle: (view: View) =>
-    viewStore.setState((state) => ({ view: state.view === view ? 'wall' : view })),
+	toggle: (view: View) =>
+		viewStore.setState((state) => ({ view: state.view === view ? 'wall' : view })),
 };

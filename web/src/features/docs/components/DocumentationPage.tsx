@@ -11,30 +11,30 @@ import { DOCUMENTATION_ID } from '@/shared/features/documentation/DocumentationC
 import '@/features/docs/styles/page.css';
 
 const PANELS = {
-  theory: { steps: THEORY, sections: groupSections(THEORY), footer: <SourcesCard /> },
-  code: { steps: CODE, sections: groupSections(CODE), footer: <ProjectCards /> },
+	theory: { steps: THEORY, sections: groupSections(THEORY), footer: <SourcesCard /> },
+	code: { steps: CODE, sections: groupSections(CODE), footer: <ProjectCards /> },
 };
 
 export function DocumentationPage() {
-  const { tab, selectTab, tabRefs, onTabKeyDown } = useDocumentationTabs();
+	const { tab, selectTab, tabRefs, onTabKeyDown } = useDocumentationTabs();
 
-  return (
-    <section
-      id={DOCUMENTATION_ID}
-      className="documentation glass"
-      aria-labelledby="documentation-title"
-      tabIndex={-1}
-    >
-      <span className="tape documentation-tape-left" />
-      <span className="tape documentation-tape-right" />
-      <DocumentationHeader />
-      <DocumentationTabs
-        tab={tab}
-        tabRefs={tabRefs}
-        onSelect={selectTab}
-        onKeyDown={onTabKeyDown}
-      />
-      <DocumentationPanel tab={tab} {...PANELS[tab]} />
-    </section>
-  );
+	return (
+		<section
+			id={DOCUMENTATION_ID}
+			className="documentation glass"
+			aria-labelledby="documentation-title"
+			tabIndex={-1}
+		>
+			<span className="tape documentation-tape-left" />
+			<span className="tape documentation-tape-right" />
+			<DocumentationHeader />
+			<DocumentationTabs
+				tab={tab}
+				tabRefs={tabRefs}
+				onSelect={selectTab}
+				onKeyDown={onTabKeyDown}
+			/>
+			<DocumentationPanel tab={tab} {...PANELS[tab]} />
+		</section>
+	);
 }

@@ -4,13 +4,13 @@ import type { Engine } from '@/features/graffiti/shared/features/paint-engine/ty
 import { prefersReducedMotion } from '@/shared/features/scroll/lib/prefersReducedMotion.ts';
 
 export function useSprayCan(engine: Engine | null) {
-  const box = useRef<HTMLDivElement>(null);
-  const mist = useRef<HTMLCanvasElement>(null);
+	const box = useRef<HTMLDivElement>(null);
+	const mist = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
-    if (!engine || prefersReducedMotion()) return;
-    return new SprayCanLoop(engine, box.current!, mist.current!).start();
-  }, [engine]);
+	useEffect(() => {
+		if (!engine || prefersReducedMotion()) return;
+		return new SprayCanLoop(engine, box.current!, mist.current!).start();
+	}, [engine]);
 
-  return { box, mist };
+	return { box, mist };
 }

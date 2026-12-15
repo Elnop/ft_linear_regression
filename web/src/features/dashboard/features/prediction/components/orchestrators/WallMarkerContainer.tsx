@@ -4,17 +4,17 @@ import { usePrediction } from '@/features/dashboard/shared/features/dashboard-st
 import { useScene } from '@/shared/features/scene/useScene.ts';
 
 export function WallMarkerContainer() {
-  const scene = useScene();
-  const { price, at } = usePrediction();
-  const visible = useViewShown('wall');
-  return (
-    <WallMarker
-      at={visible ? at : null}
-      price={price}
-      axisY={scene.chart.area.y + scene.chart.area.height}
-      width={scene.width}
-      height={scene.height}
-      rem={scene.rem}
-    />
-  );
+	const scene = useScene();
+	const { price, at } = usePrediction();
+	const visible = useViewShown('wall');
+	return (
+		<WallMarker
+			at={visible ? at : null}
+			price={price}
+			axisY={scene.chart.area.y + scene.chart.area.height}
+			width={scene.width}
+			height={scene.height}
+			rem={scene.rem}
+		/>
+	);
 }

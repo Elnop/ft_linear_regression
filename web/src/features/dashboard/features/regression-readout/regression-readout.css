@@ -1,104 +1,104 @@
 .dashboard-chips-list {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-10);
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--space-10);
 }
 .readout-chip {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-width: 5.75rem;
-  padding: var(--space-10) var(--space-16);
-  border-radius: var(--space-12);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-width: 5.75rem;
+	padding: var(--space-10) var(--space-16);
+	border-radius: var(--space-12);
 }
 .readout-chip-value {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 500;
-  color: var(--cyan);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+	margin: 0;
+	font-size: var(--text-md);
+	font-weight: 500;
+	color: var(--cyan);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 .readout-chip-value-plain {
-  color: var(--ink);
+	color: var(--ink);
 }
 .cost-tape {
-  right: 1.875rem;
-  top: calc(var(--space-10) * -1);
-  width: 4.375rem;
-  height: var(--space-20);
-  transform: rotate(5deg);
+	right: 1.875rem;
+	top: calc(var(--space-10) * -1);
+	width: 4.375rem;
+	height: var(--space-20);
+	transform: rotate(5deg);
 }
 .cost-chart {
-  width: 100%;
-  height: auto;
-  overflow: visible;
+	width: 100%;
+	height: auto;
+	overflow: visible;
 }
 .cost-baseline {
-  stroke: color-mix(in srgb, var(--ink) 20%, transparent);
+	stroke: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 .cost-glow {
-  opacity: 0.18;
-  filter: blur(4px);
+	opacity: 0.18;
+	filter: blur(4px);
 }
 .cost-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-10);
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var(--space-10);
 }
 .cost-value {
-  font-size: var(--text-base);
-  font-weight: 500;
-  color: var(--cyan);
-  font-variant-numeric: tabular-nums;
+	font-size: var(--text-base);
+	font-weight: 500;
+	color: var(--cyan);
+	font-variant-numeric: tabular-nums;
 }
 .cost-footer {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--text-xs);
-  color: var(--ink-dimmed);
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--text-xs);
+	color: var(--ink-dimmed);
 }
 .readout-metrics {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-10);
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-10);
 }
 .readout-metric {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	margin: 0;
 }
 .readout-metric dd {
-  margin: 0;
-  font-family: var(--marker);
-  font-size: var(--text-lg);
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+	margin: 0;
+	font-family: var(--marker);
+	font-size: var(--text-lg);
+	color: var(--ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 .readout-metric dd.readout-metric-long {
-  font-size: var(--text-md);
+	font-size: var(--text-md);
 }
 
 @media (max-width: 63.99em) {
-  /* A chip that no longer fits goes to the next line rather than cut its value. */
-  .dashboard-chips-list {
-    gap: var(--space-6);
-  }
-  .readout-chip {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: var(--space-8);
-  }
-  .readout-chip-value {
-    font-size: var(--text-sm);
-  }
+	/* A chip that no longer fits goes to the next line rather than cut its value. */
+	.dashboard-chips-list {
+		gap: var(--space-6);
+	}
+	.readout-chip {
+		flex: 1 1 auto;
+		min-width: 0;
+		padding: var(--space-8);
+	}
+	.readout-chip-value {
+		font-size: var(--text-sm);
+	}
 }

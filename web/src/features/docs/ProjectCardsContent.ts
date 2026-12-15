@@ -18,12 +18,12 @@ $ npm run precision
 R²:   ${FIGURES.r2.toFixed(4)}
 RMSE: ${FIGURES.rmse.toFixed(2)}
 MAE:  ${FIGURES.mae.toFixed(2)}  (${((FIGURES.mae / FIGURES.meanPrice) * 100).toFixed(
-  1,
+	1,
 )}% of the mean price)
 
 $ npm run train -- data.csv --lr ${FIGURES.divergentLearningRate}
 Error: training diverged at iteration ${
-  FIGURES.divergenceIteration
+	FIGURES.divergenceIteration
 }, model not saved (try a smaller --lr)`;
 
 export const TREE = `core/  calcul pur, partagé

@@ -7,13 +7,13 @@ import { lineSegment } from '@/shared/features/scene/lib/lineSegment.ts';
 import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 
 export function usePlainChartData(chart: ChartMapping) {
-  const visiblePoints = useAnimationPlayback((state) => state.visiblePoints);
-  const samples = useRegression((state) => state.samples);
-  const thetas = useRegression(selectUsableThetas);
-  const prediction = usePrediction();
-  return {
-    samples: samples.slice(0, visiblePoints),
-    line: thetas ? lineSegment(thetas, chart, chart.area) : null,
-    prediction: plainPrediction(prediction),
-  };
+	const visiblePoints = useAnimationPlayback((state) => state.visiblePoints);
+	const samples = useRegression((state) => state.samples);
+	const thetas = useRegression(selectUsableThetas);
+	const prediction = usePrediction();
+	return {
+		samples: samples.slice(0, visiblePoints),
+		line: thetas ? lineSegment(thetas, chart, chart.area) : null,
+		prediction: plainPrediction(prediction),
+	};
 }

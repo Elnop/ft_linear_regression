@@ -5,6 +5,6 @@ import { DATA } from '@/shared/features/regression/configs/DatasetConfig.ts';
 let cached: DocFigures | null = null;
 
 export function figures(): DocFigures {
-  cached ??= docFigures(DATA);
-  return cached;
+	cached ??= docFigures(DATA);
+	return cached;
 }

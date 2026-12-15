@@ -1,5 +1,5 @@
 .view-toggle[aria-pressed='true'] {
-  color: var(--on-accent);
-  background: var(--cyan);
-  border-color: var(--cyan);
+	color: var(--on-accent);
+	background: var(--cyan);
+	border-color: var(--cyan);
 }

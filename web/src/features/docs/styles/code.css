@@ -1,42 +1,42 @@
 .documentation-code {
-  --syntax-number: var(--amber);
-  --syntax-call: var(--sky);
-  margin: 0;
-  padding: 1.125rem var(--space-20);
-  border-radius: var(--space-12);
-  overflow-x: auto;
-  background: var(--black-50);
-  border: 1px solid var(--white-08);
-  font: var(--text-sm)/1.6 var(--monospace);
-  color: var(--ink);
-  tab-size: 2;
+	--syntax-number: var(--amber);
+	--syntax-call: var(--sky);
+	margin: 0;
+	padding: 1.125rem var(--space-20);
+	border-radius: var(--space-12);
+	overflow-x: auto;
+	background: var(--black-50);
+	border: 1px solid var(--white-08);
+	font: var(--text-sm)/1.6 var(--monospace);
+	color: var(--ink);
+	tab-size: 2;
 }
 .documentation-shell {
-  color: var(--ink-dimmed);
-  white-space: pre;
+	color: var(--ink-dimmed);
+	white-space: pre;
 }
 .token-string {
-  color: var(--acid);
+	color: var(--acid);
 }
 .token-number {
-  color: var(--syntax-number);
+	color: var(--syntax-number);
 }
 .token-keyword {
-  color: var(--magenta);
+	color: var(--magenta);
 }
 .token-type {
-  color: var(--cyan);
+	color: var(--cyan);
 }
 .token-call {
-  color: var(--syntax-call);
+	color: var(--syntax-call);
 }
 .documentation-math {
-  color: var(--cyan);
-  white-space: pre;
+	color: var(--cyan);
+	white-space: pre;
 }
 
 @media (max-width: 63.99em) {
-  .documentation-code {
-    padding: 0.875rem;
-  }
+	.documentation-code {
+		padding: 0.875rem;
+	}
 }

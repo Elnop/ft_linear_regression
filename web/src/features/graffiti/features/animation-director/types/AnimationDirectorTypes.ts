@@ -7,71 +7,71 @@ import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
 import type { Scene } from '@/shared/features/scene/types/SceneTypes.ts';
 
 export type Run = {
-  readonly instant: boolean;
-  readonly signal: AbortSignal;
-  sleep: (duration: number) => Promise<void>;
-  wait: <T>(promise: Promise<T>) => Promise<T>;
+	readonly instant: boolean;
+	readonly signal: AbortSignal;
+	sleep: (duration: number) => Promise<void>;
+	wait: <T>(promise: Promise<T>) => Promise<T>;
 };
 
 export type LineKind = 'line' | 'finalLine' | 'diverge';
 
 export type LinePass = {
-  thetas: Thetas;
-  kind: LineKind;
-  duration: number;
-  reverse?: boolean;
+	thetas: Thetas;
+	kind: LineKind;
+	duration: number;
+	reverse?: boolean;
 };
 
 export type LineSegment = [Vec2, Vec2];
 
 export type Training = {
-  steps: TrainStep[];
-  history: CostPoint[];
-  diverged: boolean;
+	steps: TrainStep[];
+	history: CostPoint[];
+	diverged: boolean;
 };
 
 export type DirectorDependencies = {
-  playback: StoreApi<AnimationPlayback>;
-  regression: RegressionActions;
-  samples: Sample[];
-  reducedMotion: boolean;
+	playback: StoreApi<AnimationPlayback>;
+	regression: RegressionActions;
+	samples: Sample[];
+	reducedMotion: boolean;
 };
 
 export type SceneSource = Pick<StoreApi<Scene>, 'getState' | 'subscribe'>;
 
 export type Director = {
-  start: () => void;
-  destroy: () => void;
+	start: () => void;
+	destroy: () => void;
 };
 
 export type FinalWallRecipe = {
-  samples: Sample[];
-  plan: Training;
-  order: number[];
-  withTitle: boolean;
-  dry: boolean;
+	samples: Sample[];
+	plan: Training;
+	order: number[];
+	withTitle: boolean;
+	dry: boolean;
 };
 
 export type Pacer = {
-  hurry: (budget: number) => void;
-  readonly due: boolean;
-  readonly stopped: boolean;
-  pause: () => Promise<void>;
+	hurry: (budget: number) => void;
+	readonly due: boolean;
+	readonly stopped: boolean;
+	pause: () => Promise<void>;
 };
 
 export type FanLayers = { fan: Layer[]; topPoints: Layer[] };
 
 export type FinalWall = {
-  layers: Layer[];
-  title: Layer | null;
-  fanLayers: FanLayers;
+	layers: Layer[];
+	title: Layer | null;
+	fanLayers: FanLayers;
 };
 
 export type Build = {
-  plan: Training;
-  slicer: Pacer;
-  width: number;
-  height: number;
-  rem: number;
-  wall: Promise<FinalWall | null>;
+	plan: Training;
+	slicer: Pacer;
+	width: number;
+	height: number;
+	rem: number;
+	wall: Promise<FinalWall | null>;
 };

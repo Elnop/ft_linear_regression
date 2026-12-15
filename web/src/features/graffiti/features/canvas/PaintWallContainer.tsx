@@ -4,18 +4,18 @@ import { mountEngine } from '@/features/graffiti/features/canvas/lib/mountEngine
 import '@/features/graffiti/features/canvas/canvas.css';
 
 export function PaintWallContainer() {
-  const box = useRef<HTMLDivElement>(null);
+	const box = useRef<HTMLDivElement>(null);
 
-  useEffect(() => mountEngine(box.current!, wallUrl), []);
+	useEffect(() => mountEngine(box.current!, wallUrl), []);
 
-  return (
-    <>
-      <div
-        className="wall-backdrop"
-        aria-hidden="true"
-        style={{ backgroundImage: `url(${wallUrl})` }}
-      />
-      <div ref={box} className="wall-paint" aria-hidden="true" />
-    </>
-  );
+	return (
+		<>
+			<div
+				className="wall-backdrop"
+				aria-hidden="true"
+				style={{ backgroundImage: `url(${wallUrl})` }}
+			/>
+			<div ref={box} className="wall-paint" aria-hidden="true" />
+		</>
+	);
 }

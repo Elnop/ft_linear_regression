@@ -1,11 +1,11 @@
 {
-  "extends": "@brutalway/tsconfig/react-vite.json",
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"],
-      "@core/*": ["../core/*"],
-      "@dataset": ["../data.csv"]
-    }
-  },
-  "include": ["src", "../core"]
+	"extends": "@brutalway/tsconfig/react-vite.json",
+	"compilerOptions": {
+		"paths": {
+			"@/*": ["./src/*"],
+			"@core/*": ["../core/*"],
+			"@dataset": ["../data.csv"]
+		}
+	},
+	"include": ["src", "../core"]
 }

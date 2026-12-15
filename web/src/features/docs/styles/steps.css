@@ -1,40 +1,40 @@
 .documentation-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.75rem;
 }
 .documentation-step {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 1.75rem;
-  align-items: start;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--glass-line);
-  scroll-margin-top: var(--space-24);
+	display: grid;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+	gap: 1.75rem;
+	align-items: start;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--glass-line);
+	scroll-margin-top: var(--space-24);
 }
 .documentation .documentation-text h3 {
-  margin: var(--space-4) 0 var(--space-12);
-  font-family: var(--anton);
-  font-size: var(--text-lg);
-  letter-spacing: 0.03em;
+	margin: var(--space-4) 0 var(--space-12);
+	font-family: var(--anton);
+	font-size: var(--text-lg);
+	letter-spacing: 0.03em;
 }
 .documentation-step-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-10);
-  font-size: var(--text-sm);
-  letter-spacing: 0.02em;
-  color: var(--ink-dimmed);
+	display: flex;
+	align-items: center;
+	gap: var(--space-10);
+	font-size: var(--text-sm);
+	letter-spacing: 0.02em;
+	color: var(--ink-dimmed);
 }
 .documentation-step-label span {
-  font-family: var(--marker);
-  font-size: var(--text-md);
-  color: var(--acid);
+	font-family: var(--marker);
+	font-size: var(--text-md);
+	color: var(--acid);
 }
 
 @media (max-width: 63.99em) {
-  .documentation-step {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-16);
-  }
+	.documentation-step {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-16);
+	}
 }

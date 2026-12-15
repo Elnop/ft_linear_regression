@@ -3,5 +3,5 @@ import { engineStore } from '@/features/graffiti/shared/features/paint-engine/en
 import type { EngineState } from '@/features/graffiti/shared/features/paint-engine/types/EngineTypes.ts';
 
 export function useEngine<T>(selector: (state: EngineState) => T): T {
-  return useStore(engineStore, selector);
+	return useStore(engineStore, selector);
 }

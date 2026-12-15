@@ -3,7 +3,7 @@ import { useViewShown } from '@/features/dashboard/shared/features/dashboard-sta
 import { useScene } from '@/shared/features/scene/useScene.ts';
 
 export function WallAxesContainer() {
-  const { width, height, rem, chart } = useScene();
-  const visible = useViewShown('wall');
-  return <WallAxes chart={chart} width={width} height={height} rem={rem} visible={visible} />;
+	const { width, height, rem, chart } = useScene();
+	const visible = useViewShown('wall');
+	return <WallAxes chart={chart} width={width} height={height} rem={rem} visible={visible} />;
 }

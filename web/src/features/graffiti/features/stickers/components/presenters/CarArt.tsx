@@ -3,11 +3,11 @@ import { CarBodywork } from '@/features/graffiti/features/stickers/components/pr
 import { CarCaptions } from '@/features/graffiti/features/stickers/components/presenters/CarCaptions.tsx';
 
 export function CarArt() {
-  return (
-    <>
-      <CarBadge />
-      <CarBodywork />
-      <CarCaptions />
-    </>
-  );
+	return (
+		<>
+			<CarBadge />
+			<CarBodywork />
+			<CarCaptions />
+		</>
+	);
 }

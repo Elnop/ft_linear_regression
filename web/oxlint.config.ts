@@ -4,20 +4,20 @@ import { typescriptConfig } from '@brutalway/oxlint-config-typescript';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  extends: [typescriptConfig(), reactViteConfig, testingConfig],
-  ignorePatterns: ['dist'],
-  overrides: [{ files: ['*.config.ts'], rules: { 'no-restricted-imports': 'off' } }],
-  rules: {
-    'no-restricted-imports': [
-      'error',
-      {
-        patterns: [
-          {
-            regex: '^\\.\\.?/',
-            message: 'No relative imports: use an alias (@/, @core/, @test-support/, @test-e2e/).',
-          },
-        ],
-      },
-    ],
-  },
+	extends: [typescriptConfig(), reactViteConfig, testingConfig],
+	ignorePatterns: ['dist'],
+	overrides: [{ files: ['*.config.ts'], rules: { 'no-restricted-imports': 'off' } }],
+	rules: {
+		'no-restricted-imports': [
+			'error',
+			{
+				patterns: [
+					{
+						regex: '^\\.\\.?/',
+						message: 'No relative imports: use an alias (@/, @core/, @test-support/, @test-e2e/).',
+					},
+				],
+			},
+		],
+	},
 });

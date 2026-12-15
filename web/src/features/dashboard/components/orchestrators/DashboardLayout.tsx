@@ -12,21 +12,21 @@ import '@/features/dashboard/dashboard.css';
 type DashboardLayoutProps = { documentation: ReactNode };
 
 export function DashboardLayout({ documentation }: DashboardLayoutProps) {
-  const { padding } = useScene();
-  const visible = useAnimationPlayback(selectInterfaceVisible);
+	const { padding } = useScene();
+	const visible = useAnimationPlayback(selectInterfaceVisible);
 
-  return (
-    <>
-      <WallAxesContainer />
-      <WallMarkerContainer />
-      <PlainChartContainer />
-      <DatasetPanelContainer />
-      <DashboardMainLayout />
-      {visible && (
-        <div className="documentation-page" style={{ padding: `0 ${padding}px ${padding}px` }}>
-          {documentation}
-        </div>
-      )}
-    </>
-  );
+	return (
+		<>
+			<WallAxesContainer />
+			<WallMarkerContainer />
+			<PlainChartContainer />
+			<DatasetPanelContainer />
+			<DashboardMainLayout />
+			{visible && (
+				<div className="documentation-page" style={{ padding: `0 ${padding}px ${padding}px` }}>
+					{documentation}
+				</div>
+			)}
+		</>
+	);
 }

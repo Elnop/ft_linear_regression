@@ -2,5 +2,5 @@ import { DOCUMENTATION_ID } from '@/shared/features/documentation/DocumentationC
 import { scrollToElement } from '@/shared/features/scroll/lib/scrollToElement.ts';
 
 export function scrollToDocumentation(): void {
-  scrollToElement(DOCUMENTATION_ID);
+	scrollToElement(DOCUMENTATION_ID);
 }

@@ -4,10 +4,10 @@ import { DocumentationPage } from '@/features/docs/components/DocumentationPage.
 import { GraffitiLayout } from '@/features/graffiti/GraffitiLayout.tsx';
 
 export function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <GraffitiLayout />
-      <DashboardLayout documentation={<DocumentationPage />} />
-    </MotionConfig>
-  );
+	return (
+		<MotionConfig reducedMotion="user">
+			<GraffitiLayout />
+			<DashboardLayout documentation={<DocumentationPage />} />
+		</MotionConfig>
+	);
 }
