@@ -1,4 +1,4 @@
-import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
+import type { Sample } from '@core/types/CoreTypes.ts';
 
 import { readRem } from '@/shared/features/scene/lib/readRem.ts';
 import { sceneFor } from '@/shared/features/scene/lib/sceneFor.ts';
@@ -12,6 +12,7 @@ import { TIMING } from '@/features/graffiti/features/animation-director/configs/
 import type {
   FanLayers,
   LineKind,
+  LinePass,
   Run,
   Training,
 } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
@@ -21,10 +22,10 @@ import type { ChartMapping } from '@/shared/features/scene/types/ChartTypes.ts';
 import {
   STYLE,
   COLORS,
+  DRIP_ROOM,
 } from '@/features/graffiti/features/animation-director/configs/StyleConfig.ts';
-import { NOMINAL_SPEED } from '@/features/graffiti/features/animation-director/configs/NozzleConfig.ts';
-
-const DRIP_ROOM = { dot: 120, line: 50, diverge: 70, finalLine: 260 } as const;
+import { lineJobOptions } from '@/features/graffiti/features/animation-director/lib/lineJobOptions.ts';
+import { lineLayerOptions } from '@/features/graffiti/features/animation-director/lib/lineLayerOptions.ts';
 
 function fadeTime(run: Run, duration: number) {
   return run.instant ? 0 : duration;
@@ -71,13 +72,12 @@ export class WallPainter {
     for (let pass = 0; pass < plan.steps.length; pass++) {
       onPass(pass);
       const duration = isFinalPass(plan, pass) ? TIMING.finalPass : TIMING.pass;
-      const painting = this.sprayLine(
-        run,
-        plan.steps[pass],
-        lineKindAt(plan, pass),
+      const painting = this.sprayLine(run, {
+        thetas: plan.steps[pass],
+        kind: lineKindAt(plan, pass),
         duration,
-        pass % 2 === 1,
-      );
+        reverse: pass % 2 === 1,
+      });
       this.fadeFan(run);
       await run.wait(painting);
       await run.sleep(TIMING.afterPass);
@@ -107,46 +107,20 @@ export class WallPainter {
     );
   }
 
-  sprayLine(
-    run: Run,
-    thetas: Thetas,
-    kind: LineKind,
-    duration: number,
-    reverse = false,
-  ): Promise<void> {
-    const segment = lineSegment(thetas, this.chart, this.clipRectangle(kind));
+  sprayLine(run: Run, pass: LinePass): Promise<void> {
+    const segment = lineSegment(pass.thetas, this.chart, this.clipRectangle(pass.kind));
     if (!segment) return Promise.resolve();
-
     const [start, end] = segment;
-    const style = STYLE[kind];
-    const padding = style.width * 2;
-    const x0 = Math.max(0, Math.min(start.x, end.x) - padding);
-    const y0 = Math.max(0, Math.min(start.y, end.y) - padding);
-    const x1 = Math.min(this.engine.width, Math.max(start.x, end.x) + padding);
-    const y1 = Math.min(this.engine.height, Math.max(start.y, end.y) + padding + DRIP_ROOM[kind]);
-    const color = kind === 'diverge' ? COLORS.diverge : COLORS.line;
-    const layer = this.engine.createLayer({
-      color,
-      z: 1,
-      bounds: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 },
-      anchor: { region: 'chart', from: this.chart.area },
-    });
+    const layer = this.engine.createLayer(
+      lineLayerOptions(pass.kind, segment, this.engine, this.chart),
+    );
     this.fan.push(layer);
-
-    const { instant } = run;
-    const seconds = Math.max(0.05, duration / 1000);
-    const speed = instant
-      ? NOMINAL_SPEED
-      : (Math.hypot(end.x - start.x, end.y - start.y) / seconds) * STYLE.speedMargin;
-    const job = pathJob(layer, reverse ? [end, start] : [start, end], {
-      speed,
-      width: style.width,
-      load: (style.thickness * speed) / NOMINAL_SPEED,
-      dwell: (style.dwell * NOMINAL_SPEED) / speed,
-      hesitations: style.hesitations,
-      end: kind === 'finalLine' ? 'blob' : 'taper',
-    });
-    return this.engine.spray(job, instant);
+    const job = pathJob(
+      layer,
+      pass.reverse ? [end, start] : [start, end],
+      lineJobOptions(pass, segment, run.instant),
+    );
+    return this.engine.spray(job, run.instant);
   }
 
   fadeFan(run: Run): void {
