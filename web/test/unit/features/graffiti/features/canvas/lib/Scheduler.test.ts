@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { fingerprint } from '@test-support/fingerprint.ts';
 import { Scheduler } from '@/features/graffiti/features/canvas/lib/Scheduler.ts';
 import type {
   DirtyArea,
@@ -140,4 +141,19 @@ test('keepOnly drops the work of the other layers and settles it', async () => {
   expect(await settled(droppedTween)).toBe(true);
   expect(await settled(keptJob)).toBe(false);
   expect(scheduler.jobCount).toBe(1);
+});
+
+test('a tween follows the smoothstep curve step by step', () => {
+  const scheduler = new Scheduler();
+  const target = fakeLayer();
+  target.opacity = 0.2;
+  target.gray = 1;
+  void scheduler.fade(target, { opacity: 0.8, gray: 0 }, 1);
+  const trace: number[] = [];
+  for (let step = 0; step < 5; step++) {
+    scheduler.advanceTweens(0.25);
+    trace.push(target.opacity, target.gray);
+  }
+  expect(fingerprint(trace)).toBe('283d94af-8c750869');
+  expect(scheduler.busy).toBe(false);
 });
