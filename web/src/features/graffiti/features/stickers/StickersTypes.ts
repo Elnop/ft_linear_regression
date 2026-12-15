@@ -26,3 +26,13 @@ export type PlacedSticker = {
   y: number;
   rotation: number;
 };
+
+export type TornEdgeOptions = {
+  width: number;
+  height: number;
+  x: number;
+  seed: number;
+  inset?: number;
+};
+export type PeelGeometry = { keep: string; cut: string; matrix: string };
+export type StickerCuts = { peel: PeelGeometry | undefined; tearX: number | undefined };

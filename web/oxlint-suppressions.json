@@ -91,61 +91,6 @@
       "count": 1
     }
   },
-  "src/features/graffiti/features/stickers/components/StickersContainer.tsx": {
-    "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/components/presenters/CarArt.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/components/presenters/DescentArt.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/components/presenters/NorminetteArt.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/components/presenters/PiscineArt.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/components/presenters/Sticker.tsx": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/lib/damage.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "src/features/graffiti/features/stickers/lib/placeStickers.ts": {
-    "function-size/max-variables": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/graffiti/shared/features/paint-engine/lib/stepFlow.ts": {
     "function-size/max-variables": {
       "count": 1
