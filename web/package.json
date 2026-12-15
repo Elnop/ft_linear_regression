@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.test.json",
     "lint": "oxlint --type-aware src test oxlint.config.ts vite.config.ts vitest.config.ts vitest.setup.ts playwright.config.ts",
-    "deps": "depcruise '{src,test}/**/*.{ts,tsx}' --output-type err-long --ignore-known",
+    "deps": "depcruise '{src,test}/**/*.{ts,tsx}' --output-type err-long",
     "tree": "check-tree src",
     "check": "brutal-check",
     "test": "vitest run",
@@ -72,21 +72,6 @@
     "vite": "8.4.1",
     "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0"
-  },
-  "check-exceptions": {
-    "newRules": {
-      "check-tree not-a-kind-folder": 1,
-      "dependency-cruiser unit-test-own-source": 6,
-      "oxlint-suppressions max-lines-per-function": 54,
-      "oxlint-suppressions component-roles/no-restricted-syntax": 26,
-      "oxlint-suppressions function-size/max-variables": 43,
-      "oxlint-suppressions react/no-array-index-key": 5,
-      "oxlint-suppressions max-params": 9,
-      "oxlint-suppressions function-size/max-functions": 3,
-      "oxlint-suppressions max-nested-callbacks": 2,
-      "oxlint-suppressions sonarjs/cognitive-complexity": 2,
-      "knip ignoreDependencies": 3
-    }
   },
   "stylelint": {
     "extends": "@brutalway/stylelint-config"

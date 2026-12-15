@@ -1,8 +1,9 @@
-import type { CostPoint, Sample, TrainStep } from '@core/types/CoreTypes.ts';
+import type { CostPoint, Sample, Thetas, TrainStep } from '@core/types/CoreTypes.ts';
 import type { StoreApi } from 'zustand/vanilla';
 import type { AnimationPlayback } from '@/shared/features/animation-playback/AnimationPlaybackTypes.ts';
 import type { RegressionActions } from '@/shared/features/regression/RegressionTypes.ts';
 import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
+import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
 import type { Scene } from '@/shared/features/scene/types/SceneTypes.ts';
 
 export type Run = {
@@ -13,6 +14,15 @@ export type Run = {
 };
 
 export type LineKind = 'line' | 'finalLine' | 'diverge';
+
+export type LinePass = {
+  thetas: Thetas;
+  kind: LineKind;
+  duration: number;
+  reverse?: boolean;
+};
+
+export type LineSegment = [Vec2, Vec2];
 
 export type Training = {
   steps: TrainStep[];

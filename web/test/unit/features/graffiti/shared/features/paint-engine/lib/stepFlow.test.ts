@@ -5,6 +5,7 @@ import type {
   DirtyArea,
   Layer,
 } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
+import { fingerprint } from '@test-support/fingerprint.ts';
 
 const WIDTH = 16;
 const HEIGHT = 60;
@@ -186,5 +187,30 @@ describe('stepFlow', () => {
     const before = totals(layer);
     run(layer, 240);
     expect(Math.abs(totals(layer).mass - before.mass) / before.mass < 1e-4).toBe(true);
+  });
+
+  it('produces the same film, wet mass, pooled paint and reached cells as before', () => {
+    const layer = makeLayer(BLOB);
+    run(layer, 240);
+    const state = {
+      film: Array.from(layer.film),
+      wetMass: Array.from(layer.wetMass),
+      pooled: Array.from(layer.pooled),
+      reached: Array.from(layer.reached),
+      residual: Array.from(layer.residual),
+      filmDirty: [layer.filmDirty.x0, layer.filmDirty.y0, layer.filmDirty.x1, layer.filmDirty.y1],
+      active: [layer.active.x0, layer.active.y0, layer.active.x1, layer.active.y1],
+    };
+    expect(fingerprint(state)).toBe('17f4711d-ccdc63b8');
+  });
+
+  it('flows the same way for a blob against the edges and with rough cells', () => {
+    const layer = makeLayer({ area: { x0: 0, y0: 20, x1: 4, y1: 26 }, thickness: 4 });
+    for (let i = 0; i < layer.roughness.length; i++) layer.roughness[i] = (i % 7) / 7;
+    for (let i = 0; i < layer.pin.length; i++) layer.pin[i] = 0.2 + (i % 5) * 0.1;
+    run(layer, 300);
+    expect(
+      fingerprint([Array.from(layer.film), Array.from(layer.residual), Array.from(layer.reached)]),
+    ).toBe('81db1593-f3ae21a2');
   });
 });

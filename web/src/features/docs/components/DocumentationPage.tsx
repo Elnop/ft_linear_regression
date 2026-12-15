@@ -2,9 +2,9 @@ import { DocumentationHeader } from '@/features/docs/components/presenters/Docum
 import { DocumentationTabs } from '@/features/docs/components/presenters/DocumentationTabs.tsx';
 import { ProjectCards } from '@/features/docs/components/presenters/ProjectCards.tsx';
 import { SourcesCard } from '@/features/docs/components/presenters/SourcesCard.tsx';
-import { StepsPanel } from '@/features/docs/components/presenters/StepsPanel.tsx';
-import { CODE } from '@/features/docs/content/CodeContent.tsx';
-import { THEORY } from '@/features/docs/content/TheoryContent.ts';
+import { DocumentationPanel } from '@/features/docs/components/presenters/DocumentationPanel.tsx';
+import { CODE } from '@/features/docs/CodeContent.tsx';
+import { THEORY } from '@/features/docs/TheoryContent.ts';
 import { useDocumentationTabs } from '@/features/docs/hooks/useDocumentationTabs.ts';
 import { groupSections } from '@/features/docs/lib/sections.ts';
 import { DOCUMENTATION_ID } from '@/shared/features/documentation/DocumentationConfig.ts';
@@ -34,14 +34,7 @@ export function DocumentationPage() {
         onSelect={selectTab}
         onKeyDown={onTabKeyDown}
       />
-      <div
-        role="tabpanel"
-        id={`documentation-panel-${tab}`}
-        aria-labelledby={`documentation-tab-${tab}`}
-        className="documentation-panel"
-      >
-        <StepsPanel {...PANELS[tab]} prefix={tab} />
-      </div>
+      <DocumentationPanel tab={tab} {...PANELS[tab]} />
     </section>
   );
 }

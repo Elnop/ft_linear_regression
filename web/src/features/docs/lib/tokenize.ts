@@ -22,20 +22,27 @@ const KEYWORDS = new Set([
 
 const TOKEN = /('[^']*'|`[^`]*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)/gu;
 
+function kindOf(match: RegExpExecArray, code: string): Token['kind'] {
+  const [text, string, number, word = ''] = match;
+  if (string) return 'string';
+  if (number) return 'number';
+  if (KEYWORDS.has(word)) return 'keyword';
+  if (/^[A-Z]/u.test(word)) return 'type';
+  if (code[match.index + text.length] === '(') return 'call';
+  return 'text';
+}
+
 export function tokenize(code: string): Token[] {
   const tokens: Token[] = [];
   let last = 0;
   for (const match of code.matchAll(TOKEN)) {
-    if (match.index > last) tokens.push({ kind: 'text', text: code.slice(last, match.index) });
-    const [text, string, number, word = ''] = match;
-    if (string) tokens.push({ kind: 'string', text });
-    else if (number) tokens.push({ kind: 'number', text });
-    else if (KEYWORDS.has(word)) tokens.push({ kind: 'keyword', text });
-    else if (/^[A-Z]/u.test(word)) tokens.push({ kind: 'type', text });
-    else if (code[match.index + text.length] === '(') tokens.push({ kind: 'call', text });
-    else tokens.push({ kind: 'text', text });
+    const text = match[0];
+    if (match.index > last) {
+      tokens.push({ kind: 'text', text: code.slice(last, match.index), offset: last });
+    }
+    tokens.push({ kind: kindOf(match, code), text, offset: match.index });
     last = match.index + text.length;
   }
-  if (last < code.length) tokens.push({ kind: 'text', text: code.slice(last) });
+  if (last < code.length) tokens.push({ kind: 'text', text: code.slice(last), offset: last });
   return tokens;
 }

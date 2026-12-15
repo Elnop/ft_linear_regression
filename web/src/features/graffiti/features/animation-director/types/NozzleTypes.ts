@@ -14,3 +14,7 @@ export type SprayDotOptions = {
   load?: number;
   seed?: number;
 };
+
+export type SpraySpot = { x: number; y: number; sigma: number };
+
+export type PathStop = { at: number; spread: number; depth: number };

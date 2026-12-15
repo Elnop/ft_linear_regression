@@ -9,8 +9,8 @@ export function StickersContainer() {
   const stickers = useMemo(() => placeStickers(scene), [scene]);
   return (
     <div className="wall-stickers" aria-hidden="true">
-      {stickers.map((sticker, i) => (
-        <Sticker key={i} {...sticker} />
+      {stickers.map((sticker) => (
+        <Sticker key={`${sticker.art.name}-${sticker.damage.seed}`} {...sticker} />
       ))}
     </div>
   );

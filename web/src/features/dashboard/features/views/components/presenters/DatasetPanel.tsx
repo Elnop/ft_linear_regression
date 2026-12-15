@@ -1,6 +1,6 @@
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
+import { DatasetTableRow } from '@/features/dashboard/features/views/components/presenters/DatasetTableRow.tsx';
 import '@/features/dashboard/features/views/styles/dataset-panel.css';
-import type { DatasetRow } from '@/features/dashboard/features/views/DatasetPanelTypes.ts';
+import type { DatasetRow } from '@/features/dashboard/features/views/types/DatasetPanelTypes.ts';
 
 type DatasetPanelProps = {
   rows: DatasetRow[];
@@ -22,13 +22,7 @@ export function DatasetPanel({ rows }: DatasetPanelProps) {
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={index}>
-              <td>{index + 1}</td>
-              <td className="dataset-km">{formatNumber(row.km)}</td>
-              <td>{formatNumber(row.price)}</td>
-              <td className="dataset-estimate">{formatNumber(row.estimate)}</td>
-              <td>{formatNumber(row.estimate === null ? null : row.price - row.estimate)}</td>
-            </tr>
+            <DatasetTableRow key={row.line} row={row} rank={index + 1} />
           ))}
         </tbody>
       </table>

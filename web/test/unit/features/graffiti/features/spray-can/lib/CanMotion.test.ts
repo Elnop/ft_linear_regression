@@ -1,5 +1,7 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { CanMotion } from '@/features/graffiti/features/spray-can/lib/CanMotion.ts';
+import { fingerprint } from '@test-support/fingerprint.ts';
+import { seededRandom } from '@test-support/seededRandom.ts';
 
 const CAN_WIDTH = 100;
 const FLOOR = 800;
@@ -44,4 +46,26 @@ test('a fallen can comes back when the nozzle sprays again', () => {
 test('a crowd of jobs is not followed', () => {
   const pose = steps(new CanMotion(1200, 240), 0.5, { ...nozzle, followable: false });
   expect(pose.spraying).toBe(false);
+});
+
+test('a scripted scenario produces the same poses as before', () => {
+  vi.spyOn(Math, 'random').mockImplementation(seededRandom(33));
+  const motion = new CanMotion(1200, 240);
+  const poses = [];
+  const script = [
+    [nozzle, 40],
+    [{ ...nozzle, x: 700, y: 420, color: '#00babc' }, 30],
+    [{ ...nozzle, x: 1400, y: 100, followable: false }, 20],
+    [null, 400],
+    [nozzle, 90],
+    [null, 300],
+  ] as const;
+  for (const [active, count] of script) {
+    for (let step = 0; step < count; step++) {
+      poses.push(motion.step(1 / 60, active, CAN_WIDTH, FLOOR));
+    }
+  }
+  poses.push(motion.step(0, nozzle, CAN_WIDTH, FLOOR));
+  poses.push(motion.step(0.5, nozzle, CAN_WIDTH, FLOOR));
+  expect(fingerprint(poses)).toBe('6eeda7d2-b9d4ec8a');
 });

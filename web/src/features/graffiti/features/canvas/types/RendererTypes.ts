@@ -7,3 +7,9 @@ export type Renderer = {
   release: (layer: Layer) => void;
   destroy: () => void;
 };
+
+export type PixelSource = { stride: number; type: number; data: ArrayBufferView };
+
+export type GpuLayer = { film: WebGLTexture; pool: WebGLTexture; mist: WebGLTexture };
+
+export type Quad = { vertexArray: WebGLVertexArrayObject; buffer: WebGLBuffer };

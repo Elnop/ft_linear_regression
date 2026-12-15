@@ -1,6 +1,6 @@
-import { VIDEOS } from '@/features/docs/content/SourcesContent.ts';
+import { SourceLink } from '@/features/docs/components/presenters/SourceLink.tsx';
+import { VIDEOS } from '@/features/docs/SourcesContent.ts';
 import '@/features/docs/styles/cards.css';
-import { videoUrl } from '@/features/docs/lib/videoUrl.ts';
 
 export function SourcesCard() {
   return (
@@ -12,16 +12,7 @@ export function SourcesCard() {
       </p>
       <ul className="documentation-sources">
         {Object.values(VIDEOS).map((video) => (
-          <li key={video.id}>
-            <a
-              className="documentation-link"
-              href={videoUrl(video.id)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {video.tag} · {video.title} ↗
-            </a>
-          </li>
+          <SourceLink key={video.id} {...video} />
         ))}
       </ul>
       <p>Les notions mathématiques, la normalisation et la vérification sont propres au projet.</p>

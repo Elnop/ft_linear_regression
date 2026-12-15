@@ -14,7 +14,7 @@ export function sceneFor(width: number, height: number, rem: number): Scene {
     height,
     rem,
   );
-  const title = titleLayout(width, height, padding, chart.area.y, rem);
+  const title = titleLayout({ width, height, padding, chartTop: chart.area.y, rem });
   const dashboardTop = wide
     ? title.rectangle.y
     : chart.area.y + chart.area.height + CHART_TO_FLOW_REM * rem;

@@ -1,4 +1,4 @@
-import { smoothstep } from '@/features/graffiti/shared/features/random/lib/smoothstep.ts';
+import { smoothstep } from '@/features/graffiti/shared/features/easing/smoothstep.ts';
 import type { Layer } from '@/features/graffiti/shared/features/paint-engine/types/LayerTypes.ts';
 import type { Job } from '@/features/graffiti/shared/features/paint-engine/types/SprayTypes.ts';
 
@@ -22,6 +22,14 @@ function partition<T>(items: T[], keep: (item: T) => boolean): [T[], T[]] {
 
 function settle(entries: { done: () => void }[]): void {
   for (const entry of entries) entry.done();
+}
+
+function stepTween(tween: Tween, deltaSeconds: number): void {
+  const { layer, from, to } = tween;
+  tween.elapsed = Math.min(tween.duration, tween.elapsed + deltaSeconds);
+  const eased = smoothstep(tween.elapsed / tween.duration);
+  layer.opacity = from.opacity + (to.opacity - from.opacity) * eased;
+  layer.gray = from.gray + (to.gray - from.gray) * eased;
 }
 
 export class Scheduler {
@@ -74,13 +82,7 @@ export class Scheduler {
 
   advanceTweens(deltaSeconds: number): boolean {
     if (this.tweens.length === 0) return false;
-    for (const tween of this.tweens) {
-      const { layer, from, to } = tween;
-      tween.elapsed = Math.min(tween.duration, tween.elapsed + deltaSeconds);
-      const eased = smoothstep(tween.elapsed / tween.duration);
-      layer.opacity = from.opacity + (to.opacity - from.opacity) * eased;
-      layer.gray = from.gray + (to.gray - from.gray) * eased;
-    }
+    for (const tween of this.tweens) stepTween(tween, deltaSeconds);
     const [running, finished] = partition(this.tweens, (tween) => tween.elapsed < tween.duration);
     this.tweens = running;
     settle(finished);

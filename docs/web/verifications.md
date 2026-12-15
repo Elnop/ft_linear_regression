@@ -15,7 +15,7 @@ Tout ce qui suit tourne en local et dans la CI. Les tests de composant et `npm r
 
 Les trois contrôles du dépôt tournent à la racine (`cd ..` dans les scripts `docs`, `repo` et `secrets` de `web/package.json`) pour lire `docs/`, `AGENTS.md` et les `package.json` du dépôt. `check-doc-length` refuse un Markdown de plus de 300 lignes, `check-doc-sources` liste les fichiers modifiés qu'une doc cite alors que la doc n'a pas changé (il n'échoue jamais : la liste est à relire avant de livrer), `check-doc-links` refuse un lien relatif, une ancre ou un chemin cité en code (préfixes de `docLinks.pathPrefixes` dans le `package.json` racine) qui n'existe pas, et un lien `http` mort. `check-secrets` lance gitleaks, qu'il télécharge une fois dans le cache de l'utilisateur.
 
-Les violations déjà présentes quand une règle est arrivée sont écrites dans `web/oxlint-suppressions.json`, `web/.check-tree-known-violations.json`, `web/.dependency-cruiser-known-violations.json`. `check-exceptions` compare ces listes à la branche d'origine : une branche peut les raccourcir, jamais les allonger. Une règle nouvelle part de 0, sauf si son total de départ est écrit sous `check-exceptions.newRules` dans le `package.json`.
+Plus aucune violation n'est tolérée : Oxlint tourne sans fichier de suppressions. `check-exceptions` compte les contournements qui restent (commentaires `oxlint-disable`, `@ts-expect-error`, listes d'exclusion de `knip.json`) et compare ce total à la branche d'origine : il ne peut que baisser.
 
 `web/tsconfig.app.json` étend `@brutalway/tsconfig/react-vite.json` et ne garde que ses `paths`, `include` et `exclude`. `core/` est typé avec le web, qui l'inclut. `cli/` n'a plus de contrôle : Node l'exécute sans vérifier les types. `tsc` tourne donc en `strict` avec en plus `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature` et `exactOptionalPropertyTypes` (d'où `process.env['CI']` dans `web/playwright.config.ts`).
 
@@ -40,7 +40,7 @@ Oxlint applique les catégories `correctness` et `suspicious`, plus des règles 
 
 [`eslint-plugin-check-file`](https://github.com/dukeluo/eslint-plugin-check-file), chargé par la base, refuse tout fichier `index` (`no-index`), même quand il ré-exporte par nom, et un `types.ts` sans domaine (`filename-blocklist`).
 
-Deux règles natives d'Oxlint complètent : `oxc/no-barrel-file` refuse un fichier qui ré-exporte avec `export *`, et `unicorn/filename-case` impose le camelCase ou le PascalCase aux noms de fichiers TypeScript (un acronyme s'écrit comme un mot : `createGlRenderer.ts`).
+Deux règles natives d'Oxlint complètent : `oxc/no-barrel-file` refuse un fichier qui ré-exporte avec `export *`, et `unicorn/filename-case` impose le camelCase ou le PascalCase aux noms de fichiers TypeScript (un acronyme s'écrit comme un mot : `GlRenderer.ts`).
 
 `eslint-plugin-no-comments`, chargé par la base, refuse tout commentaire dans `web/src/` et `web/test/`, tests compris. Son option `allow` laisse passer les directives (`oxlint-`, `eslint-`, `@ts-expect-error`, `/// <reference`). `npm run lint -w web -- --fix` supprime les commentaires. Le plugin déclare `eslint` en peer dependency : npm installe donc ESLint 10, qui ne tourne jamais ici. ESLint 10.14 dépend de `minimatch` 10, touché par [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) et corrigé seulement en 11.0.1 : le `overrides` du `package.json` racine (les overrides d'un workspace npm se déclarent à la racine) force `minimatch` 11 sous ce plugin. On pourra le retirer quand ESLint publiera une version avec `minimatch` 11 ([eslint/eslint#21476](https://github.com/eslint/eslint/pull/21476)).
 
@@ -60,7 +60,7 @@ Chaque message d'erreur dit quoi faire, en anglais, pour qu'on puisse corriger s
 
 Les paquets imposent aussi un style commun, essayé ici avant d'être publié :
 
-- `func-style` en `declaration` : toute fonction nommée s'écrit `function f() {}`, y compris les one-liners et les fonctions locales. Les callbacks passés en argument restent fléchés. Une fonction déclarée est hoistée, donc TypeScript n'y garde pas le rétrécissement d'une variable capturée : `createGlRenderer` passe par `webGl2Context()` pour avoir un `gl` non nul ;
+- `func-style` en `declaration` : toute fonction nommée s'écrit `function f() {}`, y compris les one-liners et les fonctions locales. Les callbacks passés en argument restent fléchés. Une fonction déclarée est hoistée, donc TypeScript n'y garde pas le rétrécissement d'une variable capturée : une fonction déclarée reçoit donc ses valeurs en paramètres au lieu de les capturer (`kept(layer)` dans `PaintEngine.adopt`) ;
 - `curly` en `multi-line` : un `if` sans accolades tient sur une ligne ;
 - `interface` refusée, sauf pour augmenter un global comme `Window` dans `declare global` ;
 - un `*Selectors.ts` n'exporte que des fonctions `selectX` ;
@@ -96,7 +96,7 @@ dependency-cruiser vérifie le sens des dépendances. Les règles viennent de `@
 - une sous-feature (`features/<x>/features/<y>/`) n'importe ni ses voisines (`no-cross-sub-feature`) ni la racine de sa feature, seulement le `shared/features/` de sa feature, et ce `shared/features/` ne connaît aucune sous-feature (`no-cross-sub-shared`) ;
 - le `shared/` d'une feature est privé : `src/app/` importe l'orchestrateur de la feature, jamais son `shared/` (`feature-shared-private`) ;
 - un fichier `XConfig.ts`, `XTypes.ts`, `XKeys.ts` ou `XError.ts` est une valeur : il n'importe que des types, d'autres valeurs et du JSON, pas un fichier avec de la logique (`value-kinds-are-leaves`), pour que n'importe quel test puisse l'importer ;
-- un test unitaire n'importe à l'exécution que sa source et des valeurs (`unit-test-own-source`) : ce dont il a besoin d'autre est un double typé dans `web/test/support/` (voir `fakeEngine`), ou une valeur ;
+- un test unitaire n'importe à l'exécution que sa source et des valeurs (`unit-test-own-source`) : ce dont il a besoin d'autre est un double typé dans `web/test/support/` (voir `recordingSurface`), ou une valeur ;
 - un presenter n'importe aucun store ni aucun hook d'état, et un store vit à la racine ou dans le `stores/` de son niveau ;
 - aucun cycle d'imports ;
 - le code de prod n'importe jamais un fichier de test (`no-prod-to-tests`) ni une devDependency (`not-to-dev-dep`).

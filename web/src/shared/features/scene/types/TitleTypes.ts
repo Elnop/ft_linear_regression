@@ -15,3 +15,21 @@ export type Glyph = {
   strokes: Vec2[][];
   dot?: Vec2;
 };
+
+export type TitleLayoutOptions = {
+  width: number;
+  height: number;
+  padding: number;
+  chartTop: number;
+  rem: number;
+};
+
+export type GlyphPlacement = {
+  pen: number;
+  x: number;
+  baseline: number;
+  em: number;
+  scale: number;
+  lift: number;
+  lean: number;
+};

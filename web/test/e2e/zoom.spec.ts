@@ -1,12 +1,5 @@
-import {
-  controlsOutOfReach,
-  diverge,
-  expect,
-  openApp,
-  overflowingText,
-  settled,
-  test,
-} from '@test-e2e/fixtures.ts';
+import { diverge, expect, openApp, settled, test } from '@test-e2e/fixtures.ts';
+import { controlsOutOfReach, overflowingText } from '@test-e2e/layoutChecks.ts';
 import type { Page } from '@playwright/test';
 
 test.use({ reducedMotion: 'reduce' });

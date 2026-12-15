@@ -2,7 +2,7 @@ import { PaintLayer } from '@/features/graffiti/features/canvas/lib/PaintLayer.t
 import { Scheduler } from '@/features/graffiti/features/canvas/lib/Scheduler.ts';
 import { pixelRatio } from '@/features/graffiti/shared/features/pixel-ratio/pixelRatio.ts';
 
-import { createGlRenderer } from '@/features/graffiti/features/canvas/lib/createGlRenderer.ts';
+import { GlRenderer } from '@/features/graffiti/features/canvas/lib/GlRenderer.ts';
 import type { Renderer } from '@/features/graffiti/features/canvas/types/RendererTypes.ts';
 import { computeRoughness } from '@/features/graffiti/features/canvas/lib/computeRoughness.ts';
 import type {
@@ -49,7 +49,7 @@ export class PaintEngine implements Engine {
 
   constructor(container: HTMLElement, wallUrl: string) {
     this.canvas = document.createElement('canvas');
-    this.renderer = createGlRenderer(this.canvas);
+    this.renderer = new GlRenderer(this.canvas);
     container.appendChild(this.canvas);
     this.measure();
 
@@ -93,20 +93,9 @@ export class PaintEngine implements Engine {
     }
     const leaving = this.layers.filter((layer) => !kept(layer));
     this.scheduler.keepOnly(kept);
-    for (const layer of layers) if (this.regions) layer.follow(this.regions);
-    if (fadeMs > 0) {
-      for (const layer of layers) {
-        const opacity = layer.opacity;
-        layer.opacity = 0;
-        void this.fadeLayer(layer, opacity, fadeMs);
-      }
-      for (const layer of leaving) {
-        void this.fadeLayer(layer, 0, fadeMs).then(() => this.removeLayer(layer));
-      }
-    } else {
-      for (const layer of leaving) this.renderer.release(layer);
-      this.layers = this.layers.filter(kept);
-    }
+    this.followRegions(layers);
+    if (fadeMs > 0) this.crossfade(layers, leaving, fadeMs);
+    else this.dropAt(leaving, kept);
     for (const layer of layers) this.insert(layer);
     this.held = false;
     this.wake();
@@ -188,6 +177,26 @@ export class PaintEngine implements Engine {
     this.unwatchPixelRatio();
     this.renderer.destroy();
     this.canvas.remove();
+  }
+
+  private followRegions(layers: Layer[]): void {
+    for (const layer of layers) if (this.regions) layer.follow(this.regions);
+  }
+
+  private crossfade(entering: Layer[], leaving: Layer[], fadeMs: number): void {
+    for (const layer of entering) {
+      const opacity = layer.opacity;
+      layer.opacity = 0;
+      void this.fadeLayer(layer, opacity, fadeMs);
+    }
+    for (const layer of leaving) {
+      void this.fadeLayer(layer, 0, fadeMs).then(() => this.removeLayer(layer));
+    }
+  }
+
+  private dropAt(leaving: Layer[], kept: (layer: Layer) => boolean): void {
+    for (const layer of leaving) this.renderer.release(layer);
+    this.layers = this.layers.filter(kept);
   }
 
   private insert(layer: Layer): void {

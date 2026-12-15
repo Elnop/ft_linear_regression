@@ -16,3 +16,5 @@ export const COLORS = {
   line: PALETTE.magenta,
   diverge: PALETTE.acid,
 } as const;
+
+export const DRIP_ROOM = { dot: 120, line: 50, diverge: 70, finalLine: 260 } as const;

@@ -1,6 +1,7 @@
 import raw from '@dataset?raw';
 import { expect, test } from 'vitest';
 import { parseDataset } from '@core/parseDataset.ts';
+import { fingerprint } from '@test-support/fingerprint.ts';
 import {
   isFinalPass,
   runTraining,
@@ -39,4 +40,14 @@ test('a snapshot only carries the history up to its pass', () => {
   const snapshot = stepAt(data, plan, 3);
   expect(snapshot.iteration).toBe(4);
   expect(snapshot.history.every((point) => point.iteration <= 4)).toBe(true);
+});
+
+test('a training run keeps the same steps and history', () => {
+  const runs = [
+    { learningRate: 0.5, iterations: 10000 },
+    { learningRate: 3, iterations: 10000 },
+    { learningRate: 0.05, iterations: 777 },
+    { learningRate: 0.5, iterations: 0 },
+  ].map((options) => runTraining(data, options));
+  expect(fingerprint(runs)).toBe('a4ccd2aa-8929fa4e');
 });
