@@ -1,1 +1,25 @@
-{}
+{
+	"layout": {
+		"doc": "DOC",
+		"predictionAndPrecision": "Prédiction et précision",
+		"title": "ft_linear_regression"
+	},
+	"training": {
+		"group": "Entraînement",
+		"tag": "TAGUER",
+		"tagHint": " (entraîner le modèle)",
+		"reset": "Effacer le mur",
+		"skip": "PASSER",
+		"learningRate": "Learning rate",
+		"warn": "ça va couler partout…"
+	},
+	"prediction": {
+		"label": "Prédire · kilométrage",
+		"unit": "km",
+		"formula": "θ0 + θ1 × km",
+		"price": "{{price}} €",
+		"errorInvalid": "kilométrage invalide : un nombre positif, sans signe ni exposant",
+		"errorOutOfRange": "prix hors de l'échelle affichable pour ce kilométrage",
+		"stickerCaption": "MON PRIX EST"
+	}
+}

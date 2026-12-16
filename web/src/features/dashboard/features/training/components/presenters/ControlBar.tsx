@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import { LearningRateSlider } from '@/features/dashboard/features/training/components/presenters/LearningRateSlider.tsx';
 import { TrainingButtons } from '@/features/dashboard/features/training/components/presenters/TrainingButtons.tsx';
+import { TrainingHint } from '@/features/dashboard/features/training/components/presenters/TrainingHint.tsx';
 import '@/features/dashboard/features/training/training.css';
 
 type ControlBarProps = {
@@ -9,8 +11,13 @@ type ControlBarProps = {
 };
 
 export function ControlBar({ disabled, training, learningRate }: ControlBarProps) {
+	const { t } = useTranslation('dashboard');
 	return (
-		<div className="dashboard-bar glass dashboard-hit" role="group" aria-label="Entraînement">
+		<div
+			className="dashboard-bar glass dashboard-hit"
+			role="group"
+			aria-label={t('training.group')}
+		>
 			<TrainingButtons
 				disabled={disabled}
 				active={training.active}
@@ -24,13 +31,7 @@ export function ControlBar({ disabled, training, learningRate }: ControlBarProps
 				onChange={learningRate.onChange}
 			/>
 
-			<span
-				className="training-hint"
-				role="status"
-				style={{ visibility: learningRate.warn ? 'visible' : 'hidden' }}
-			>
-				{learningRate.warn ? 'ça va couler partout…' : ''}
-			</span>
+			<TrainingHint warn={learningRate.warn} />
 		</div>
 	);
 }

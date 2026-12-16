@@ -1,1 +1,25 @@
-{}
+{
+	"layout": {
+		"doc": "DOC",
+		"predictionAndPrecision": "Prediction and precision",
+		"title": "ft_linear_regression"
+	},
+	"training": {
+		"group": "Training",
+		"tag": "TAG",
+		"tagHint": " (train the model)",
+		"reset": "Wipe the wall",
+		"skip": "SKIP",
+		"learningRate": "Learning rate",
+		"warn": "it's going to drip everywhere…"
+	},
+	"prediction": {
+		"label": "Predict · mileage",
+		"unit": "km",
+		"formula": "θ0 + θ1 × km",
+		"price": "{{price}} €",
+		"errorInvalid": "invalid mileage: a positive number, with no sign or exponent",
+		"errorOutOfRange": "price out of the displayable range for this mileage",
+		"stickerCaption": "MY PRICE IS"
+	}
+}

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 type PredictErrorsProps = {
 	id: string;
 	invalid: boolean;
@@ -5,16 +6,17 @@ type PredictErrorsProps = {
 };
 
 export function PredictErrors({ id, invalid, outOfRange }: PredictErrorsProps) {
+	const { t } = useTranslation('dashboard');
 	return (
 		<>
 			{invalid && (
 				<span id={`${id}-error`} className="predict-error" role="alert">
-					kilométrage invalide : un nombre positif, sans signe ni exposant
+					{t('prediction.errorInvalid')}
 				</span>
 			)}
 			{outOfRange && (
 				<span className="predict-error" role="status">
-					prix hors de l'échelle affichable pour ce kilométrage
+					{t('prediction.errorOutOfRange')}
 				</span>
 			)}
 		</>

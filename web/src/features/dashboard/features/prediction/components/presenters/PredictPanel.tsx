@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useId } from 'react';
 import { PredictErrors } from '@/features/dashboard/features/prediction/components/presenters/PredictErrors.tsx';
 import { PredictField } from '@/features/dashboard/features/prediction/components/presenters/PredictField.tsx';
@@ -14,12 +15,13 @@ type PredictPanelProps = {
 };
 
 export function PredictPanel({ value, onChange, invalid, outOfRange, price }: PredictPanelProps) {
+	const { t } = useTranslation('dashboard');
 	const id = useId();
 	return (
 		<div className="dashboard-panel glass dashboard-hit">
 			<div className="tape predict-tape" aria-hidden="true" />
 			<label htmlFor={id} className="label">
-				Prédire · kilométrage
+				{t('prediction.label')}
 			</label>
 			<PredictField id={id} value={value} onChange={onChange} invalid={invalid} />
 			<PredictOutput id={id} price={price} />

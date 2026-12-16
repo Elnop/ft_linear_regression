@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
 import '@/features/dashboard/features/training/training.css';
 
@@ -7,6 +8,7 @@ type SkipButtonProps = {
 };
 
 export function SkipButton({ visible, onSkip }: SkipButtonProps) {
+	const { t } = useTranslation('dashboard');
 	return (
 		<AnimatePresence>
 			{visible && (
@@ -19,7 +21,7 @@ export function SkipButton({ visible, onSkip }: SkipButtonProps) {
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.4 }}
 				>
-					PASSER
+					{t('training.skip')}
 					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
 						<path d="M5 5v14l9-7zM14 5v14l9-7z" />
 					</svg>

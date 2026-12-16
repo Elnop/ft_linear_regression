@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 
 type PredictOutputProps = {
@@ -6,11 +7,12 @@ type PredictOutputProps = {
 };
 
 export function PredictOutput({ id, price }: PredictOutputProps) {
+	const { t } = useTranslation('dashboard');
 	return (
 		<div className="predict-output">
-			<span className="predict-formula">θ0 + θ1 × km</span>
+			<span className="predict-formula">{t('prediction.formula')}</span>
 			<output htmlFor={id} className="predict-price" aria-live="polite">
-				{price === null ? '—' : `${formatNumber(price)} €`}
+				{price === null ? '—' : t('prediction.price', { price: formatNumber(price) })}
 			</output>
 		</div>
 	);

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useId } from 'react';
 import { formatLearningRate } from '@/features/dashboard/features/training/lib/formatLearningRate.ts';
 
@@ -8,11 +9,12 @@ type LearningRateSliderProps = {
 };
 
 export function LearningRateSlider({ disabled, value, onChange }: LearningRateSliderProps) {
+	const { t } = useTranslation('dashboard');
 	const id = useId();
 	return (
 		<div className="learning-rate">
 			<label htmlFor={id} className="label">
-				Learning rate
+				{t('training.learningRate')}
 			</label>
 			<div className="learning-rate-slider">
 				<input

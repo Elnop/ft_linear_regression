@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 type PredictFieldProps = {
 	id: string;
 	value: string;
@@ -6,6 +7,7 @@ type PredictFieldProps = {
 };
 
 export function PredictField({ id, value, onChange, invalid }: PredictFieldProps) {
+	const { t } = useTranslation('dashboard');
 	return (
 		<div className="km-field" data-invalid={invalid}>
 			<input
@@ -20,7 +22,7 @@ export function PredictField({ id, value, onChange, invalid }: PredictFieldProps
 				aria-describedby={invalid ? `${id}-error` : undefined}
 			/>
 			<span aria-hidden="true" className="km-unit">
-				km
+				{t('prediction.unit')}
 			</span>
 		</div>
 	);
