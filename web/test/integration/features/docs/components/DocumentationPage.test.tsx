@@ -7,14 +7,14 @@ afterEach(async () => {
 	await getI18n().changeLanguage('en');
 });
 
-test('a language change rebuilds the open panel and keeps its tab', async () => {
+test('a language change keeps the open panel and its tab in place', async () => {
 	const screen = await render(<DocumentationPage />);
 	await screen.getByRole('tab', { name: 'Code' }).click();
 	const panel = screen.container.querySelector('[role="tabpanel"]');
 	expect(panel?.id).toBe('documentation-panel-code');
 	await getI18n().changeLanguage('fr');
 	await expect.element(screen.getByRole('tab', { name: 'Théorie' })).toBeVisible();
-	const rebuilt = screen.container.querySelector('[role="tabpanel"]');
-	expect(rebuilt?.id).toBe('documentation-panel-code');
-	expect(rebuilt).not.toBe(panel);
+	const after = screen.container.querySelector('[role="tabpanel"]');
+	expect(after?.id).toBe('documentation-panel-code');
+	expect(after).toBe(panel);
 });

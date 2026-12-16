@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next';
 import { DocumentationHeader } from '@/features/docs/components/presenters/DocumentationHeader.tsx';
 import { DocumentationTabs } from '@/features/docs/components/presenters/DocumentationTabs.tsx';
 import { ProjectCards } from '@/features/docs/components/presenters/ProjectCards.tsx';
@@ -20,7 +19,6 @@ const PANELS = {
 };
 
 export function DocumentationPage() {
-	const { i18n } = useTranslation('docs');
 	const { tab, selectTab, tabRefs, onTabKeyDown } = useDocumentationTabs();
 
 	return (
@@ -39,7 +37,7 @@ export function DocumentationPage() {
 				onSelect={selectTab}
 				onKeyDown={onTabKeyDown}
 			/>
-			<DocumentationPanel key={i18n.resolvedLanguage} tab={tab} {...PANELS[tab]} />
+			<DocumentationPanel tab={tab} {...PANELS[tab]} />
 		</section>
 	);
 }
