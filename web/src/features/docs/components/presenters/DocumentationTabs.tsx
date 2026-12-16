@@ -1,7 +1,7 @@
 import type { KeyboardEvent, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DocumentationTab } from '@/features/docs/components/presenters/DocumentationTab.tsx';
-import { TABS } from '@/features/docs/TabsConfig.ts';
+import { TABS } from '@/features/docs/configs/TabsConfig.ts';
 import '@/features/docs/styles/tabs.css';
 import type { TabId } from '@/features/docs/DocsTypes.ts';
 

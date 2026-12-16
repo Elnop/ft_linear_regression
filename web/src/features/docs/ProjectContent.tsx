@@ -16,8 +16,6 @@ export const PROJECT: DocStep[] = [
 	{
 		id: 'project-normalize',
 		sectionId: 'project',
-		label: 'Le projet',
-		section: 'Le projet',
 		title: 'Normaliser le kilométrage',
 		aside: (
 			<Formula>{`x_norm = (x − min) / (max − min)      ∈ [0, 1]
@@ -45,8 +43,6 @@ après l'entraînement :
 	{
 		id: 'project-verify',
 		sectionId: 'project',
-		label: 'Le projet',
-		section: 'Le projet',
 		title: 'Vérifier le résultat',
 		aside: (
 			<Formula>{`                  θ0             θ1

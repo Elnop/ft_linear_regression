@@ -12,7 +12,6 @@ export const REGRESSION: DocStep[] = [
 		id: 'regression-steps',
 		sectionId: 'regression',
 		label: 'Apprentissage supervisé',
-		section: 'Régression linéaire',
 		title: 'Les 4 étapes',
 		aside: (
 			<Formula>{`1. un dataset    (x, y)
@@ -36,7 +35,6 @@ export const REGRESSION: DocStep[] = [
 		id: 'regression-dataset',
 		sectionId: 'regression',
 		label: 'Étape 1',
-		section: 'Régression linéaire',
 		title: 'Le dataset',
 		aside: (
 			<Formula>{`m = ${FIGURES.sampleCount}   exemples (lignes)
@@ -63,7 +61,6 @@ x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 		id: 'regression-model',
 		sectionId: 'regression',
 		label: 'Étape 2',
-		section: 'Régression linéaire',
 		title: 'Le modèle',
 		aside: <Formula>f(x) = θ0 + θ1 · x</Formula>,
 		children: (
@@ -83,7 +80,6 @@ x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 		id: 'regression-error',
 		sectionId: 'regression',
 		label: 'Étape 3',
-		section: 'Régression linéaire',
 		title: "Mesurer l'erreur",
 		aside: (
 			<Formula>{`erreur[i] = f(x[i]) − y[i]
@@ -107,7 +103,6 @@ au carré               → 1 000 000 dans les deux cas`}</Formula>
 		id: 'regression-cost',
 		sectionId: 'regression',
 		label: 'Étape 3',
-		section: 'Régression linéaire',
 		title: 'La fonction coût',
 		aside: <Formula>J(θ0, θ1) = 1/(2m) · Σ ( f(x[i]) − y[i] )²</Formula>,
 		children: (
@@ -129,7 +124,6 @@ au carré               → 1 000 000 dans les deux cas`}</Formula>
 		id: 'regression-minimize',
 		sectionId: 'regression',
 		label: 'Étape 4',
-		section: 'Régression linéaire',
 		title: 'Minimiser le coût',
 		aside: (
 			<Formula>{`moindres carrés    J'(θ) = 0, résolu d'un coup

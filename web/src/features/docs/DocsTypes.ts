@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
-import type { TABS } from '@/features/docs/TabsConfig.ts';
+import type { SECTIONS } from '@/features/docs/configs/SectionsConfig.ts';
+import type { TABS } from '@/features/docs/configs/TabsConfig.ts';
+
+type SectionId = (typeof SECTIONS)[number];
 
 export type DocStep = {
 	id: string;
-	sectionId: string;
-	section: ReactNode;
-	label: ReactNode;
+	sectionId: SectionId;
+	label?: ReactNode;
 	title: ReactNode;
 	aside: ReactNode;
 	children: ReactNode;
@@ -15,8 +17,7 @@ export type DocStep = {
 export type TabId = (typeof TABS)[number];
 
 export type TableOfContentsSection = {
-	id: string;
-	title: ReactNode;
+	id: SectionId;
 	items: { step: DocStep; index: number }[];
 };
 

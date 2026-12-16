@@ -35,6 +35,7 @@ Si `data.csv` ou les réglages par défaut changent, la doc suit d'elle-même. `
 |---|---|
 | `web/src/features/docs/components/DocumentationPage.tsx` | assemble l'en-tête, les onglets et le panneau actif |
 | `web/src/features/docs/TheoryContent.ts` | textes de la documentation, un `XContent` par sujet, à la racine de la feature |
-| `web/src/features/docs/TabsConfig.ts` | les deux onglets |
-| `web/src/features/docs/hooks/useDocumentationTabs.ts` | onglet actif et navigation au clavier (`nextTab`) |
-| `web/src/features/docs/lib/sections.ts` | regroupe les étapes par section pour le sommaire |
+| `web/src/features/docs/configs/TabsConfig.ts` | les deux onglets, dont le libellé est la clé `tabs.<id>` |
+| `web/src/features/docs/configs/SectionsConfig.ts` | les sections, dont le titre est la clé `sections.<id>`, écrit une seule fois par section |
+| `web/src/features/docs/hooks/useDocumentationTabs.ts` | onglet actif et navigation au clavier (`nextTab`), conservé au changement de langue |
+| `web/src/features/docs/lib/sections.ts` | regroupe les étapes consécutives de même `sectionId` pour le sommaire |

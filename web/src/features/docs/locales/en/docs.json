@@ -2,8 +2,8 @@
 	"header": {
 		"label": "Documentation",
 		"title": "How the line is found",
-		"lead_one": "Linear regression of a car's price against its mileage, trained by gradient descent on {{count}} car. Theory first, then the code: the project's own, used as is by the CLI and by this page.",
-		"lead_other": "Linear regression of a car's price against its mileage, trained by gradient descent on {{count}} cars. Theory first, then the code: the project's own, used as is by the CLI and by this page."
+		"lead_one": "Linear regression of a car's price against its mileage, trained by gradient descent on {{count, number}} car. Theory first, then the code: the project's own, used as is by the CLI and by this page.",
+		"lead_other": "Linear regression of a car's price against its mileage, trained by gradient descent on {{count, number}} cars. Theory first, then the code: the project's own, used as is by the CLI and by this page."
 	},
 	"tabs": {
 		"label": "Documentation sections",
@@ -13,6 +13,15 @@
 	"toc": {
 		"label": "Contents",
 		"title": "Contents"
+	},
+	"sections": {
+		"introduction": "Introduction",
+		"maths": "Math concepts",
+		"regression": "Linear regression",
+		"descent": "Gradient descent",
+		"project": "The project",
+		"codeModel": "The model",
+		"codeTraining": "Training"
 	},
 	"cli": {
 		"title": "The CLI",
@@ -27,8 +36,8 @@
 	},
 	"sources": {
 		"title": "Sources",
-		"intro": "The theory part follows the order of Guillaume Saint-Cirgue's video series (Machine Learnia) on the basics of machine learning:",
-		"own": "The maths notions, the normalisation and the checks are the project's own.",
+		"intro": "The theory part follows the order of Guillaume Saint-Cirgue's video series (Machine Learnia, in French) on the basics of machine learning:",
+		"own": "The math concepts, the normalization and the checks are the project's own.",
 		"video": {
 			"machineLearning1": "Machine Learning course (2019)",
 			"machineLearning3": "Linear regression (part 1/2)",

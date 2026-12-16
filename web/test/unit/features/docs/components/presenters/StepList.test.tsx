@@ -7,17 +7,14 @@ import type { DocStep } from '@/features/docs/DocsTypes.ts';
 const STEPS: DocStep[] = [
 	{
 		id: 'first',
-		sectionId: 'tabs',
-		section: <Trans i18nKey="tabs.label" ns="docs" />,
-		label: <Trans i18nKey="tabs.label" ns="docs" />,
+		sectionId: 'maths',
 		title: <Trans i18nKey="tabs.theory" ns="docs" />,
 		aside: null,
 		children: null,
 	},
 	{
 		id: 'second',
-		sectionId: 'tabs',
-		section: <Trans i18nKey="tabs.label" ns="docs" />,
+		sectionId: 'maths',
 		label: <Trans i18nKey="tabs.label" ns="docs" />,
 		title: <Trans i18nKey="tabs.code" ns="docs" />,
 		aside: null,
@@ -33,6 +30,12 @@ function headings(container: HTMLElement) {
 	return Array.from(container.querySelectorAll('h3')).map((heading) => heading.textContent);
 }
 
+function labels(container: HTMLElement) {
+	return Array.from(container.querySelectorAll('.documentation-step-label')).map(
+		(label) => label.textContent,
+	);
+}
+
 test('each step is an anchored article titled by its message', async () => {
 	const screen = await render(<StepList steps={STEPS} prefix="theory" />);
 	const ids = Array.from(screen.container.querySelectorAll('article')).map((step) => step.id);
@@ -45,4 +48,13 @@ test('constant step messages follow the language without a new render', async ()
 	await getI18n().changeLanguage('fr');
 	await expect.element(screen.getByRole('heading', { name: 'Théorie' })).toBeVisible();
 	expect(headings(screen.container)).toStrictEqual(['Théorie', 'Code']);
+});
+
+test('a step without a label of its own is labelled by its section', async () => {
+	const screen = await render(<StepList steps={STEPS} prefix="theory" />);
+	expect(labels(screen.container)).toStrictEqual(['01Math concepts', '02Documentation sections']);
+	await getI18n().changeLanguage('fr');
+	await expect
+		.poll(() => labels(screen.container))
+		.toStrictEqual(['01Notions mathématiques', '02Sections de la documentation']);
 });

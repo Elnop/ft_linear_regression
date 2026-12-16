@@ -19,8 +19,6 @@ export const MATHS: DocStep[] = [
 	{
 		id: 'maths-notation',
 		sectionId: 'maths',
-		label: 'Notions mathématiques',
-		section: 'Notions mathématiques',
 		title: 'Les notations',
 		aside: (
 			<Formula>{`θ   thêta    paramètre du modèle : θ0, θ1
@@ -52,8 +50,6 @@ J   la fonction coût`}</Formula>
 	{
 		id: 'maths-affine',
 		sectionId: 'maths',
-		label: 'Notions mathématiques',
-		section: 'Notions mathématiques',
 		title: 'La fonction affine',
 		aside: (
 			<Formula>{`f(x) = a · x + b
@@ -81,8 +77,6 @@ f(${MILEAGE_TEXT}) ≈ ${INTERCEPT_TEXT} − ${DROP_TEXT} = ${ESTIMATE_TEXT} €
 	{
 		id: 'maths-sigma',
 		sectionId: 'maths',
-		label: 'Notions mathématiques',
-		section: 'Notions mathématiques',
 		title: 'Le symbole Σ',
 		aside: (
 			<Formula>{`Σ u[i]   (i de 1 à m)   =   u[1] + u[2] + … + u[m]
@@ -108,8 +102,6 @@ for (let i = 1; i <= m; i++) s += u[i];`}</Formula>
 	{
 		id: 'maths-derivative',
 		sectionId: 'maths',
-		label: 'Notions mathématiques',
-		section: 'Notions mathématiques',
 		title: 'La dérivée',
 		aside: (
 			<Formula>{`f'(x) = pente de la tangente en x
@@ -138,8 +130,6 @@ f' = 0   un creux (ou un sommet)`}</Formula>
 	{
 		id: 'maths-partial',
 		sectionId: 'maths',
-		label: 'Notions mathématiques',
-		section: 'Notions mathématiques',
 		title: 'Dérivées partielles',
 		aside: (
 			<Formula>{`g(θ0, θ1) = θ0² + 3 · θ0 · θ1
@@ -165,8 +155,6 @@ gradient   ∇g = ( ∂g/∂θ0 , ∂g/∂θ1 )`}</Formula>
 	{
 		id: 'maths-composition',
 		sectionId: 'maths',
-		label: 'Notions mathématiques',
-		section: 'Notions mathématiques',
 		title: 'Fonctions composées',
 		aside: (
 			<Formula>{`( g(h(x)) )' = g'(h(x)) · h'(x)

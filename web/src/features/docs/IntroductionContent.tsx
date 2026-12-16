@@ -5,8 +5,6 @@ export const INTRODUCTION: DocStep[] = [
 	{
 		id: 'introduction-ml',
 		sectionId: 'introduction',
-		label: 'Introduction',
-		section: 'Introduction',
 		title: 'Le machine learning',
 		aside: (
 			<Formula>{`programmation classique   règles écrites à la main  →  réponse
@@ -28,8 +26,6 @@ machine learning          exemples  →  modèle appris  →  réponse`}</Formul
 	{
 		id: 'introduction-supervised',
 		sectionId: 'introduction',
-		label: 'Introduction',
-		section: 'Introduction',
 		title: 'Apprentissage supervisé',
 		aside: (
 			<Formula>{`régression       y continu   prix d'une voiture  ← ce projet

@@ -2,8 +2,8 @@
 	"header": {
 		"label": "Documentation",
 		"title": "Comment la droite est trouvée",
-		"lead_one": "Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par descente de gradient sur {{count}} voiture. La théorie d'abord, puis le code : celui du projet, que la CLI et cette page utilisent tel quel.",
-		"lead_other": "Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par descente de gradient sur {{count}} voitures. La théorie d'abord, puis le code : celui du projet, que la CLI et cette page utilisent tel quel."
+		"lead_one": "Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par descente de gradient sur {{count, number}} voiture. La théorie d'abord, puis le code : celui du projet, que la CLI et cette page utilisent tel quel.",
+		"lead_other": "Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par descente de gradient sur {{count, number}} voitures. La théorie d'abord, puis le code : celui du projet, que la CLI et cette page utilisent tel quel."
 	},
 	"tabs": {
 		"label": "Sections de la documentation",
@@ -13,6 +13,15 @@
 	"toc": {
 		"label": "Sommaire",
 		"title": "Sommaire"
+	},
+	"sections": {
+		"introduction": "Introduction",
+		"maths": "Notions mathématiques",
+		"regression": "Régression linéaire",
+		"descent": "Descente de gradient",
+		"project": "Le projet",
+		"codeModel": "Le modèle",
+		"codeTraining": "L'entraînement"
 	},
 	"cli": {
 		"title": "La CLI",

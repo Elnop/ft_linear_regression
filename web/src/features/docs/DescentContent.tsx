@@ -9,8 +9,6 @@ export const DESCENT: DocStep[] = [
 	{
 		id: 'descent-valley',
 		sectionId: 'descent',
-		label: 'Descente de gradient',
-		section: 'Descente de gradient',
 		title: 'Perdu dans la montagne',
 		aside: <DescentFigure />,
 		children: (
@@ -30,8 +28,6 @@ export const DESCENT: DocStep[] = [
 	{
 		id: 'descent-formula',
 		sectionId: 'descent',
-		label: 'Descente de gradient',
-		section: 'Descente de gradient',
 		title: 'La formule',
 		aside: (
 			<Formula>{`θ ← θ − α · ∂J/∂θ
@@ -55,8 +51,6 @@ pente > 0  →  θ − (positif)  →  θ diminue`}</Formula>
 	{
 		id: 'descent-learning-rate',
 		sectionId: 'descent',
-		label: 'Descente de gradient',
-		section: 'Descente de gradient',
 		title: 'Le learning rate',
 		aside: (
 			<Formula>{`α trop grand  →  saute par-dessus le minimum, diverge
@@ -84,8 +78,6 @@ sur ce dataset (km normalisés) :
 	{
 		id: 'descent-gradient',
 		sectionId: 'descent',
-		label: 'Descente de gradient',
-		section: 'Descente de gradient',
 		title: 'Calculer le gradient',
 		aside: (
 			<Formula>{`∂J/∂θ0 = 1/m · Σ ( f(x[i]) − y[i] )

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { stepId, stepNumber } from '@/features/docs/lib/sections.ts';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
 import '@/features/docs/styles/steps.css';
@@ -8,6 +9,8 @@ type StepListProps = {
 };
 
 export function StepList({ steps, prefix }: StepListProps) {
+	const { t } = useTranslation('docs');
+
 	return (
 		<div className="documentation-steps">
 			{steps.map((step, i) => (
@@ -15,7 +18,7 @@ export function StepList({ steps, prefix }: StepListProps) {
 					<div className="documentation-text">
 						<p className="documentation-step-label">
 							<span>{stepNumber(i)}</span>
-							{step.label}
+							{step.label ?? t(`sections.${step.sectionId}`)}
 						</p>
 						<h3>{step.title}</h3>
 						{step.children}
