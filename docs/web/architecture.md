@@ -13,7 +13,7 @@ Comment le code de `web/src/` est rangé, et qui a le droit d'écrire où. Le re
 ```
 web/src/
 ├── main.tsx
-├── app/                                App : place GraffitiLayout et DashboardLayout
+├── app/                                App : place GraffitiLayout et DashboardLayout ; createI18n, I18nConfig, locales/
 ├── features/
 │   ├── graffiti/                       le mur peint
 │   │   ├── GraffitiLayout.tsx          assemble les sous-features et lance l'animation
@@ -31,7 +31,8 @@ web/src/
 │   │       ├── views/                  boutons GRAPHE et DATA, et les vues qu'ils affichent (axes du mur, graphe, dataset)
 │   │       ├── prediction/             champ kilométrage et marqueur du prix sur le mur
 │   │       └── regression-readout/     θ et itération, coût, précision (lecture seule)
-│   └── docs/                           documentation intégrée (contenu, onglets)
+│   ├── docs/                           documentation intégrée (contenu, onglets, locales/)
+│   └── language-switch/                le sélecteur FR | EN et la mémoire de la langue
 └── shared/
     └── features/                       un dossier par concept, utilisé par plusieurs features
         ├── regression/                 dataset, θ, métriques, historique du coût, divergence, learning rate
@@ -56,6 +57,18 @@ La racine d'une feature assemble ses sous-features, et `App.tsx` n'utilise que c
 - `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` place tous les panneaux du dashboard et reçoit la documentation en prop (`documentation={<DocumentationPage />}`), ce qui lui évite d'importer la feature docs.
 
 Les types de résultat partagés avec la CLI (`Metrics`, `CostPoint`) sont dans `core/types/CoreTypes.ts`.
+
+## Les textes et la langue
+
+Le site est en anglais et en français, avec i18next et react-i18next. Aucun texte n'est écrit en dur dans un composant : il vit dans un fichier `locales/<langue>/<namespace>.json` de sa feature, et le code le lit avec `t('clé')` ou `<Trans>`.
+
+- Quatre namespaces : `app` (`web/src/app/locales/`, le sélecteur de langue), `dashboard`, `docs` et `graffiti`, chacun dans le dossier de la feature du même nom. `i18next.config.ts` range ainsi chaque fichier, et `web/src/app/I18nConfig.ts` les assemble dans `I18N_OPTIONS` (valeur : langue `en`, repli `en`, namespace par défaut `app`).
+- `web/src/app/createI18n.ts` crée l'instance, `web/src/main.tsx` la fournit à `I18nextProvider` avec la langue de `preferredLanguage()` (enregistrée, sinon celle du navigateur, sinon `en`) et appelle `followLanguage()`, qui enregistre le choix et met à jour `<html lang>`.
+- Le sélecteur FR | EN (`LanguageSwitchContainer`, feature `language-switch`) est affiché à deux endroits : dans la barre du dashboard et dans l'en-tête de la doc. `App.tsx` le passe en prop (`languageSwitch`) à `DashboardLayout` et à `DocumentationPage`, qui n'importent donc pas la feature.
+- Les nombres sont formatés par la langue active. Dans le dashboard, les orchestrateurs lisent la langue et passent des chaînes déjà formatées aux presenters (`formatNumber(value, language, decimals)` et `formatLearningRate(value, language)`). Dans la doc, c'est le formateur de nombres d'i18next qui s'en charge (`{{count, number}}`), et `scientificParts` découpe les très grands nombres pour que le message les assemble.
+- Une étape de doc (`DocStep`) a un `id`, un `sectionId` et des nœuds React (`title`, `aside`, `children`) qui lisent leurs textes dans `docs.json`. Le titre d'une section est écrit une fois, dans `sections.<id>`.
+
+Le lint des textes (`@brutalway/oxlint-config-i18next`) ne voit pas le texte JSX placé sous une constante en capitales ni un mot seul en capitales (issues brutalway [#200](https://github.com/Elnop/brutalway/issues/200) et [#201](https://github.com/Elnop/brutalway/issues/201)) : tout texte de doc ajouté se relit à la main. Les contrôles sont dans [verifications.md](verifications.md).
 
 ## La scène
 

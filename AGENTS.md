@@ -14,6 +14,7 @@ Lancer `npm run check` : `brutal-check` lance tous les contrôles décrits dans 
 - Les styles sont dans une feuille par feature, et une couleur est un `var()` d'un token de `web/src/app/globals.css`.
 - Un test unitaire est dans `web/test/unit/`, au chemin de sa source sous `web/src/`, et n'importe de `src/` que sa source et des valeurs (`xConfig.ts`, `xTypes.ts`) ; un test qui pilote une source avec ses dépendances directes est dans `web/test/integration/**`. Un helper partagé par plusieurs tests va dans `web/test/support/` (alias `@test-support/`). Les tests e2e sont dans `web/test/e2e/` (alias `@test-e2e/`).
 - `core/` n'importe ni package, ni module `node:`, ni `cli/`, ni `web/`.
+- Les textes affichés sont dans `web/src/**/locales/<langue>/*.json` (`en` et `fr`), jamais en dur dans un composant ; le lint ne voit pas tout le texte JSX d'une doc, on le relit.
 - Pas de commentaires, pas d'import relatif (`@/`, `@core/`, `@dataset` à la place), pas d'`index.ts`.
 
 ## Quand un outil brutalway gêne

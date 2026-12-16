@@ -6,7 +6,7 @@ Tout ce qui suit tourne en local et dans la CI. Les tests de composant et `npm r
 
 | Commande (à la racine) | Ce qu'elle lance |
 |---|---|
-| `npm run check` | `brutal-check` (`@brutalway/check`) lance en parallèle les contrôles du web et nomme ceux qui échouent : Prettier `--check` (sauf le Markdown), `tsc` sur le code de prod (`web/tsconfig.app.json`) puis sur les tests et l'e2e (`web/tsconfig.test.json`), Oxlint sur `src/`, `test/` et les fichiers de config, stylelint (une couleur est un token de `globals.css`), dependency-cruiser sur `src/` et `test/`, `check-tree` sur `web/src/`, jscpd (aucun doublon), knip (le projet, puis `knip --production` pour le code de prod seul), `check-exceptions`, et trois contrôles du dépôt lancés depuis la racine : `check-repo` (versions exactes), `check-doc-length`, `check-doc-sources` et `check-doc-links` (les docs), `check-secrets` (aucun secret) |
+| `npm run check` | `brutal-check` (`@brutalway/check`) lance en parallèle les contrôles du web et nomme ceux qui échouent : Prettier `--check` (sauf le Markdown), `tsc` sur le code de prod (`web/tsconfig.app.json`) puis sur les tests et l'e2e (`web/tsconfig.test.json`), Oxlint sur `src/`, `test/` et les fichiers de config, `messages` (les textes, voir plus bas), stylelint (une couleur est un token de `globals.css`), dependency-cruiser sur `src/` et `test/`, `check-tree` sur `web/src/`, jscpd (aucun doublon), knip (le projet, puis `knip --production` pour le code de prod seul), `check-exceptions`, et trois contrôles du dépôt lancés depuis la racine : `check-repo` (versions exactes), `check-doc-length`, `check-doc-sources` et `check-doc-links` (les docs), `check-secrets` (aucun secret) |
 | `npm run format -w web` | Prettier en écriture sur `web/` (guillemets simples, virgules finales, 100 colonnes, config `@brutalway/prettier-config` déclarée dans `web/package.json`) |
 | `npm test` | les tests du web (Vitest) : unitaires dans Node, composants dans Chromium |
 | `npm run e2e` | build du web, puis les tests de `web/test/e2e/` avec Playwright, dans Chromium headless contre `vite preview` |
@@ -87,6 +87,12 @@ Les règles sur `interface` (base TypeScript) et sur les selectors (`@brutalway/
 
 `react/immutability` est coupée : Oxlint 1.91.0 signale à tort un `let` déclaré dans un effet et réassigné par une closure de cet effet, comme `alive` dans `web/src/features/graffiti/features/canvas/PaintWallContainer.tsx` ([oxc-project/oxc#28401](https://github.com/oxc-project/oxc/issues/28401)).
 
+## Les textes
+
+`npm run messages -w web` lance `i18next-cli status` puis `i18next-cli status --unused` (config `web/i18next.config.ts`). Il refuse une clé qui manque dans une langue et une clé que le code n'utilise plus. `npm run typecheck` génère d'abord les types des clés depuis les JSON anglais (`i18next-cli types`), donc `t('clé')` avec une clé inconnue ne compile pas.
+
+`@brutalway/oxlint-config-i18next` (0.4.3) est dans `extends` de `web/oxlint.config.ts` et refuse un texte en dur dans le code. Il est aveugle au texte JSX placé sous une constante en capitales et à un mot seul en capitales ([Elnop/brutalway#200](https://github.com/Elnop/brutalway/issues/200) et [#201](https://github.com/Elnop/brutalway/issues/201)) : un lint propre ne prouve rien sur un contenu de doc, il faut le relire.
+
 ## Sens des dépendances
 
 dependency-cruiser vérifie le sens des dépendances. Les règles viennent de `@brutalway/dependency-cruiser-config`, et `web/.dependency-cruiser.cjs` n'ajoute que les options du parser (`swc`, parce que dependency-cruiser 18 ne lit pas TypeScript 7 : il le dit en avertissement à chaque lancement). Depuis `@brutalway/dependency-cruiser-config` 0.18, un `import type` compte comme une dépendance partout, et `tsPreCompilationDeps` n'est plus coupé :
@@ -128,7 +134,7 @@ knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Pla
 
 ## Tests
 
-Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui efface après chaque test la taille de police posée sur `<html>`. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
+Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui crée une instance i18next (`I18N_OPTIONS`, en anglais) et la donne à react-i18next, puis efface après chaque test la taille de police posée sur `<html>`. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
 
 Chaque test unitaire du web est dans `web/test/unit/`, au chemin du fichier qu'il teste : le test de `src/…/Timeline.ts` est `test/unit/…/Timeline.test.ts`. Dans le web, `npm run test:unit` ne lance que ces tests. `npm run test:watch` relance les tests unitaires et de composant à chaque modification (il ouvre donc aussi Chromium). `npm run coverage` mesure la couverture, sans seuil.
 
@@ -143,6 +149,8 @@ Un test de composant (`*.test.tsx`) affiche un presenter seul dans un vrai Chrom
 
 Les tests de bout en bout sont dans `web/test/e2e/`, un fichier par sujet, et tournent avec `@playwright/test` (`web/playwright.config.ts`). Playwright lance `vite preview` sur le build et l'arrête à la fin. La config déclare deux projets, deux Chromium : `paintless` sans WebGL, `painting` avec WebGL logiciel (SwiftShader). Chaque test porte le tag de son navigateur (`@paintless` ou `@painting`) et ne tourne que sur lui. SwiftShader dessine sur le CPU : un mur qui continue de couler sature le navigateur et ralentit le test suivant. Avant la correction du mouvement réduit, un test passait de 4 s seul à plus de 60 s en suite, bloqué à la création de son contexte. `fallbacks.spec.ts` vérifie maintenant qu'en mouvement réduit le mur ne fait plus aucun dessin WebGL une fois affiché, et le projet `painting` a un timeout de 90 s au lieu de 60 s.
 
+Le navigateur des tests e2e est en `fr-FR` (`locale` dans `web/playwright.config.ts`), donc le site s'ouvre en français ; `layoutEnglish.spec.ts` passe en `en-US`.
+
 `web/test/e2e/fixtures.ts` regroupe ce qui est commun : ouvrir l'app, attendre qu'elle soit stable, lancer axe une fois la page stable. Il reprend `test`, `expect` et `axeViolations` de `@brutalway/playwright-fixtures`, dont la fixture automatique fait échouer tout test pendant lequel la page lève une erreur JavaScript.
 
 | Fichier | Navigateur | Ce qui est vérifié |
@@ -152,6 +160,8 @@ Les tests de bout en bout sont dans `web/test/e2e/`, un fichier par sujet, et to
 | `web/test/e2e/performance.spec.ts` | `painting` | clic sur *Passer* |
 | `web/test/e2e/zoom.spec.ts` | les deux | zoom à 200 %, écrans étroits, police par défaut de 20 px |
 | `web/test/e2e/build.spec.ts` | `paintless` | fond flouté du build |
+| `web/test/e2e/language.spec.ts` | les deux | bascule FR et EN depuis le dashboard et depuis la doc, nombres, langue retenue |
+| `web/test/e2e/layoutEnglish.spec.ts` | `paintless` | les contrôles de zoom de `zoom.spec.ts`, en `en-US` |
 
 - axe-core ne trouve aucune violation sur le dashboard et sur les deux onglets de la doc, ni une fois le mur peint en WebGL. Ce second contrôle a été ajouté après qu'axe a trouvé en prod le canvas du mur hors de tout repère de page : seul le projet `paintless` lançait axe, il ne voyait donc jamais le mur.
 - Au clavier, DOC puis Entrée place le focus sur la doc et met `#documentation` dans l'URL, un lien du sommaire le place sur son étape, et les flèches, Home et End changent d'onglet.

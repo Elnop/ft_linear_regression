@@ -15,6 +15,14 @@ Le code n'est pas recopié : les fichiers de `core/` sont importés en texte (`?
 
 Si une fonction de `core/` est renommée, `pick` lève une erreur au chargement. Le test `web/test/unit/features/docs/lib/pick.test.ts` le détecte avant : il vérifie que chaque fonction citée par la doc est trouvée en entier.
 
+## Les textes sont traduits
+
+Le contenu de la doc est en anglais et en français. Chaque `XContent` lit ses textes dans `web/src/features/docs/locales/<langue>/docs.json` : un message par paragraphe, avec `<Trans>` quand il contient du balisage (`<code>`, `<strong>`), et une `Formula` reçoit son message comme enfant. Les nombres passent par `values` et sont écrits `{{n, number}}` dans le message : c'est le formateur d'i18next qui choisit les séparateurs de la langue. Le signe moins d'une valeur absolue est écrit `−` dans le message.
+
+Changer de langue remplace les textes sans démonter le panneau : l'onglet actif et le défilement sont conservés (`useDocumentationTabs`). Les ancres d'étape ne dépendent pas de la langue, puisqu'elles viennent de `id`.
+
+Un test qui rend un contenu de doc est dans `web/test/integration/features/docs/`, comme `CodeContent.test.tsx` : brutal-check refuse un test unitaire qui importe un `XContent`.
+
 ## Les chiffres sont calculés
 
 Aucun chiffre lié au dataset ou à l'entraînement n'est écrit à la main. `docFigures` (`web/src/features/docs/lib/docFigures.ts`) les calcule avec `core/` à partir des échantillons, et `figures()` (`web/src/features/docs/lib/figures.ts`) l'exécute une fois sur le dataset et garde le résultat :
