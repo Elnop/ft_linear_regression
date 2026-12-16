@@ -14,6 +14,7 @@ declare global {
 	}
 }
 
+const SLOW_TIMEOUT = 20_000;
 const FRENCH_THETA0 = /^\d{1,3}( \d{3})*,\d{2}$/u;
 const ENGLISH_THETA0 = /^\d{1,3}(,\d{3})*\.\d{2}$/u;
 
@@ -30,7 +31,7 @@ function documentationLanguageButton(page: Page, label: 'EN' | 'FR') {
 
 async function openDocumentation(page: Page): Promise<void> {
 	await page.getByRole('button', { name: 'DOC', exact: true }).click();
-	await expect(page.locator('.documentation')).toBeInViewport();
+	await expect(page.locator('.documentation')).toBeInViewport({ timeout: SLOW_TIMEOUT });
 }
 
 async function thetaZero(page: Page): Promise<string | null> {
@@ -165,14 +166,13 @@ test.describe('switching during the animation', () => {
 			await languageButton(page, 'FR').click();
 			await expect(page.getByRole('button', { name: 'PASSER', exact: true })).toBeVisible();
 			await page.getByRole('button', { name: 'PASSER', exact: true }).click();
-			await page.waitForFunction(
-				() => !document.querySelector('.button-train')?.hasAttribute('disabled'),
-				null,
-				{ timeout: 60_000 },
-			);
+			await expect(skip).toHaveCount(0, { timeout: SLOW_TIMEOUT });
+			await settled(page);
 			await openDocumentation(page);
 			await page.locator('.table-of-contents a[href="#documentation-theory-3"]').click();
-			await expect(page.locator('#documentation-theory-3')).toBeInViewport();
+			await expect(page.locator('#documentation-theory-3')).toBeInViewport({
+				timeout: SLOW_TIMEOUT,
+			});
 			const hashBefore = new URL(page.url()).hash;
 			expect(hashBefore).toBe('#documentation-theory-3');
 
@@ -180,8 +180,11 @@ test.describe('switching during the animation', () => {
 			await expect(documentationLanguageButton(page, 'EN')).toHaveAttribute('aria-pressed', 'true');
 
 			expect(await page.evaluate(() => window.languageMark)).toBe(1);
-			await page.waitForTimeout(2000);
-			await expect(skip).toHaveCount(0);
+			await expect(async () => {
+				await expect(skip).toHaveCount(0);
+				await expect(page.getByRole('button', { name: FRENCH_TRAIN_BUTTON })).toHaveCount(0);
+				await expect(page.locator('.button-train')).toBeEnabled();
+			}).toPass({ timeout: SLOW_TIMEOUT });
 			await expect(page.getByRole('tab', { name: 'Theory' })).toHaveAttribute(
 				'aria-selected',
 				'true',
