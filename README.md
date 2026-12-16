@@ -1,25 +1,25 @@
 # ft_linear_regression
 
-42 - Régression linéaire par descente de gradient.
+42 - Linear regression with gradient descent.
 
-Ce projet prédit le prix d'une voiture d'occasion à partir de son kilométrage. Le modèle est une droite, `prix = θ0 + θ1 × km`, dont les paramètres sont appris par descente de gradient sur un dataset de 24 voitures. Tout est codé à la main, sans bibliothèque de machine learning.
+This project predicts the price of a used car from its mileage. The model is a line, `price = θ0 + θ1 × km`, whose parameters are learned by gradient descent on a dataset of 24 cars. Everything is coded by hand, without any machine learning library.
 
-Il se compose de :
+It consists of:
 
-- deux programmes en ligne de commande (partie obligatoire) : `train` apprend θ0 et θ1, `predict` estime un prix ;
-- un programme de précision (bonus) : `precision` affiche R², RMSE et MAE du modèle entraîné ;
-- une app web (bonus, en cours) qui anime l'entraînement et affiche la précision du modèle : <https://elnop.github.io/ft_linear_regression/>
+- two command-line programs (mandatory part): `train` learns θ0 and θ1, `predict` estimates a price;
+- a precision program (bonus): `precision` prints the R², RMSE and MAE of the trained model;
+- a web app (bonus, work in progress) that animates the training and shows the model's precision: <https://elnop.github.io/ft_linear_regression/>
 
-Le tout est écrit en TypeScript. Le cœur de l'algorithme (`core/`) est partagé entre la CLI et le web.
+All of it is written in TypeScript. The core of the algorithm (`core/`) is shared between the CLI and the web app.
 
-## Prérequis
+## Requirements
 
-- Node.js ≥ 26, qui exécute le TypeScript directement, sans compilation. Avec nvm, `nvm use` lit la version dans `.nvmrc`.
-- npm pour lancer les scripts. La CLI n'a aucune dépendance : `npm install` n'est utile que pour l'app web et la vérification des types. Sans npm, `node cli/train.ts` et `node cli/predict.ts` fonctionnent aussi.
+- Node.js ≥ 26, which runs TypeScript directly, without compilation. With nvm, `nvm use` reads the version from `.nvmrc`.
+- npm to run the scripts. The CLI has no dependencies: `npm install` is only needed for the web app and type checking. Without npm, `node cli/train.ts` and `node cli/predict.ts` also work.
 
-## Utilisation
+## Usage
 
-### Entraîner le modèle
+### Train the model
 
 ```
 npm run train
@@ -32,19 +32,19 @@ Done: theta0=8499.599649933207  theta1=-0.02144896359170222  cost=222822.62
 Saved to model.json
 ```
 
-Options :
+Options:
 
 ```
 npm run train -- [dataset.csv] [--lr <rate>] [--iterations <n>]
 ```
 
-| Option | Défaut | Rôle |
+| Option | Default | Purpose |
 |---|---|---|
-| `dataset.csv` | `data.csv` | dataset `km,price` à utiliser |
+| `dataset.csv` | `data.csv` | `km,price` dataset to use |
 | `--lr` | `0.5` | learning rate |
-| `--iterations` | `10000` | nombre d'itérations |
+| `--iterations` | `10000` | number of iterations |
 
-### Prédire un prix
+### Predict a price
 
 ```
 npm run predict
@@ -55,9 +55,9 @@ Mileage (km): 100000
 Estimated price: 6354.70
 ```
 
-Avant tout entraînement, θ0 = θ1 = 0 et la prédiction vaut 0. En cas d'erreur (saisie invalide, fichier corrompu…), les programmes affichent un message sur la sortie d'erreur et quittent avec le code 1.
+Before any training, θ0 = θ1 = 0 and the prediction is 0. On error (invalid input, corrupted file…), the programs print a message on the error output and exit with code 1.
 
-### Mesurer la précision (bonus)
+### Measure the precision (bonus)
 
 ```
 npm run precision
@@ -69,7 +69,7 @@ RMSE: 667.57
 MAE:  557.84  (8.8% of the mean price)
 ```
 
-### App web
+### Web app
 
 ```
 npm install
@@ -79,18 +79,17 @@ npm run web
 ## Structure
 
 ```
-core/    algorithme pur (hypothèse, gradient, normalisation, métriques), sans dépendance
-cli/     programmes train, predict et precision
-web/     app React (bonus)
-docs/    documentation détaillée
+core/    pure algorithm (hypothesis, gradient, normalization, metrics), no dependencies
+cli/     train, predict and precision programs
+web/     React app (bonus)
+docs/    detailed documentation
 ```
 
 ## Documentation
 
-| Document | Contenu |
+| Document | Content |
 |---|---|
-| [docs/algorithme.md](docs/algorithme.md) | hypothèse, coût, descente de gradient, normalisation, vérification |
-| [docs/architecture.md](docs/architecture.md) | organisation du code et choix techniques |
-| [docs/cli.md](docs/cli.md) | référence complète des trois programmes et de leurs erreurs |
-| [docs/web/](docs/web/README.md) | app web : rendu, architecture, styles, accessibilité, vérifications, déploiement GitHub Pages |
-| [docs/soutenance.md](docs/soutenance.md) | démonstration et questions probables |
+| [docs/algorithm.md](docs/algorithm.md) | hypothesis, cost, gradient descent, normalization, verification |
+| [docs/architecture.md](docs/architecture.md) | code organization and technical choices |
+| [docs/cli.md](docs/cli.md) | full reference of the three programs and their errors |
+| [docs/web/](docs/web/README.md) | web app: rendering, architecture, styles, accessibility, checks, GitHub Pages deployment |

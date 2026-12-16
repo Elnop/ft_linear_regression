@@ -1,61 +1,61 @@
-# Application web (bonus)
+# Web app (bonus)
 
-> État : intégrée. Le moteur de peinture, la séquence d'intro, le titre tagué, l'interface et la documentation intégrée sont en place. Le parcours complet a été testé dans Chromium headless, avec et sans WebGL, au clavier et en mouvement réduit. Reste à valider la fluidité sur mobile et le rendu avec un vrai lecteur d'écran.
+> Status: integrated. The paint engine, the intro sequence, the tagged title, the interface and the embedded documentation are in place. The full flow was tested in headless Chromium, with and without WebGL, with the keyboard and with reduced motion. Still to validate: smoothness on mobile and the rendering with a real screen reader.
 
-Publiée sur GitHub Pages : <https://elnop.github.io/ft_linear_regression/>
+Published on GitHub Pages: <https://elnop.github.io/ft_linear_regression/>
 
-## Objectif
+## Goal
 
-Couvrir les trois bonus du sujet de manière visuelle :
+Cover the three bonuses of the subject visually:
 
-- afficher les données sur un graphe ;
-- tracer la droite de régression sur ce même graphe ;
-- afficher la précision de l'algorithme (R², RMSE, MAE).
+- display the data on a chart;
+- draw the regression line on that same chart;
+- display the precision of the algorithm (R², RMSE, MAE).
 
-L'app entraîne elle-même le modèle dans le navigateur avec les fonctions de `core/`, les mêmes que la CLI. Elle consomme le générateur `trainSteps` frame par frame, ce qui permet d'animer la droite pendant qu'elle converge. On peut aussi changer le learning rate pour voir l'entraînement diverger (au-delà d'environ 1.76).
+The app trains the model itself in the browser with the functions of `core/`, the same ones as the CLI. It consumes the `trainSteps` generator frame by frame, which makes it possible to animate the line while it converges. You can also change the learning rate to watch the training diverge (above about 1.76).
 
-## Conformité au bonus
+## Bonus compliance
 
-- Données sur un graphe : les 24 points sont peints à leurs coordonnées exactes. Les axes (graduations en km et en prix, titres) restent lisibles par-dessus le mur, et le bouton GRAPHE affiche le même graphe sur fond uni.
-- Droite de régression sur le même graphe : la dernière droite, seule en couleur, est la régression sur tout le dataset. Le web utilise les mêmes réglages par défaut que `npm run train` (`core/configs/TrainingConfig.ts`), donc les θ0 et θ1 affichés sont ceux de `model.json`.
-- Programme de précision : `npm run precision` en ligne de commande, et R², RMSE, MAE affichés dans l'interface.
+- Data on a chart: the 24 points are painted at their exact coordinates. The axes (ticks in km and in price, titles) stay readable over the wall, and the CHART button shows the same chart on a plain background.
+- Regression line on the same chart: the last line, alone in color, is the regression on the whole dataset. The web uses the same default settings as `npm run train` (`core/configs/TrainingConfig.ts`), so the θ0 and θ1 shown are those of `model.json`.
+- Precision program: `npm run precision` on the command line, and R², RMSE, MAE shown in the interface.
 
-## Sommaire
+## Contents
 
-| Document | Contenu |
+| Document | Contents |
 |---|---|
-| [rendu.md](rendu.md) | direction artistique, séquence d'animation, moteur de peinture, mode sans WebGL |
-| [doc-integree.md](doc-integree.md) | la documentation affichée sous le mur : contenu, code extrait de `core/`, chiffres calculés |
-| [architecture.md](architecture.md) | couches, features, scène, director, moteur, stores, règles de nommage |
-| [styles.md](styles.md) | palette, tokens CSS, organisation des feuilles de style, valeurs dupliquées entre TS et CSS |
-| [accessibilite.md](accessibilite.md) | structure, clavier, focus, mouvement réduit, contrastes, et comment c'est vérifié |
-| [verifications.md](verifications.md) | lint, sens des dépendances, quel type de test écrire, tests, CI |
+| [rendering.md](rendering.md) | art direction, animation sequence, paint engine, mode without WebGL |
+| [embedded-docs.md](embedded-docs.md) | the documentation displayed under the wall: content, code extracted from `core/`, computed figures |
+| [architecture.md](architecture.md) | layers, features, scene, director, engine, stores, naming rules |
+| [styles.md](styles.md) | palette, CSS tokens, organization of the stylesheets, values duplicated between TS and CSS |
+| [accessibility.md](accessibility.md) | structure, keyboard, focus, reduced motion, contrast, and how it is checked |
+| [checks.md](checks.md) | lint, dependency direction, which kind of test to write, tests, CI |
 
 ## Stack
 
-| Outil | Rôle |
+| Tool | Role |
 |---|---|
-| Vite 8 | serveur de dev et build |
+| Vite 8 | dev server and build |
 | React 19 | interface |
-| Motion | animations de l'interface |
-| Zustand | état partagé, un store par domaine |
-| WebGL2 | rendu du moteur de peinture, sans bibliothèque |
-| Oxlint | lint (règles TypeScript typées via tsgolint, compatible TypeScript 7) |
-| dependency-cruiser | sens des dépendances entre couches, absence de cycles |
+| Motion | interface animations |
+| Zustand | shared state, one store per domain |
+| WebGL2 | rendering of the paint engine, without a library |
+| Oxlint | lint (typed TypeScript rules through tsgolint, compatible with TypeScript 7) |
+| dependency-cruiser | direction of dependencies between layers, no cycles |
 
-Le dataset est importé au build avec `import raw from '@dataset?raw'`. Il est intégré au bundle, sans requête réseau.
+The dataset is imported at build time with `import raw from '@dataset?raw'`. It is embedded in the bundle, with no network request.
 
-## Lancer en local
+## Run locally
 
 ```
 npm install
-npm run web        # serveur de dev
-npm run build      # build de production dans web/dist
+npm run web        # dev server
+npm run build      # production build in web/dist
 ```
 
-## Déploiement
+## Deployment
 
-- Le workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) vérifie, teste, build et déploie à chaque push sur `main` (détail dans [verifications.md](verifications.md)).
-- Il faut avoir activé une fois *Settings → Pages → Source : GitHub Actions* sur le repo GitHub.
-- `base: '/ft_linear_regression/'` dans `web/vite.config.ts` est obligatoire : le site est servi dans un sous-dossier, et sans ce réglage les assets ne se chargent pas.
-- GitHub Pages ne sert que des fichiers statiques et ne gère pas les routes côté client : l'app tient en une seule page.
+- The workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) checks, tests, builds and deploys on every push to `main` (details in [checks.md](checks.md)).
+- You must have enabled *Settings → Pages → Source: GitHub Actions* once on the GitHub repo.
+- `base: '/ft_linear_regression/'` in `web/vite.config.ts` is mandatory: the site is served from a subfolder, and without this setting the assets do not load.
+- GitHub Pages only serves static files and does not handle client-side routes: the app fits in a single page.

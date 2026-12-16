@@ -1,144 +1,144 @@
-# Architecture du web
+# Web architecture
 
-Comment le code de `web/src/` est rangé, et qui a le droit d'écrire où. Le rendu est décrit dans [rendu.md](rendu.md), les vérifications automatiques dans [verifications.md](verifications.md).
+How the code in `web/src/` is organized, and who is allowed to write where. The rendering is described in [rendering.md](rendering.md), the automatic checks in [checks.md](checks.md).
 
-## Vocabulaire
+## Vocabulary
 
-- *graffiti* : la feature qui peint, c'est-à-dire le moteur, l'animation, la bombe et les autocollants.
-- *mur* (`wall` dans le code) : la surface peinte, la photo et le canvas. La vue `wall` du dashboard est celle qui pose ses calques (axes, marqueur du prix) directement sur le mur, par opposition aux vues GRAPHE et DATA.
-- *itération* : une étape de descente de gradient. *Passage* : une itération qui est peinte (0, 1, 2, 4, 8… et la dernière).
+- *graffiti*: the feature that paints, that is, the engine, the animation, the spray can and the stickers.
+- *wall* (`wall` in the code): the painted surface, the photo and the canvas. The `wall` view of the dashboard is the one that places its layers (axes, price marker) directly on the wall, as opposed to the CHART and DATA views.
+- *iteration*: one step of gradient descent. *Pass*: an iteration that is painted (0, 1, 2, 4, 8… and the last one).
 
-## Organisation du code
+## Code organization
 
 ```
 web/src/
 ├── main.tsx
-├── app/                                App : place GraffitiLayout et DashboardLayout ; createI18n, I18nConfig, locales/
+├── app/                                App: places GraffitiLayout and DashboardLayout; createI18n, I18nConfig, locales/
 ├── features/
-│   ├── graffiti/                       le mur peint
-│   │   ├── GraffitiLayout.tsx          assemble les sous-features et lance l'animation
-│   │   ├── shared/features/            paint-engine (contrat du moteur : Layer, Engine, Surface, Job, engineStore, physique du flux), random, easing, pixel-ratio, logo
+│   ├── graffiti/                       the painted wall
+│   │   ├── GraffitiLayout.tsx          assembles the sub-features and starts the animation
+│   │   ├── shared/features/            paint-engine (engine contract: Layer, Engine, Surface, Job, engineStore, flow physics), random, easing, pixel-ratio, logo
 │   │   └── features/
-│   │       ├── canvas/                 le moteur : PaintWallContainer, PaintEngine, PaintLayer, Scheduler, renderer WebGL
-│   │       ├── animation-director/     enchaîne titre, points et droites, sans interface
-│   │       ├── spray-can/              la bombe qui suit la buse
-│   │       └── stickers/               les autocollants
-│   ├── dashboard/                      l'interface posée sur le mur
-│   │   ├── components/                 orchestrators/ (les Dashboard*Layout) et presenters/
-│   │   ├── shared/features/            dashboard-state (kilométrage, vue affichée, lecture de l'animation et de la régression), formatting, panels (style des panneaux)
+│   │       ├── canvas/                 the engine: PaintWallContainer, PaintEngine, PaintLayer, Scheduler, WebGL renderer
+│   │       ├── animation-director/     chains title, points and lines, without an interface
+│   │       ├── spray-can/              the spray can that follows the nozzle
+│   │       └── stickers/               the stickers
+│   ├── dashboard/                      the interface placed on the wall
+│   │   ├── components/                 orchestrators/ (the Dashboard*Layout) and presenters/
+│   │   ├── shared/features/            dashboard-state (mileage, displayed view, animation and regression readout), formatting, panels (panel style)
 │   │   └── features/
-│   │       ├── training/               Taguer, effacer, learning rate, Passer
-│   │       ├── views/                  boutons GRAPHE et DATA, et les vues qu'ils affichent (axes du mur, graphe, dataset)
-│   │       ├── prediction/             champ kilométrage et marqueur du prix sur le mur
-│   │       └── regression-readout/     θ et itération, coût, précision (lecture seule)
-│   ├── docs/                           documentation intégrée (contenu, onglets, locales/)
-│   └── language-switch/                le sélecteur FR | EN et la mémoire de la langue
+│   │       ├── training/               TAG, wipe, learning rate, SKIP
+│   │       ├── views/                  CHART and DATA buttons, and the views they show (wall axes, chart, dataset)
+│   │       ├── prediction/             mileage field and price marker on the wall
+│   │       └── regression-readout/     θ and iteration, cost, precision (read-only)
+│   ├── docs/                           embedded documentation (content, tabs, locales/)
+│   └── language-switch/                the FR | EN selector and the memory of the language
 └── shared/
-    └── features/                       un dossier par concept, utilisé par plusieurs features
-        ├── regression/                 dataset, θ, métriques, historique du coût, divergence, learning rate
-        ├── animation-playback/         où en est l'animation : phase, points visibles, entraînement en cours, actions
-        ├── scene/                      la scène : mise en page, repère du graphe, titre, taille de la racine
-        ├── type-scale/                 les niveaux de texte fluides
-        ├── palette/                    les couleurs de la peinture, posées sur :root
-        ├── scroll/                     défilement doux, mouvement réduit
-        └── documentation/              l'identifiant de la section de documentation
+    └── features/                       one folder per concept, used by several features
+        ├── regression/                 dataset, θ, metrics, cost history, divergence, learning rate
+        ├── animation-playback/         where the animation stands: phase, visible points, training in progress, actions
+        ├── scene/                      the scene: layout, chart frame, title, root size
+        ├── type-scale/                 the fluid text levels
+        ├── palette/                    the paint colors, set on :root
+        ├── scroll/                     smooth scrolling, reduced motion
+        └── documentation/              the identifier of the documentation section
 ```
 
-Le code est rangé en couches, et une couche n'importe que les couches en dessous d'elle : `web/src/app/` → `web/src/features/` → `web/src/shared/`. Le principe vient de Feature-Sliced Design, mais on n'en garde que les couches : les dossiers à l'intérieur gardent leurs noms React.
+The code is organized in layers, and a layer only imports the layers below it: `web/src/app/` → `web/src/features/` → `web/src/shared/`. The principle comes from Feature-Sliced Design, but only the layers are kept: the folders inside keep their React names.
 
-- Une feature range ses sous-features dans son propre dossier `features/`, à côté de son `shared/features/` et de ses dossiers techniques, comme `web/src/` le fait pour les features. Ce qui sert à plusieurs sous-features va dans le `shared/features/` de la feature.
-- Un `shared/` ne contient que `features/` (et `domains/`), à tous les niveaux : un concept partagé est un dossier `shared/features/<concept>/`. Ce dossier n'importe ni un autre concept partagé, ni une sous-feature, et personne hors de la feature ne l'importe (`feature-shared-private`). Un fichier qui ne sert qu'une seule feature remonte dans cette feature, avec son test.
-- Une feature n'importe jamais une autre feature. Ce que deux features partagent descend dans `web/src/shared/features/` : graffiti écrit `web/src/shared/features/regression` et `web/src/shared/features/animation-playback` pendant l'animation, et le dashboard les lit.
-- Un état n'importe pas un autre état. Le lien entre l'animation et la régression est fait par le director de graffiti.
+- A feature puts its sub-features in its own `features/` folder, next to its `shared/features/` and its technical folders, as `web/src/` does for features. What is used by several sub-features goes in the `shared/features/` of the feature.
+- A `shared/` only contains `features/` (and `domains/`), at every level: a shared concept is a `shared/features/<concept>/` folder. This folder imports neither another shared concept, nor a sub-feature, and nobody outside the feature imports it (`feature-shared-private`). A file that serves a single feature moves up into that feature, with its test.
+- A feature never imports another feature. What two features share goes down into `web/src/shared/features/`: graffiti writes `web/src/shared/features/regression` and `web/src/shared/features/animation-playback` during the animation, and the dashboard reads them.
+- A state does not import another state. The link between the animation and the regression is made by the graffiti director.
 
-La racine d'une feature assemble ses sous-features, et `App.tsx` n'utilise que ces assemblages :
+The root of a feature assembles its sub-features, and `App.tsx` only uses these assemblies:
 
-- `web/src/features/graffiti/GraffitiLayout.tsx` place le canvas, les autocollants et la bombe, et lance l'animation (`useAnimationDirector`) ;
-- `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` place tous les panneaux du dashboard et reçoit la documentation en prop (`documentation={<DocumentationPage />}`), ce qui lui évite d'importer la feature docs.
+- `web/src/features/graffiti/GraffitiLayout.tsx` places the canvas, the stickers and the spray can, and starts the animation (`useAnimationDirector`);
+- `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` places all the dashboard panels and receives the documentation as a prop (`documentation={<DocumentationPage />}`), which spares it from importing the docs feature.
 
-Les types de résultat partagés avec la CLI (`Metrics`, `CostPoint`) sont dans `core/types/CoreTypes.ts`.
+The result types shared with the CLI (`Metrics`, `CostPoint`) are in `core/types/CoreTypes.ts`.
 
-## Les textes et la langue
+## Texts and language
 
-Le site est en anglais et en français, avec i18next et react-i18next. Aucun texte n'est écrit en dur dans un composant : il vit dans un fichier `locales/<langue>/<namespace>.json` de sa feature, et le code le lit avec `t('clé')` ou `<Trans>`.
+The site is in English and in French, with i18next and react-i18next. No text is hard-coded in a component: it lives in a `locales/<language>/<namespace>.json` file of its feature, and the code reads it with `t('key')` or `<Trans>`.
 
-- Quatre namespaces : `app` (`web/src/app/locales/`, le sélecteur de langue), `dashboard`, `docs` et `graffiti`, chacun dans le dossier de la feature du même nom. `i18next.config.ts` range ainsi chaque fichier, et `web/src/app/I18nConfig.ts` les assemble dans `I18N_OPTIONS` (valeur : langue `en`, repli `en`, namespace par défaut `app`).
-- `web/src/app/createI18n.ts` crée l'instance, `web/src/main.tsx` la fournit à `I18nextProvider` avec la langue de `preferredLanguage()` (enregistrée, sinon celle du navigateur, sinon `en`) et appelle `followLanguage()`, qui enregistre le choix et met à jour `<html lang>`.
-- Le sélecteur FR | EN (`LanguageSwitchContainer`, feature `language-switch`) est affiché à deux endroits : dans la barre du dashboard et dans l'en-tête de la doc. `App.tsx` le passe en prop (`languageSwitch`) à `DashboardLayout` et à `DocumentationPage`, qui n'importent donc pas la feature.
-- Les nombres sont formatés par la langue active. Dans le dashboard, les orchestrateurs lisent la langue et passent des chaînes déjà formatées aux presenters (`formatNumber(value, language, decimals)` et `formatLearningRate(value, language)`). Dans la doc, c'est le formateur de nombres d'i18next qui s'en charge (`{{count, number}}`), et `scientificParts` découpe les très grands nombres pour que le message les assemble.
-- Une étape de doc (`DocStep`) a un `id`, un `sectionId` et des nœuds React (`title`, `aside`, `children`) qui lisent leurs textes dans `docs.json`. Le titre d'une section est écrit une fois, dans `sections.<id>`.
+- Four namespaces: `app` (`web/src/app/locales/`, the language selector), `dashboard`, `docs` and `graffiti`, each in the folder of the feature with the same name. `i18next.config.ts` places each file this way, and `web/src/app/I18nConfig.ts` assembles them in `I18N_OPTIONS` (value: language `en`, fallback `en`, default namespace `app`).
+- `web/src/app/createI18n.ts` creates the instance, `web/src/main.tsx` provides it to `I18nextProvider` with the language from `preferredLanguage()` (saved, otherwise the browser's, otherwise `en`) and calls `followLanguage()`, which saves the choice and updates `<html lang>`.
+- The FR | EN selector (`LanguageSwitchContainer`, `language-switch` feature) is displayed in two places: in the dashboard bar and in the docs header. `App.tsx` passes it as a prop (`languageSwitch`) to `DashboardLayout` and to `DocumentationPage`, which therefore do not import the feature.
+- Numbers are formatted by the active language. In the dashboard, the orchestrators read the language and pass already formatted strings to the presenters (`formatNumber(value, language, decimals)` and `formatLearningRate(value, language)`). In the docs, the i18next number formatter takes care of it (`{{count, number}}`), and `scientificParts` splits very large numbers so that the message assembles them.
+- A docs step (`DocStep`) has an `id`, a `sectionId` and React nodes (`title`, `aside`, `children`) that read their texts in `docs.json`. The title of a section is written once, in `sections.<id>`.
 
-Le lint des textes (`@brutalway/oxlint-config-i18next`) ne voit pas le texte JSX placé sous une constante en capitales ni un mot seul en capitales (issues brutalway [#200](https://github.com/Elnop/brutalway/issues/200) et [#201](https://github.com/Elnop/brutalway/issues/201)) : tout texte de doc ajouté se relit à la main. Les contrôles sont dans [verifications.md](verifications.md).
+The text lint (`@brutalway/oxlint-config-i18next`) does not see the JSX text placed under an uppercase constant nor a lone uppercase word (brutalway issues [#200](https://github.com/Elnop/brutalway/issues/200) and [#201](https://github.com/Elnop/brutalway/issues/201)): any docs text that is added is reviewed by hand. The checks are in [checks.md](checks.md).
 
-## La scène
+## The scene
 
-La géométrie de la page est calculée à un seul endroit. `sceneFor(width, height, rem)` (`web/src/shared/features/scene/lib/sceneFor.ts`) renvoie la scène, où `Scene.rem` est la taille de la racine : marges, mode large ou étroit, repère du graphe, rectangle et lignes du titre, haut du dashboard. `web/src/shared/features/scene/sceneStore.ts` est le seul code qui lit la taille de la fenêtre : la largeur sans la scrollbar (`clientWidth`, comme le canvas fixe), la hauteur avec `innerHeight` (qui suit la barre d'adresse sur mobile). `rem` vient de `readRem()` (`web/src/shared/features/scene/lib/readRem.ts`). Il écoute `resize` et observe aussi `<html>`, dont la largeur change sans événement `resize` quand une scrollbar apparaît. Il recalcule au plus une fois par frame, et ne publie une nouvelle scène que si la taille ou `rem` a vraiment changé. Une taille de police changée dans le navigateur ne déclenche aucun événement : une sonde invisible (`height: 1rem`) est observée, et sa hauteur détecte le changement. Les composants la lisent avec `useScene()`, la brume de la bombe s'y abonne, et le director, qui n'est pas un composant, lit la scène du store qu'il reçoit. Quand `rem` change, `AnimationDirector` re-ancre le mur peint, comme pour un changement de taille de fenêtre.
+The geometry of the page is computed in a single place. `sceneFor(width, height, rem)` (`web/src/shared/features/scene/lib/sceneFor.ts`) returns the scene, where `Scene.rem` is the root size: margins, wide or narrow mode, chart frame, title rectangle and lines, top of the dashboard. `web/src/shared/features/scene/sceneStore.ts` is the only code that reads the window size: the width without the scrollbar (`clientWidth`, like the fixed canvas), the height with `innerHeight` (which follows the address bar on mobile). `rem` comes from `readRem()` (`web/src/shared/features/scene/lib/readRem.ts`). It listens to `resize` and also observes `<html>`, whose width changes without a `resize` event when a scrollbar appears. It recomputes at most once per frame, and only publishes a new scene if the size or `rem` really changed. A font size changed in the browser triggers no event: an invisible probe (`height: 1rem`) is observed, and its height detects the change. Components read it with `useScene()`, the mist of the spray can subscribes to it, and the director, which is not a component, reads the scene from the store it receives. When `rem` changes, `AnimationDirector` re-anchors the painted wall, as for a window size change.
 
-Les deux vues du graphe (les axes posés sur le mur et le graphe sur fond uni du bouton GRAPHE) partagent `axisLayout` (`web/src/features/dashboard/features/views/lib/axisLayout.ts`) : à partir du repère, il calcule les lignes de grille et la position des graduations. Chaque vue garde son style.
+The two views of the chart (the axes placed on the wall and the plain-background chart of the CHART button) share `axisLayout` (`web/src/features/dashboard/features/views/lib/axisLayout.ts`): from the frame, it computes the grid lines and the position of the ticks. Each view keeps its own style.
 
-## Le director
+## The director
 
-`useAnimationDirector` choisit un director et ne fait rien d'autre : `AnimationDirector` quand le moteur est publié, `PaintlessDirector` quand il a échoué, aucun avant. Le director reçoit ses dépendances (`playback`, `regression`, `samples`, `reducedMotion`), publie ses actions (`skip`, `train`, `replay`) dans `animationPlaybackStore` à sa création et remet les deux stores à zéro dans `destroy()`. C'est le seul code qui écrit dans ces deux états.
+`useAnimationDirector` chooses a director and does nothing else: `AnimationDirector` when the engine is published, `PaintlessDirector` when it failed, none before. The director receives its dependencies (`playback`, `regression`, `samples`, `reducedMotion`), publishes its actions (`skip`, `train`, `replay`) in `animationPlaybackStore` when it is created and resets both stores in `destroy()`. It is the only code that writes in these two states.
 
-`AnimationDirector` déroule l'animation avec une `Timeline`. Chaque `restart()` renvoie un `Run` qui sait attendre (`sleep`, `wait`), qui est annulé dès que le run suivant démarre (son `signal` est alors abandonné), et qui porte son mode : animé ou instantané. `WallPainter` et `paintTitle` reçoivent ce run pour savoir comment peindre.
+`AnimationDirector` plays the animation with a `Timeline`. Each `restart()` returns a `Run` that knows how to wait (`sleep`, `wait`), that is cancelled as soon as the next run starts (its `signal` is then aborted), and that carries its mode: animated or instant. `WallPainter` and `paintTitle` receive this run to know how to paint.
 
-L'état final coûte environ une seconde de simulation goutte par goutte (0,8 à 1,2 s mesurées en navigateur, plus de 3 s dans Chromium headless). Le director ne le calcule donc jamais d'un bloc. Au début de l'intro et de chaque entraînement, il lance un run instantané sur une deuxième `Timeline`, qui peint l'état final dans un `OffscreenWall` : des couches hors écran que le moteur ne dessine pas. `paintFinalWall` y peint les points, le titre si besoin, les passages et les points repeints, puis fait sécher les couches 1,5 s (temps simulé). Le travail est découpé par un `Slicer` : 6 ms, puis il rend la main au navigateur. Quand l'animation va jusqu'au bout, ce calcul est abandonné.
+The final state costs about one second of drop-by-drop simulation (0.8 to 1.2 s measured in a browser, more than 3 s in headless Chromium). The director therefore never computes it in one block. At the start of the intro and of each training, it launches an instant run on a second `Timeline`, which paints the final state in an `OffscreenWall`: offscreen layers that the engine does not draw. `paintFinalWall` paints the points there, the title if needed, the passes and the repainted points, then dries the layers for 1.5 s (simulated time). The work is cut up by a `Slicer`: 6 ms, then it gives control back to the browser. When the animation goes all the way through, this computation is abandoned.
 
-*Passer* met la peinture affichée en pause (`hold()`), passe les tranches à 40 ms et attend la fin du calcul, puis `adopt()` remplace toutes les couches d'un coup. Si le calcul est déjà fini, c'est immédiat. En mouvement réduit, le director ne joue pas l'animation : il attend directement l'état final calculé de cette façon.
+*SKIP* pauses the displayed painting (`hold()`), moves the slices to 40 ms and waits for the computation to finish, then `adopt()` replaces all the layers at once. If the computation is already done, it is immediate. With reduced motion, the director does not play the animation: it directly waits for the final state computed this way.
 
-Un resize ne recalcule rien tout de suite. Chaque couche est ancrée à une région de la scène (`anchor` : le graphe ou le titre), et `reanchor()` la redessine à sa nouvelle place à chaque événement, comme une image : les droites et le titre sont étirés avec leur région, les points sont seulement déplacés pour rester ronds. 300 ms après le dernier événement, l'état final est recalculé en tâche de fond à la nouvelle taille, puis il remplace la version étirée avec un fondu de 250 ms. Pendant l'intro, un changement de hauteur de moins de 15 % à largeur égale (la barre d'adresse sur mobile) ne déclenche pas ce recalcul, le mur est recalé à la fin de l'intro.
+A resize does not recompute anything right away. Each layer is anchored to a region of the scene (`anchor`: the chart or the title), and `reanchor()` redraws it at its new place on every event, like an image: the lines and the title are stretched with their region, the points are only moved to stay round. 300 ms after the last event, the final state is recomputed in the background at the new size, then it replaces the stretched version with a 250 ms fade. During the intro, a height change of less than 15% at equal width (the address bar on mobile) does not trigger this recomputation, the wall is realigned at the end of the intro.
 
-## Le moteur
+## The engine
 
-Le contrat du moteur est dans `web/src/features/graffiti/shared/features/paint-engine/types/` : `Layer`, `Surface`, `Engine`, `Job`. Le type `Renderer` est dans `web/src/features/graffiti/features/canvas/types/RendererTypes.ts`, privé à `canvas`. L'implémentation (`PaintEngine`, `PaintLayer`, `Scheduler`, le renderer WebGL) est privée à la sous-feature `canvas`, qui crée le moteur et le publie dans `engineStore`. Les autres sous-features ne dépendent que du contrat : `animation-director` et `spray-can` reçoivent un `Engine`. Un fichier `XTypes.ts` est une valeur sans logique, qui n'importe que des types et d'autres valeurs : il ne peut pas nommer une classe, donc `PaintLayer implements Layer`, `PaintEngine implements Engine` et `Slicer implements Pacer`. Le mouvement de l'encre (`stepFlow`, `flowLayer`) est partagé entre le moteur et le calcul hors écran, il reste dans `paint-engine`.
+The engine contract is in `web/src/features/graffiti/shared/features/paint-engine/types/`: `Layer`, `Surface`, `Engine`, `Job`. The `Renderer` type is in `web/src/features/graffiti/features/canvas/types/RendererTypes.ts`, private to `canvas`. The implementation (`PaintEngine`, `PaintLayer`, `Scheduler`, the WebGL renderer) is private to the `canvas` sub-feature, which creates the engine and publishes it in `engineStore`. The other sub-features only depend on the contract: `animation-director` and `spray-can` receive an `Engine`. An `XTypes.ts` file is a value without logic, which only imports types and other values: it cannot name a class, so `PaintLayer implements Layer`, `PaintEngine implements Engine` and `Slicer implements Pacer`. The motion of the ink (`stepFlow`, `flowLayer`) is shared between the engine and the offscreen computation, it stays in `paint-engine`.
 
-`PaintEngine` garde le canvas WebGL, le renderer, les couches et la boucle d'animation, et suit la taille du canvas et la densité de l'écran. Il implémente `Surface`, comme `OffscreenWall`, donc le même code peint à l'écran ou hors écran. `Scheduler` fait avancer les jobs de la buse et les fondus des couches, et règle leurs promesses, y compris celles du travail abandonné par un `clear()`. Il n'a pas de DOM, ce qui permet de le tester. La rugosité du mur n'est recalculée qu'à la première couche créée après un resize.
+`PaintEngine` keeps the WebGL canvas, the renderer, the layers and the animation loop, and tracks the canvas size and the screen density. It implements `Surface`, like `OffscreenWall`, so the same code paints on screen or offscreen. `Scheduler` advances the nozzle jobs and the layer fades, and settles their promises, including those of the work abandoned by a `clear()`. It has no DOM, which makes it testable. The roughness of the wall is only recomputed at the first layer created after a resize.
 
-La bombe s'abonne à `onActivity` : sa boucle s'arrête quand elle est tombée et qu'aucun job ne tourne, et repart au job suivant.
+The spray can subscribes to `onActivity`: its loop stops when it has fallen and no job is running, and restarts at the next job.
 
-## Fichiers et nommage
+## Files and naming
 
-Chaque niveau range ses fichiers dans les mêmes dossiers :
+Each level puts its files in the same folders:
 
-| Dossier | Contenu |
+| Folder | Contents |
 |---|---|
-| `components/orchestrators/` | composants qui lisent les stores (`XContainer`, `XLayout`, `XPage`) |
-| `components/presenters/` | composants qui affichent ce qu'on leur passe par props (`XProps`) |
-| `hooks/` | hooks React (`useX.ts`) |
-| `lib/` | fonctions et classes, sans types ni constantes exportées |
-| `stores/` | stores Zustand (`xStore.ts`) |
-| `types/` | types exportés, un `XTypes.ts` par domaine |
-| `configs/` | constantes exportées, un `XConfig.ts` par domaine |
+| `components/orchestrators/` | components that read the stores (`XContainer`, `XLayout`, `XPage`) |
+| `components/presenters/` | components that display what is passed to them by props (`XProps`) |
+| `hooks/` | React hooks (`useX.ts`) |
+| `lib/` | functions and classes, without exported types or constants |
+| `stores/` | Zustand stores (`xStore.ts`) |
+| `types/` | exported types, one `XTypes.ts` per domain |
+| `configs/` | exported constants, one `XConfig.ts` per domain |
 | `styles/` | CSS |
-| `XContent.ts` | textes de la documentation, un `XContent.ts` par sujet, à la racine de la feature (seulement dans `docs/`) |
+| `XContent.ts` | documentation texts, one `XContent.ts` per topic, at the root of the feature (only in `docs/`) |
 
-Un dossier de catégorie qui ne contient qu'un fichier disparaît et le fichier remonte d'un niveau. `check-tree` le vérifie, et refuse aussi deux CSS dans un même dossier sans `styles/`, et un CSS posé à côté d'un dossier `styles/`.
+A category folder that contains only one file disappears and the file moves up one level. `check-tree` checks it, and also rejects two CSS files in the same folder without `styles/`, and a CSS file placed next to a `styles/` folder.
 
-- Un fichier qui n'exporte qu'une chose porte son nom (`hexToRgb.ts`, `PaintEngine.ts`, `pick.ts`).
-- Une famille de fonctions du même métier partage un fichier en minuscules nommé par ce métier (`nozzle.ts`, `training.ts`, `animationPlaybackSelectors.ts`). Deux métiers différents vont dans deux fichiers.
-- Un store suit la même forme partout : `xStore.ts` exporte le store et ses actions (`xActions`), et un hook `useX.ts` le lit.
-- Les props d'un composant `X` ont un type nommé `XProps`, jamais un objet écrit dans la signature.
+- A file that exports only one thing carries its name (`hexToRgb.ts`, `PaintEngine.ts`, `pick.ts`).
+- A family of functions of the same trade shares a lowercase file named after that trade (`nozzle.ts`, `training.ts`, `animationPlaybackSelectors.ts`). Two different trades go in two files.
+- A store has the same shape everywhere: `xStore.ts` exports the store and its actions (`xActions`), and a `useX.ts` hook reads it.
+- The props of a component `X` have a type named `XProps`, never an object written in the signature.
 
-La place des types et des constantes du tableau ci-dessus et le typage des props sont vérifiés par `@brutalway/oxlint-config-typescript` et `@brutalway/oxlint-config-react`, le nom des fichiers et la forme des stores par `@brutalway/eslint-plugin-file-named-after-export` et `@brutalway/eslint-plugin-store-layout`, l'absence de commentaires par `eslint-plugin-no-comments`, les `index.ts` et un `types.ts` nu par `eslint-plugin-check-file` (voir [verifications.md](verifications.md)).
+The placement of the types and constants of the table above and the typing of props are checked by `@brutalway/oxlint-config-typescript` and `@brutalway/oxlint-config-react`, the file names and the shape of the stores by `@brutalway/eslint-plugin-file-named-after-export` and `@brutalway/eslint-plugin-store-layout`, the absence of comments by `eslint-plugin-no-comments`, `index.ts` files and a bare `types.ts` by `eslint-plugin-check-file` (see [checks.md](checks.md)).
 
-Tous les imports passent par un alias, même entre voisins : `@/` pour `web/src`, `@core/` pour `core/`, `@dataset` pour `data.csv`. Oxlint refuse `./` et `../`.
+All imports go through an alias, even between neighbors: `@/` for `web/src`, `@core/` for `core/`, `@dataset` for `data.csv`. Oxlint rejects `./` and `../`.
 
 ## Stores
 
-L'état partagé vit dans des stores Zustand, un par domaine, chacun avec un seul écrivain :
+The shared state lives in Zustand stores, one per domain, each with a single writer:
 
-| Store | Contenu | Écrit par |
+| Store | Contents | Written by |
 |---|---|---|
-| `web/src/features/graffiti/shared/features/paint-engine/engineStore.ts` | le moteur de peinture, ou son échec | `PaintWallContainer` (`engineActions`) |
-| `web/src/shared/features/scene/sceneStore.ts` | la scène calculée pour la taille de la fenêtre | l'écouteur `resize` et l'observateur de `<html>` |
-| `web/src/shared/features/animation-playback/animationPlaybackStore.ts` | phase, points visibles, entraînement en cours, mur peint ou non, actions | le director actif |
-| `web/src/shared/features/regression/regressionStore.ts` | dataset, θ, itération, métriques, historique du coût, divergence | le director actif, à travers les `regressionActions` qu'il reçoit |
-| `web/src/features/dashboard/features/training/trainingOptionsStore.ts` | learning rate et avertissement de divergence | le slider du dashboard (`setLearningRate`) |
-| `web/src/features/dashboard/shared/features/dashboard-state/stores/predictionStore.ts` | kilométrage saisi | le champ de prédiction (`predictionActions`) |
-| `web/src/features/dashboard/shared/features/dashboard-state/stores/viewStore.ts` | vue affichée (mur, graphe, données) | les boutons GRAPHE et DATA (`viewActions`) |
+| `web/src/features/graffiti/shared/features/paint-engine/engineStore.ts` | the paint engine, or its failure | `PaintWallContainer` (`engineActions`) |
+| `web/src/shared/features/scene/sceneStore.ts` | the scene computed for the window size | the `resize` listener and the `<html>` observer |
+| `web/src/shared/features/animation-playback/animationPlaybackStore.ts` | phase, visible points, training in progress, painted wall or not, actions | the active director |
+| `web/src/shared/features/regression/regressionStore.ts` | dataset, θ, iteration, metrics, cost history, divergence | the active director, through the `regressionActions` it receives |
+| `web/src/features/dashboard/features/training/trainingOptionsStore.ts` | learning rate and divergence warning | the dashboard slider (`setLearningRate`) |
+| `web/src/features/dashboard/shared/features/dashboard-state/stores/predictionStore.ts` | entered mileage | the prediction field (`predictionActions`) |
+| `web/src/features/dashboard/shared/features/dashboard-state/stores/viewStore.ts` | displayed view (wall, chart, data) | the CHART and DATA buttons (`viewActions`) |
 
-Les composants lisent les états avec `useAnimationPlayback`, `useRegression` et `useTrainingOptions`, les stores du dashboard avec `useKm` et `useView`, le moteur avec `useEngine`. Les sélecteurs du dashboard (`selectIntro`, `selectCanSkip`, `selectUsableThetas`...) sont dans `web/src/features/dashboard/shared/features/dashboard-state/lib/`.
+Components read the states with `useAnimationPlayback`, `useRegression` and `useTrainingOptions`, the dashboard stores with `useKm` and `useView`, the engine with `useEngine`. The dashboard selectors (`selectIntro`, `selectCanSkip`, `selectUsableThetas`...) are in `web/src/features/dashboard/shared/features/dashboard-state/lib/`.
 
-Le dashboard lit `selectCanSkip` pour afficher *Passer* pendant l'intro et pendant un entraînement relancé. `useView` ne renvoie pas toujours la vue choisie : quand le director annonce qu'il ne peint pas (`painted: false`, posé par `PaintlessDirector`), la vue « mur » est remplacée par le graphe (`shownView`).
+The dashboard reads `selectCanSkip` to show *SKIP* during the intro and during a restarted training. `useView` does not always return the chosen view: when the director announces that it is not painting (`painted: false`, set by `PaintlessDirector`), the "wall" view is replaced by the chart (`shownView`).
 
-L'avertissement de divergence du slider ne repose pas sur un seuil écrit à la main : `willDiverge` compare le learning rate à `maxStableLearningRate(DATA)` (`core/`), la borne 2/λmax calculée sur les km normalisés, soit 1.7599 pour `data.csv`.
+The divergence warning of the slider does not rely on a hand-written threshold: `willDiverge` compares the learning rate to `maxStableLearningRate(DATA)` (`core/`), the 2/λmax bound computed on the normalized km, that is 1.7599 for `data.csv`.

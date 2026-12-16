@@ -1,98 +1,98 @@
 # Styles
 
-## Une seule palette
+## A single palette
 
-Les trois couleurs de peinture sont définies une fois, en TypeScript, dans `web/src/shared/features/palette/PaletteConfig.ts` :
+The three paint colors are defined once, in TypeScript, in `web/src/shared/features/palette/PaletteConfig.ts`:
 
-| Nom | Valeur | Usage |
+| Name | Value | Usage |
 |---|---|---|
-| `magenta` | `#ff2bd6` | titre, droites, bouton Taguer |
-| `cyan` | `#00f0ff` | points, valeurs des chips |
-| `acid` | `#e6ff00` | droites divergentes, focus, marqueur du prix |
+| `magenta` | `#ff2bd6` | title, lines, TAG button |
+| `cyan` | `#00f0ff` | points, chip values |
+| `acid` | `#e6ff00` | diverging lines, focus, price marker |
 
-Le moteur de peinture en a besoin en hexadécimal, et les autocollants les lisent aussi. Le CSS les reçoit par `applyPalette` (`web/src/shared/features/palette/applyPalette.ts`), que `main.tsx` appelle avant le premier rendu : il pose `--magenta`, `--cyan` et `--acid` sur `:root`. `globals.css` ne les déclare donc pas, et changer une couleur dans `PALETTE` change à la fois la peinture et l'interface.
+The paint engine needs them in hexadecimal, and the stickers read them too. The CSS receives them through `applyPalette` (`web/src/shared/features/palette/applyPalette.ts`), which `main.tsx` calls before the first render: it sets `--magenta`, `--cyan` and `--acid` on `:root`. `globals.css` therefore does not declare them, and changing a color in `PALETTE` changes both the paint and the interface.
 
 ## Tokens
 
-Les autres couleurs et les polices sont des variables de `web/src/app/globals.css` :
+The other colors and the fonts are variables of `web/src/app/globals.css`:
 
-| Token | Rôle |
+| Token | Role |
 |---|---|
-| `--background` | fond de la page |
-| `--ink` | texte |
-| `--ink-dimmed` | texte secondaire |
+| `--background` | page background |
+| `--ink` | text |
+| `--ink-dimmed` | secondary text |
 | `--danger` | divergence |
-| `--danger-text` | texte d'erreur, plus clair que `--danger` pour rester lisible sur fond sombre |
-| `--glass`, `--glass-line` | fond et bord des panneaux de verre |
-| `--panel` | fond opaque sombre (graphe, dataset) |
-| `--on-accent` | texte posé sur une couleur vive (boutons, sticker du prix) |
-| `--monospace`, `--marker`, `--anton` | polices |
-| `--black-28` … `--black-80`, `--white-07` … `--white-30` | ombres et filets translucides, noir et blanc à une opacité fixe |
-| `--white`, `--bone`, `--void`, `--night`, `--night-85`, `--amber`, `--sky` | teintes pleines utilisées par un seul composant |
-| `--magenta-25`, `--magenta-35`, `--acid-35`, `--acid-50`, `--cyan-10` | nuances de la palette, dérivées par `color-mix` pour suivre `PALETTE` |
+| `--danger-text` | error text, lighter than `--danger` to stay readable on a dark background |
+| `--glass`, `--glass-line` | background and border of the glass panels |
+| `--panel` | dark opaque background (chart, dataset) |
+| `--on-accent` | text placed on a bright color (buttons, price sticker) |
+| `--monospace`, `--marker`, `--anton` | fonts |
+| `--black-28` … `--black-80`, `--white-07` … `--white-30` | translucent shadows and lines, black and white at a fixed opacity |
+| `--white`, `--bone`, `--void`, `--night`, `--night-85`, `--amber`, `--sky` | solid shades used by a single component |
+| `--magenta-25`, `--magenta-35`, `--acid-35`, `--acid-50`, `--cyan-10` | shades of the palette, derived by `color-mix` to follow `PALETTE` |
 
-La coloration du code de la documentation a ses propres variables, déclarées sur `.documentation-code` dans `code.css` (`--syntax-number`, `--syntax-call`), à côté des couleurs de la palette qu'elle réutilise.
+The syntax highlighting of the documentation code has its own variables, declared on `.documentation-code` in `code.css` (`--syntax-number`, `--syntax-call`), next to the palette colors it reuses.
 
-stylelint (`brutalway/color-tokens`) refuse toute couleur écrite hors de `globals.css` : une feuille utilise un `var()`, et une nouvelle couleur devient un token ici.
+stylelint (`brutalway/color-tokens`) rejects any color written outside `globals.css`: a stylesheet uses a `var()`, and a new color becomes a token here.
 
-Les nuances de `--ink` ne sont pas recopiées en `rgba` : elles passent par `color-mix(in srgb, var(--ink) X%, transparent)`. C'est le cas des grilles et des traits à la craie des axes, et de la ligne de base du coût. Ces traits sont dessinés en SVG, mais leur couleur vient d'une classe CSS (`wall-axes-grid`, `wall-axes-chalk`, `cost-baseline`), pas d'un attribut écrit dans le TSX.
+The shades of `--ink` are not copied as `rgba`: they go through `color-mix(in srgb, var(--ink) X%, transparent)`. This is the case for the grids and chalk strokes of the axes, and the cost baseline. These strokes are drawn in SVG, but their color comes from a CSS class (`wall-axes-grid`, `wall-axes-chalk`, `cost-baseline`), not from an attribute written in the TSX.
 
-## Organisation des feuilles
+## Organization of the stylesheets
 
-- `web/src/app/globals.css` : tokens, reset, scrollbar, classes utilitaires (`.sr-only`, `.glass`, `.label`).
-- Une feuille par composant ou par sous-feature, importée par le composant qui l'utilise.
-- `web/src/features/dashboard/shared/features/panels/panels.css` : ce que plusieurs sous-features du dashboard partagent, comme `.dashboard-panel` et `.head-button` (les boutons GRAPHE, DATA et DOC).
+- `web/src/app/globals.css`: tokens, reset, scrollbar, utility classes (`.sr-only`, `.glass`, `.label`).
+- One stylesheet per component or per sub-feature, imported by the component that uses it.
+- `web/src/features/dashboard/shared/features/panels/panels.css`: what several dashboard sub-features share, like `.dashboard-panel` and `.head-button` (the CHART, DATA and DOC buttons).
 
-Les classes propres à une feature portent son préfixe (`.predict-error`, `.training-hint`, `.readout-chip`, `.readout-metric`, `.price-sticker`, `.dashboard-panel`), pour que deux features ne se marchent pas dessus avec un nom générique. Seules les utilitaires de `globals.css` gardent un nom court (`.label`, `.glass`, `.tape`, `.sr-only`).
+The classes specific to a feature carry its prefix (`.predict-error`, `.training-hint`, `.readout-chip`, `.readout-metric`, `.price-sticker`, `.dashboard-panel`), so that two features do not step on each other with a generic name. Only the utilities of `globals.css` keep a short name (`.label`, `.glass`, `.tape`, `.sr-only`).
 
-Aucune règle n'utilise `!important`. Quand une règle générique l'emporte, on écrit un sélecteur plus précis (`.dataset .dataset-km` face à `.dataset td`, `.documentation .documentation-title` face à `.documentation h2`).
+No rule uses `!important`. When a generic rule wins, a more precise selector is written (`.dataset .dataset-km` against `.dataset td`, `.documentation .documentation-title` against `.documentation h2`).
 
-## La scrollbar
+## The scrollbar
 
-`<html>` garde une piste de scrollbar en permanence (`overflow-y: scroll`), fine et sombre (`scrollbar-width: thin`, `scrollbar-color`). Sans cette piste, la scrollbar classique de Windows ou Linux apparaîtrait au moment où la documentation rend la page défilable, c'est-à-dire au début de l'intro : le canvas perdrait sa largeur et l'animation sauterait à la fin. `scrollbar-gutter: stable` a été essayé et ne réservait pas la place avant que la page déborde.
+`<html>` permanently keeps a scrollbar track (`overflow-y: scroll`), thin and dark (`scrollbar-width: thin`, `scrollbar-color`). Without this track, the classic scrollbar of Windows or Linux would appear when the documentation makes the page scrollable, that is, at the start of the intro: the canvas would lose its width and the animation would jump to the end. `scrollbar-gutter: stable` was tried and did not reserve the space before the page overflowed.
 
-## Tailles
+## Sizes
 
-Le texte et les espacements sont en `rem`, jamais en `px`, pour suivre la taille de police choisie par l'utilisateur dans son navigateur. Le texte est aussi fluide : chaque niveau grandit avec la largeur de la fenêtre, entre 320 et 1920 px.
+The text and the spacings are in `rem`, never in `px`, to follow the font size chosen by the user in their browser. The text is also fluid: each level grows with the width of the window, between 320 and 1920 px.
 
-Les niveaux sont définis une fois, en TypeScript, dans `web/src/shared/features/type-scale/TypeScaleConfig.ts` (tailles en px pour une racine de 16 px, `min` à 320 px de large, `max` à 1920 px) :
+The levels are defined once, in TypeScript, in `web/src/shared/features/type-scale/TypeScaleConfig.ts` (sizes in px for a 16 px root, `min` at 320 px wide, `max` at 1920 px):
 
 | Variable | min → max | Usage |
 |---|---|---|
-| `--text-xs` | 12 → 13 px | étiquettes (`.label`), pied de page, graduations des figures |
-| `--text-sm` | 13 → 15 px | formules, unités, messages d'erreur, code |
-| `--text-base` | 14 → 16 px | texte courant |
-| `--text-md` | 16 → 20 px | valeurs des chips, boutons, textes d'aide |
-| `--text-lg` | 20 → 26 px | titres de panneau |
-| `--text-xl` | 26 → 34 px | prix prédit |
-| `--text-2xl` | 32 → 48 px | chiffre du sticker du prix |
-| `--text-display` | 30 → 48 px | titre de la documentation |
+| `--text-xs` | 12 → 13 px | labels (`.label`), footer, figure ticks |
+| `--text-sm` | 13 → 15 px | formulas, units, error messages, code |
+| `--text-base` | 14 → 16 px | body text |
+| `--text-md` | 16 → 20 px | chip values, buttons, help texts |
+| `--text-lg` | 20 → 26 px | panel titles |
+| `--text-xl` | 26 → 34 px | predicted price |
+| `--text-2xl` | 32 → 48 px | number of the price sticker |
+| `--text-display` | 30 → 48 px | documentation title |
 
-Comme pour la palette, `applyTypeScale` (`web/src/shared/features/type-scale/lib/applyTypeScale.ts`) pose les variables `--text-*` sur `:root` et `main.tsx` l'appelle après `applyPalette`, avant le premier rendu. `globals.css` ne les déclare donc pas. Chaque variable vaut un `clamp(min rem, pente vw + base rem, max rem)` calculé par `fluidClamp` (`web/src/shared/features/type-scale/lib/typeScale.ts`). Le code qui a besoin de la même taille en nombre, comme les étiquettes d'un graphe SVG, appelle `textSize(step, largeur, rem)` : c'est la même formule, donc le CSS et le TS ne peuvent pas diverger.
+As for the palette, `applyTypeScale` (`web/src/shared/features/type-scale/lib/applyTypeScale.ts`) sets the `--text-*` variables on `:root` and `main.tsx` calls it after `applyPalette`, before the first render. `globals.css` therefore does not declare them. Each variable is a `clamp(min rem, slope vw + base rem, max rem)` computed by `fluidClamp` (`web/src/shared/features/type-scale/lib/typeScale.ts`). The code that needs the same size as a number, like the labels of an SVG chart, calls `textSize(step, width, rem)`: it is the same formula, so the CSS and the TS cannot diverge.
 
-Les espacements sont l'échelle `--space-*` de `globals.css`, nommée d'après la valeur en px à 16 px : `--space-2` (0,125 rem), `-4`, `-6`, `-8`, `-10`, `-12`, `-16`, `-20`, `-24`, `-32` et `--space-48` (3 rem). Les marges, paddings, gaps et rayons les utilisent.
+The spacings are the `--space-*` scale of `globals.css`, named after the value in px at 16 px: `--space-2` (0.125 rem), `-4`, `-6`, `-8`, `-10`, `-12`, `-16`, `-20`, `-24`, `-32` and `--space-48` (3 rem). Margins, paddings, gaps and radii use them.
 
-Restent en `px`, parce qu'ils doivent garder la même épaisseur quel que soit le texte :
+These stay in `px`, because they must keep the same thickness whatever the text:
 
-- les bordures et les traits SVG (`stroke-width`) ;
-- le contour de focus (3 px) ;
-- les ombres et les flous (`box-shadow`, `blur`, `backdrop-filter`) ;
-- le scotch (`.tape`) et la technique `.sr-only` (1 px).
+- borders and SVG strokes (`stroke-width`);
+- the focus outline (3 px);
+- shadows and blurs (`box-shadow`, `blur`, `backdrop-filter`);
+- the tape (`.tape`) and the `.sr-only` technique (1 px).
 
-On ne pose jamais `font-size` sur `<html>`. Les media queries résolvent leurs `em` avec la taille de police initiale du navigateur, et `readRem()` lit la taille de la racine : les deux ne sont égaux que si rien ne touche à `html`. `web/test/unit/shared/features/scene/configs/SceneConfig.test.ts` échoue si une feuille de style pose `font-size` ou `font` sur `html` ou `:root`.
+`font-size` is never set on `<html>`. Media queries resolve their `em` with the browser's initial font size, and `readRem()` reads the size of the root: the two are only equal if nothing touches `html`. `web/test/unit/shared/features/scene/configs/SceneConfig.test.ts` fails if a stylesheet sets `font-size` or `font` on `html` or `:root`.
 
-Deux tests dans `web/test/unit/shared/features/type-scale/TypeScaleConfig.test.ts` gardent la règle :
+Two tests in `web/test/unit/shared/features/type-scale/TypeScaleConfig.test.ts` guard the rule:
 
-- aucune feuille de style ne donne une taille de texte en `px` ou en `vw` nu ;
-- aucun composant de `web/src/features/dashboard` ou `web/src/features/docs` n'écrit une taille de police en dur (`fontSize={12}`, `fontSize="12"`).
+- no stylesheet gives a text size in `px` or in bare `vw`;
+- no component of `web/src/features/dashboard` or `web/src/features/docs` writes a hard-coded font size (`fontSize={12}`, `fontSize="12"`).
 
-## Valeurs partagées entre TS et CSS
+## Values shared between TS and CSS
 
-Les largeurs que le TS connaît ne sont pas recopiées dans le CSS :
+The widths that the TS knows are not copied into the CSS:
 
-- `ASIDE_WIDTH_REM` (`web/src/shared/features/scene/configs/SceneConfig.ts`, 21,25) arrive en variable `--aside-width` (en `rem`), posée par `DashboardLayout` avec `--dashboard-top` et `--dashboard-padding`, et `.dashboard-aside` la lit ;
-- `HEAD_WIDTH_REM` (`web/src/shared/features/scene/configs/SceneConfig.ts`, 39,5) arrive en variable `--head-width`, qui borne la largeur de l'en-tête (chips et boutons) en mode large. `titleLayout` réserve cette largeur plus 1,5 rem à droite du titre peint, donc l'en-tête ne couvre jamais le titre. Mesuré dans Chromium entre 1024 et 1920 px, l'en-tête fait au plus 39 rem (police à 16 px, 1920 px) ; avec une police de 20 px le titre est plus petit, 1280 px de large n'en laissant que 384 px ;
-- `STICKER_WIDTH_REM` est la largeur en style du sticker du prix, dans `WallMarker.tsx`. Le sticker n'est plus réduit à 0,72 en mode compact : cette échelle faisait passer son texte sous 12 px ;
-- `COMPACT_BELOW_REM` (`web/src/features/dashboard/features/views/DashboardLayoutConfig.ts`) est la largeur du graphe, en `rem`, sous laquelle il passe en version compacte.
+- `ASIDE_WIDTH_REM` (`web/src/shared/features/scene/configs/SceneConfig.ts`, 21.25) arrives as the variable `--aside-width` (in `rem`), set by `DashboardLayout` with `--dashboard-top` and `--dashboard-padding`, and `.dashboard-aside` reads it;
+- `HEAD_WIDTH_REM` (`web/src/shared/features/scene/configs/SceneConfig.ts`, 39.5) arrives as the variable `--head-width`, which bounds the width of the header (chips and buttons) in wide mode. `titleLayout` reserves this width plus 1.5 rem to the right of the painted title, so the header never covers the title. Measured in Chromium between 1024 and 1920 px, the header is at most 39 rem (16 px font, 1920 px); with a 20 px font the title is smaller, 1280 px wide leaving only 384 px for it;
+- `STICKER_WIDTH_REM` is the style width of the price sticker, in `WallMarker.tsx`. The sticker is no longer reduced to 0.72 in compact mode: this scale made its text go under 12 px;
+- `COMPACT_BELOW_REM` (`web/src/features/dashboard/features/views/DashboardLayoutConfig.ts`) is the width of the chart, in `rem`, under which it switches to the compact version.
 
-Le passage en mode large, `WIDE_EM = 64` (`web/src/shared/features/scene/configs/SceneConfig.ts`), ne peut pas suivre ce chemin, parce qu'une media query ne lit pas de variable CSS. Les feuilles écrivent donc `@media (max-width: 63.99em)`, et `web/test/unit/shared/features/scene/configs/SceneConfig.test.ts` vérifie que chaque media query de largeur bascule exactement à `WIDE_EM`. En `em`, le seuil suit la taille de police du navigateur : avec une police de 20 px, le mode large commence à 1280 px.
+The switch to wide mode, `WIDE_EM = 64` (`web/src/shared/features/scene/configs/SceneConfig.ts`), cannot follow this path, because a media query does not read a CSS variable. The stylesheets therefore write `@media (max-width: 63.99em)`, and `web/test/unit/shared/features/scene/configs/SceneConfig.test.ts` checks that every width media query switches exactly at `WIDE_EM`. In `em`, the threshold follows the browser's font size: with a 20 px font, the wide mode starts at 1280 px.

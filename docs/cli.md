@@ -1,27 +1,27 @@
-# Programmes en ligne de commande
+# Command-line programs
 
-Les deux programmes de la partie obligatoire (`train`, `predict`) et le programme de précision du bonus (`precision`). Ils nécessitent Node ≥ 26 et aucune dépendance npm.
+The two programs of the mandatory part (`train`, `predict`) and the bonus precision program (`precision`). They require Node ≥ 26 and no npm dependency.
 
 ## `train`
 
-Lit un dataset, entraîne le modèle et sauvegarde `θ0` et `θ1` dans `model.json`.
+Reads a dataset, trains the model and saves `θ0` and `θ1` in `model.json`.
 
 ```
 npm run train -- [dataset.csv] [--lr <rate>] [--iterations <n>]
 ```
 
-Équivalent sans npm : `node cli/train.ts [arguments]`.
+Equivalent without npm: `node cli/train.ts [arguments]`.
 
-| Argument | Défaut | Description |
+| Argument | Default | Description |
 |---|---|---|
-| `dataset.csv` | `data.csv` | fichier CSV `km,price` |
-| `--lr <rate>` | `0.5` | learning rate, nombre strictement positif |
-| `--iterations <n>` | `10000` | nombre d'étapes de descente de gradient, entier ≥ 0 |
-| `-h`, `--help` | | affiche l'aide |
+| `dataset.csv` | `data.csv` | `km,price` CSV file |
+| `--lr <rate>` | `0.5` | learning rate, strictly positive number |
+| `--iterations <n>` | `10000` | number of gradient descent steps, integer ≥ 0 |
+| `-h`, `--help` | | prints the help |
 
-Avec `npm run`, le `--` est nécessaire pour transmettre les options au programme plutôt qu'à npm.
+With `npm run`, the `--` is needed to pass the options to the program rather than to npm.
 
-### Exemples
+### Examples
 
 ```
 $ npm run train
@@ -31,7 +31,7 @@ Done: theta0=8499.599649933207  theta1=-0.02144896359170222  cost=222822.62
 Saved to model.json
 ```
 
-Learning rate trop grand :
+Learning rate too large:
 
 ```
 $ npm run train -- --lr 3
@@ -40,17 +40,17 @@ Training: lr=3, iterations=10000
 Error: training diverged at iteration 392, model not saved (try a smaller --lr)
 ```
 
-### Format du dataset
+### Dataset format
 
-- Première ligne : l'en-tête exact `km,price` (la casse et les espaces autour sont ignorés).
-- Puis une ligne par voiture : deux nombres séparés par une virgule.
-- Les lignes vides sont ignorées.
-- `km` ne peut pas être négatif.
-- Il faut au moins une ligne de données, et au moins deux kilométrages différents (les km sont normalisés pour l'entraînement).
+- First line: the exact header `km,price` (case and surrounding spaces are ignored).
+- Then one line per car: two numbers separated by a comma.
+- Empty lines are ignored.
+- `km` cannot be negative.
+- At least one data line is required, and at least two different mileages (the km are normalized for training).
 
 ## `predict`
 
-Charge `model.json`, demande un kilométrage et affiche le prix estimé.
+Loads `model.json`, asks for a mileage and prints the estimated price.
 
 ```
 $ npm run predict
@@ -58,14 +58,14 @@ Mileage (km): 100000
 Estimated price: 6354.70
 ```
 
-Équivalent sans npm : `node cli/predict.ts`.
+Equivalent without npm: `node cli/predict.ts`.
 
-- Si `model.json` n'existe pas (aucun entraînement encore), `θ0 = θ1 = 0` et le prix estimé vaut `0.00`, comme le demande le sujet.
-- Le kilométrage doit être un nombre décimal positif écrit simplement : `42`, `42.5`. Les notations `1e5` ou `0x10` sont refusées volontairement. La règle est écrite une seule fois, dans `parseMileage` ([`core/parseMileage.ts`](../core/parseMileage.ts)), et l'app web utilise la même pour son champ de prédiction.
+- If `model.json` does not exist (no training yet), `θ0 = θ1 = 0` and the estimated price is `0.00`, as the subject requires.
+- The mileage must be a positive decimal number written plainly: `42`, `42.5`. The notations `1e5` or `0x10` are deliberately rejected. The rule is written only once, in `parseMileage` ([`core/parseMileage.ts`](../core/parseMileage.ts)), and the web app uses the same one for its prediction field.
 
 ## `precision` (bonus)
 
-Calcule la précision du modèle entraîné sur un dataset.
+Computes the precision of the trained model on a dataset.
 
 ```
 $ npm run precision
@@ -76,67 +76,67 @@ RMSE: 667.57  (typical error, large errors weigh more)
 MAE:  557.84  (mean absolute error, 8.8% of the mean price)
 ```
 
-Équivalent sans npm : `node cli/precision.ts [dataset.csv]` (par défaut `data.csv`).
+Equivalent without npm: `node cli/precision.ts [dataset.csv]` (`data.csv` by default).
 
-- Il faut avoir entraîné le modèle avant : sans `model.json`, le programme s'arrête avec `model.json not found, run the training first (npm run train)`.
-- Les mesures sont expliquées dans [algorithme.md § 7](algorithme.md#7-précision-bonus).
+- The model must be trained first: without `model.json`, the program stops with `model.json not found, run the training first (npm run train)`.
+- The measures are explained in [algorithm.md § 7](algorithm.md#7-precision-bonus).
 
-## Gestion des erreurs
+## Error handling
 
-En cas d'erreur, les trois programmes écrivent `Error: …` sur la sortie d'erreur (stderr) et quittent avec le code 1, sans stack trace.
+On error, the three programs write `Error: …` on the error output (stderr) and exit with code 1, without a stack trace.
 
-Ctrl+C pendant la saisie affiche `Interrupted` et quitte avec le code 130.
+Ctrl+C during input prints `Interrupted` and exits with code 130.
 
-### Cas gérés par `predict`
+### Cases handled by `predict`
 
 | Situation | Message |
 |---|---|
-| entrée vide ou espaces | `no mileage given` |
-| Ctrl+D sans saisie | `no mileage given` |
+| empty input or spaces | `no mileage given` |
+| Ctrl+D without input | `no mileage given` |
 | `abc`, `-5`, `1e5`, `0x10`, `12 34` | `invalid mileage "…", expected a non-negative number of km` |
-| nombre trop grand pour être représenté (des centaines de chiffres) | même message `invalid mileage "…"` |
-| `model.json` illisible (droits, dossier…) | `cannot read model.json: <code>` |
-| `model.json` qui n'est pas du JSON | `model.json is not valid JSON, run the training again` |
-| `model.json` sans `theta0` / `theta1` numériques | `model.json is corrupted, run the training again` |
+| number too large to be represented (hundreds of digits) | same `invalid mileage "…"` message |
+| unreadable `model.json` (permissions, directory…) | `cannot read model.json: <code>` |
+| `model.json` that is not JSON | `model.json is not valid JSON, run the training again` |
+| `model.json` without numeric `theta0` / `theta1` | `model.json is corrupted, run the training again` |
 
-Un `model.json` absent n'est pas une erreur (θ = 0). Un `model.json` présent mais invalide en est une : renvoyer 0 en silence masquerait le problème.
+A missing `model.json` is not an error (θ = 0). A `model.json` that exists but is invalid is one: silently returning 0 would hide the problem.
 
-### Cas gérés par `train`
+### Cases handled by `train`
 
 | Situation | Message |
 |---|---|
-| `--lr` non numérique, nul ou négatif | `--lr must be a positive number, got "…"` |
-| `--iterations` non entier ou négatif | `--iterations must be a non-negative integer, got "…"` |
-| option inconnue, argument manquant | message de `parseArgs` suivi de l'aide |
-| plusieurs fichiers CSV | `expected at most one dataset file` |
-| fichier absent, dossier, droits | `cannot read "<fichier>": ENOENT` (ou `EISDIR`, `EACCES`…) |
-| CSV invalide | `<fichier>: line <n>: …` (en-tête, nombre de champs, valeur non numérique, km négatif, dataset vide) |
-| tous les km identiques | `cannot normalize: all mileages are identical` |
+| `--lr` non-numeric, zero or negative | `--lr must be a positive number, got "…"` |
+| `--iterations` not an integer or negative | `--iterations must be a non-negative integer, got "…"` |
+| unknown option, missing argument | `parseArgs` message followed by the help |
+| several CSV files | `expected at most one dataset file` |
+| missing file, directory, permissions | `cannot read "<file>": ENOENT` (or `EISDIR`, `EACCES`…) |
+| invalid CSV | `<file>: line <n>: …` (header, number of fields, non-numeric value, negative km, empty dataset) |
+| all km identical | `cannot normalize: all mileages are identical` |
 | divergence | `training diverged at iteration <n>, model not saved (…)` |
-| écriture de `model.json` impossible | `cannot write model: <code>` |
+| `model.json` cannot be written | `cannot write model: <code>` |
 
-En cas de divergence, `model.json` reste tel quel : le dernier modèle valide est conservé.
+On divergence, `model.json` is left as is: the last valid model is kept.
 
-### Cas gérés par `precision`
+### Cases handled by `precision`
 
 | Situation | Message |
 |---|---|
-| `model.json` absent | `model.json not found, run the training first (npm run train)` |
-| `model.json` illisible, pas du JSON ou corrompu | mêmes messages que `predict` |
-| fichier CSV absent ou invalide, plusieurs fichiers, option inconnue | mêmes messages que `train` |
+| `model.json` missing | `model.json not found, run the training first (npm run train)` |
+| `model.json` unreadable, not JSON or corrupted | same messages as `predict` |
+| CSV file missing or invalid, several files, unknown option | same messages as `train` |
 
-Contrairement à `predict`, un `model.json` absent est une erreur : mesurer la précision de θ = 0 n'aurait pas de sens.
+Unlike `predict`, a missing `model.json` is an error: measuring the precision of θ = 0 would make no sense.
 
-## Organisation du code
+## Code organization
 
-Les trois programmes partagent quelques modules, chacun avec un seul rôle. Le calcul lui-même vient de `core/`.
+The three programs share a few modules, each with a single role. The computation itself comes from `core/`.
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| [`cli/train.ts`](../cli/train.ts) | programme `train` |
-| [`cli/predict.ts`](../cli/predict.ts) | programme `predict` |
-| [`cli/precision.ts`](../cli/precision.ts) | programme `precision` |
-| [`cli/parseCli.ts`](../cli/parseCli.ts) | `parseCli` : argument `[dataset.csv]`, options, `--help` et erreurs d'usage |
-| [`cli/loadDataset.ts`](../cli/loadDataset.ts) | `loadDataset` : lit le fichier et le passe à `parseDataset` |
-| [`cli/model.ts`](../cli/model.ts) | `readModel` / `writeModel` : lecture, validation et écriture de `model.json` |
-| [`cli/process.ts`](../cli/process.ts) | `fail` (message `Error: …` sur stderr, code 1) et `errorCode` |
+| [`cli/train.ts`](../cli/train.ts) | `train` program |
+| [`cli/predict.ts`](../cli/predict.ts) | `predict` program |
+| [`cli/precision.ts`](../cli/precision.ts) | `precision` program |
+| [`cli/parseCli.ts`](../cli/parseCli.ts) | `parseCli`: `[dataset.csv]` argument, options, `--help` and usage errors |
+| [`cli/loadDataset.ts`](../cli/loadDataset.ts) | `loadDataset`: reads the file and passes it to `parseDataset` |
+| [`cli/model.ts`](../cli/model.ts) | `readModel` / `writeModel`: reading, validating and writing `model.json` |
+| [`cli/process.ts`](../cli/process.ts) | `fail` (`Error: …` message on stderr, code 1) and `errorCode` |
