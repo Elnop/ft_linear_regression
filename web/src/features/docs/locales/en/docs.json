@@ -201,7 +201,7 @@
 			"p2": "It is the only function <code>npm run predict</code> calls. On the wall, it also places the price marker."
 		},
 		"metrics": {
-			"title": "Cost and accuracy",
+			"title": "Cost and precision",
 			"p1": "The cost <code>J</code> is the mean squared error divided by 2: it is what the descent minimizes, and the curve of the COST panel.",
 			"p2": "R² measures the share of the variance in prices explained by the line: {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} on this dataset. RMSE and MAE give the typical error in euros."
 		},
