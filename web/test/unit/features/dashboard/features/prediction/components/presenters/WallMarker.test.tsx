@@ -20,7 +20,7 @@ beforeAll(() => {
 	}
 });
 
-async function renderMarker(props: { x: number; width: number; rem: number; price: number }) {
+async function renderMarker(props: { x: number; width: number; rem: number; price: string }) {
 	const screen = await render(
 		<WallMarker
 			at={{ x: props.x, y: 500 }}
@@ -38,12 +38,12 @@ async function renderMarker(props: { x: number; width: number; rem: number; pric
 
 test('the sticker grows with the root size', async () => {
 	root.style.fontSize = '20px';
-	const sticker = await renderMarker({ x: 400, width: 1600, rem: 20, price: 8000 });
+	const sticker = await renderMarker({ x: 400, width: 1600, rem: 20, price: '8,000' });
 	expect(Math.abs(sticker.offsetWidth - 12.875 * 20)).toBeLessThanOrEqual(1);
 });
 
 test('a long price fits in the sticker at 1920px', async () => {
-	const sticker = await renderMarker({ x: 400, width: 1920, rem: 16, price: 99999 });
+	const sticker = await renderMarker({ x: 400, width: 1920, rem: 16, price: '99,999' });
 	const price = sticker.querySelector<HTMLElement>('.price-sticker-price span');
 	if (!price) throw new Error('the price is not rendered');
 	expect(price.scrollWidth).toBeLessThanOrEqual(sticker.offsetWidth);
@@ -51,6 +51,6 @@ test('a long price fits in the sticker at 1920px', async () => {
 
 test('the sticker flips near the right edge', async () => {
 	const width = 1200;
-	const sticker = await renderMarker({ x: width - 40, width, rem: 16, price: 8000 });
+	const sticker = await renderMarker({ x: width - 40, width, rem: 16, price: '8,000' });
 	expect(Number.parseFloat(sticker.style.left)).toBeLessThan(width - 40);
 });

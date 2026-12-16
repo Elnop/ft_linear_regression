@@ -1,3 +1,7 @@
-import type { DatasetSample } from '@core/types/CoreTypes.ts';
-
-export type DatasetRow = DatasetSample & { estimate: number | null };
+export type DatasetRowText = {
+	line: number;
+	km: string;
+	price: string;
+	estimate: string;
+	gap: string;
+};

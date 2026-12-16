@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 
 type PredictOutputProps = {
 	id: string;
-	price: number | null;
+	price: string | null;
 };
 
 export function PredictOutput({ id, price }: PredictOutputProps) {
@@ -12,7 +11,7 @@ export function PredictOutput({ id, price }: PredictOutputProps) {
 		<div className="predict-output">
 			<span className="predict-formula">{t('prediction.formula')}</span>
 			<output htmlFor={id} className="predict-price" aria-live="polite">
-				{price === null ? '—' : t('prediction.price', { price: formatNumber(price) })}
+				{price === null ? '—' : t('prediction.price', { price: price })}
 			</output>
 		</div>
 	);

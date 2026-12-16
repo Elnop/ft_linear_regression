@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { predictionLabel } from '@/features/dashboard/features/views/lib/predictionLabel.ts';
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 import type { PlainPrediction } from '@/features/dashboard/features/views/types/PlainChartTypes.ts';
 import type { Rectangle } from '@/shared/features/scene/types/GeometryTypes.ts';
 
@@ -22,8 +21,8 @@ export function PlainPredictionMark({
 	const { t } = useTranslation('dashboard');
 	const { at } = prediction;
 	const text = t('views.plainPrediction', {
-		km: formatNumber(prediction.km),
-		price: formatNumber(prediction.price),
+		km: prediction.kmText,
+		price: prediction.priceText,
 	});
 	const textWidth = text.length * fontSize * BOLD_DIGIT_MAX_ADVANCE_EM;
 	const label = predictionLabel(at, area, fontSize, textWidth);

@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { DatasetTableRow } from '@/features/dashboard/features/views/components/presenters/DatasetTableRow.tsx';
 import '@/features/dashboard/features/views/styles/dataset-panel.css';
-import type { DatasetRow } from '@/features/dashboard/features/views/types/DatasetPanelTypes.ts';
+import type { DatasetRowText } from '@/features/dashboard/features/views/types/DatasetPanelTypes.ts';
 
 type DatasetPanelProps = {
-	rows: DatasetRow[];
+	rows: DatasetRowText[];
 };
 
 export function DatasetPanel({ rows }: DatasetPanelProps) {

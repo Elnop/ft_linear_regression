@@ -6,15 +6,16 @@ type CostChartProps = {
 	points: string;
 	color: string;
 	iterations: number;
+	iterationsText: string;
 };
 
-export function CostChart({ points, color, iterations }: CostChartProps) {
+export function CostChart({ points, color, iterations, iterationsText }: CostChartProps) {
 	const { t } = useTranslation('dashboard');
 	return (
 		<svg
 			viewBox={`0 0 ${COST_CHART.width} ${COST_CHART.height}`}
 			role="img"
-			aria-label={t('readout.chartLabel', { count: iterations })}
+			aria-label={t('readout.chartLabel', { count: iterations, iterations: iterationsText })}
 			className="cost-chart"
 		>
 			<line

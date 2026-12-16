@@ -7,7 +7,12 @@ import '@/features/dashboard/features/training/training.css';
 type ControlBarProps = {
 	disabled: boolean;
 	training: { active: boolean; onTrain: () => void; onReset: () => void };
-	learningRate: { value: number; onChange: (learningRate: number) => void; warn: boolean };
+	learningRate: {
+		value: number;
+		valueText: string;
+		onChange: (learningRate: number) => void;
+		warn: boolean;
+	};
 };
 
 export function ControlBar({ disabled, training, learningRate }: ControlBarProps) {
@@ -25,11 +30,7 @@ export function ControlBar({ disabled, training, learningRate }: ControlBarProps
 				onReset={training.onReset}
 			/>
 
-			<LearningRateSlider
-				disabled={disabled}
-				value={learningRate.value}
-				onChange={learningRate.onChange}
-			/>
+			<LearningRateSlider disabled={disabled} learningRate={learningRate} />
 
 			<TrainingHint warn={learningRate.warn} />
 		</div>

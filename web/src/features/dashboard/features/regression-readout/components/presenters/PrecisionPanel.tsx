@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 import '@/features/dashboard/shared/features/panels/panels.css';
 import '@/features/dashboard/features/regression-readout/regression-readout.css';
 
 type PrecisionPanelProps = {
-	r2: number | null;
-	rmse: number | null;
-	mae: number | null;
+	r2: string;
+	rmse: string;
+	mae: string;
 };
 
 export function PrecisionPanel({ r2, rmse, mae }: PrecisionPanelProps) {
@@ -14,9 +13,9 @@ export function PrecisionPanel({ r2, rmse, mae }: PrecisionPanelProps) {
 	return (
 		<section className="dashboard-panel glass dashboard-hit" aria-label={t('readout.precision')}>
 			<dl className="readout-metrics">
-				<Metric label={t('readout.metric.r2')} value={formatNumber(r2, 3)} color="var(--magenta)" />
-				<Metric label={t('readout.metric.rmse')} value={formatNumber(rmse)} />
-				<Metric label={t('readout.metric.mae')} value={formatNumber(mae)} />
+				<Metric label={t('readout.metric.r2')} value={r2} color="var(--magenta)" />
+				<Metric label={t('readout.metric.rmse')} value={rmse} />
+				<Metric label={t('readout.metric.mae')} value={mae} />
 			</dl>
 		</section>
 	);

@@ -11,7 +11,7 @@ type PredictPanelProps = {
 	onChange: (value: string) => void;
 	invalid: boolean;
 	outOfRange: boolean;
-	price: number | null;
+	price: string | null;
 };
 
 export function PredictPanel({ value, onChange, invalid, outOfRange, price }: PredictPanelProps) {

@@ -50,8 +50,8 @@
 		"empty": "—",
 		"iterations_one": "{{iterations}} itération",
 		"iterations_other": "{{iterations}} itérations",
-		"chartLabel_one": "Évolution du coût sur {{count}} itération",
-		"chartLabel_other": "Évolution du coût sur {{count}} itérations",
+		"chartLabel_one": "Évolution du coût sur {{iterations}} itération",
+		"chartLabel_other": "Évolution du coût sur {{iterations}} itérations",
 		"precision": "Précision",
 		"modelParameters": "Paramètres du modèle",
 		"metric": {

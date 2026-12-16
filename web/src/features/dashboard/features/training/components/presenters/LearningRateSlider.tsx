@@ -1,14 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { useId } from 'react';
-import { formatLearningRate } from '@/features/dashboard/features/training/lib/formatLearningRate.ts';
 
 type LearningRateSliderProps = {
 	disabled: boolean;
-	value: number;
-	onChange: (learningRate: number) => void;
+	learningRate: { value: number; valueText: string; onChange: (learningRate: number) => void };
 };
 
-export function LearningRateSlider({ disabled, value, onChange }: LearningRateSliderProps) {
+export function LearningRateSlider({ disabled, learningRate }: LearningRateSliderProps) {
 	const { t } = useTranslation('dashboard');
 	const id = useId();
 	return (
@@ -23,11 +21,11 @@ export function LearningRateSlider({ disabled, value, onChange }: LearningRateSl
 					min={0.01}
 					max={3}
 					step={0.01}
-					value={value}
+					value={learningRate.value}
 					disabled={disabled}
-					onChange={(event) => onChange(Number(event.target.value))}
+					onChange={(event) => learningRate.onChange(Number(event.target.value))}
 				/>
-				<output htmlFor={id}>{formatLearningRate(value)}</output>
+				<output htmlFor={id}>{learningRate.valueText}</output>
 			</div>
 		</div>
 	);

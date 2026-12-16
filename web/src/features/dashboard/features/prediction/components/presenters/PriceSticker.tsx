@@ -6,7 +6,7 @@ import type { Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';
 
 type PriceStickerProps = {
 	at: Vec2;
-	price: number | null;
+	price: string | null;
 	size: { width: number; height: number };
 	rem: number;
 };

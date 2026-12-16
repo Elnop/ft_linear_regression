@@ -1,18 +1,16 @@
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 
 type CostFooterProps = {
-	iteration: number;
+	iterations: number;
+	iterationsText: string;
 };
 
-export function CostFooter({ iteration }: CostFooterProps) {
+export function CostFooter({ iterations, iterationsText }: CostFooterProps) {
 	const { t } = useTranslation('dashboard');
 	return (
 		<div className="cost-footer">
 			<span>0</span>
-			<span>
-				{t('readout.iterations', { count: iteration, iterations: formatNumber(iteration) })}
-			</span>
+			<span>{t('readout.iterations', { count: iterations, iterations: iterationsText })}</span>
 		</div>
 	);
 }

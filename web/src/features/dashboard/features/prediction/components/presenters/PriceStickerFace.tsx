@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
 
 type PriceStickerFaceProps = {
-	price: number | null;
+	price: string | null;
 };
 
 export function PriceStickerFace({ price }: PriceStickerFaceProps) {
@@ -14,7 +13,7 @@ export function PriceStickerFace({ price }: PriceStickerFaceProps) {
 				<span>{t('prediction.stickerCaption')}</span>
 			</div>
 			<div className="price-sticker-price">
-				<span>{formatNumber(price)}</span>
+				<span>{price}</span>
 			</div>
 		</>
 	);

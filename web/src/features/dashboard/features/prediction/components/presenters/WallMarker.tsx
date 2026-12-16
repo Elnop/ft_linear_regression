@@ -7,7 +7,7 @@ import '@/features/dashboard/features/prediction/styles/wall-marker.css';
 
 type WallMarkerProps = {
 	at: Vec2 | null;
-	price: number | null;
+	price: string | null;
 	axisY: number;
 	width: number;
 	height: number;
