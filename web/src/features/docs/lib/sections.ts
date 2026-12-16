@@ -13,8 +13,8 @@ export function groupSections(steps: DocStep[]): TableOfContentsSection[] {
 	const sections: TableOfContentsSection[] = [];
 	for (const [index, step] of steps.entries()) {
 		const last = sections.at(-1);
-		if (last?.title === step.section) last.items.push({ step, index });
-		else sections.push({ title: step.section, items: [{ step, index }] });
+		if (last?.id === step.sectionId) last.items.push({ step, index });
+		else sections.push({ id: step.sectionId, title: step.section, items: [{ step, index }] });
 	}
 	return sections;
 }

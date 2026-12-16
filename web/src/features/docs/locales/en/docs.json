@@ -1,1 +1,46 @@
-{}
+{
+	"header": {
+		"label": "Documentation",
+		"title": "How the line is found",
+		"lead_one": "Linear regression of a car's price against its mileage, trained by gradient descent on {{count}} car. Theory first, then the code: the project's own, used as is by the CLI and by this page.",
+		"lead_other": "Linear regression of a car's price against its mileage, trained by gradient descent on {{count}} cars. Theory first, then the code: the project's own, used as is by the CLI and by this page."
+	},
+	"tabs": {
+		"label": "Documentation sections",
+		"theory": "Theory",
+		"code": "Code"
+	},
+	"toc": {
+		"label": "Contents",
+		"title": "Contents"
+	},
+	"cli": {
+		"title": "The CLI",
+		"intro": "Mandatory part, Node ≥ 22.18, no build and no runtime dependency."
+	},
+	"project": {
+		"title": "The project",
+		"tree": "core/  pure computation, shared\ncli/   train, predict, precision\nweb/   this page (React, WebGL)\ndocs/  detailed documentation",
+		"coreNoNode": "<code>core/</code> uses no Node API and no dependency: it runs as is in Node and in the browser.",
+		"noImage": "Nothing here is an image: the title, the points and every line are sprayed live by a paint engine (paint thickness per pixel, drips simulated on the roughness of the wall).",
+		"github": "Source code on GitHub ↗"
+	},
+	"sources": {
+		"title": "Sources",
+		"intro": "The theory part follows the order of Guillaume Saint-Cirgue's video series (Machine Learnia) on the basics of machine learning:",
+		"own": "The maths notions, the normalisation and the checks are the project's own.",
+		"video": {
+			"machineLearning1": "Machine Learning course (2019)",
+			"machineLearning3": "Linear regression (part 1/2)",
+			"machineLearning4": "Gradient descent"
+		}
+	},
+	"figure": {
+		"ariaLabel": "Bowl-shaped curve of the cost J, with successive steps going down towards the minimum",
+		"caption": "Each step follows the slope. The steps get shorter as the slope flattens.",
+		"start": "start",
+		"minimum": "minimum",
+		"theta": "θ",
+		"cost": "J(θ)"
+	}
+}

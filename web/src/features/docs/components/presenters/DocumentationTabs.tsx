@@ -1,4 +1,6 @@
 import type { KeyboardEvent, RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
+import { DocumentationTab } from '@/features/docs/components/presenters/DocumentationTab.tsx';
 import { TABS } from '@/features/docs/TabsConfig.ts';
 import '@/features/docs/styles/tabs.css';
 import type { TabId } from '@/features/docs/DocsTypes.ts';
@@ -11,26 +13,18 @@ type DocumentationTabsProps = {
 };
 
 export function DocumentationTabs({ tab, tabRefs, onSelect, onKeyDown }: DocumentationTabsProps) {
+	const { t } = useTranslation('docs');
+
 	return (
-		<div className="documentation-tabs" role="tablist" aria-label="Sections de la documentation">
-			{TABS.map((tabItem, i) => (
-				<button
-					key={tabItem.id}
-					ref={(element) => {
-						tabRefs.current[i] = element;
-					}}
-					type="button"
-					role="tab"
-					id={`documentation-tab-${tabItem.id}`}
-					className="documentation-tab"
-					aria-selected={tab === tabItem.id}
-					aria-controls={tab === tabItem.id ? `documentation-panel-${tabItem.id}` : undefined}
-					tabIndex={tab === tabItem.id ? 0 : -1}
-					onClick={() => onSelect(tabItem.id)}
-					onKeyDown={(event) => onKeyDown(event, i)}
-				>
-					{tabItem.label}
-				</button>
+		<div className="documentation-tabs" role="tablist" aria-label={t('tabs.label')}>
+			{TABS.map((id, index) => (
+				<DocumentationTab
+					key={id}
+					item={{ id, index, label: t(`tabs.${id}`), selected: tab === id }}
+					tabRefs={tabRefs}
+					onSelect={onSelect}
+					onKeyDown={onKeyDown}
+				/>
 			))}
 		</div>
 	);

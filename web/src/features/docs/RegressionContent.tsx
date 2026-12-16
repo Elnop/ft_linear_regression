@@ -9,6 +9,8 @@ const [FIRST, SECOND] = FIGURES.firstSamples;
 
 export const REGRESSION: DocStep[] = [
 	{
+		id: 'regression-steps',
+		sectionId: 'regression',
 		label: 'Apprentissage supervisé',
 		section: 'Régression linéaire',
 		title: 'Les 4 étapes',
@@ -31,6 +33,8 @@ export const REGRESSION: DocStep[] = [
 		),
 	},
 	{
+		id: 'regression-dataset',
+		sectionId: 'regression',
 		label: 'Étape 1',
 		section: 'Régression linéaire',
 		title: 'Le dataset',
@@ -56,6 +60,8 @@ x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 		),
 	},
 	{
+		id: 'regression-model',
+		sectionId: 'regression',
 		label: 'Étape 2',
 		section: 'Régression linéaire',
 		title: 'Le modèle',
@@ -74,6 +80,8 @@ x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 		),
 	},
 	{
+		id: 'regression-error',
+		sectionId: 'regression',
 		label: 'Étape 3',
 		section: 'Régression linéaire',
 		title: "Mesurer l'erreur",
@@ -96,6 +104,8 @@ au carré               → 1 000 000 dans les deux cas`}</Formula>
 		),
 	},
 	{
+		id: 'regression-cost',
+		sectionId: 'regression',
 		label: 'Étape 3',
 		section: 'Régression linéaire',
 		title: 'La fonction coût',
@@ -116,6 +126,8 @@ au carré               → 1 000 000 dans les deux cas`}</Formula>
 		),
 	},
 	{
+		id: 'regression-minimize',
+		sectionId: 'regression',
 		label: 'Étape 4',
 		section: 'Régression linéaire',
 		title: 'Minimiser le coût',

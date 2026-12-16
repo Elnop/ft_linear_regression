@@ -1,20 +1,20 @@
-import { figures } from '@/features/docs/lib/figures.ts';
+import { useTranslation } from 'react-i18next';
 import '@/features/docs/styles/page.css';
 
-const FIGURES = figures();
+type DocumentationHeaderProps = {
+	sampleCount: number;
+};
 
-export function DocumentationHeader() {
+export function DocumentationHeader({ sampleCount }: DocumentationHeaderProps) {
+	const { t } = useTranslation('docs');
+
 	return (
 		<header className="documentation-header">
-			<p className="label">Documentation</p>
+			<p className="label">{t('header.label')}</p>
 			<h2 id="documentation-title" className="documentation-title">
-				Comment la droite est trouvée
+				{t('header.title')}
 			</h2>
-			<p className="documentation-lead">
-				Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par
-				descente de gradient sur {FIGURES.sampleCount} voitures. La théorie d'abord, puis le code :
-				celui du projet, que la CLI et cette page utilisent tel quel.
-			</p>
+			<p className="documentation-lead">{t('header.lead', { count: sampleCount })}</p>
 		</header>
 	);
 }

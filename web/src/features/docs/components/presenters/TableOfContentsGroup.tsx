@@ -12,7 +12,7 @@ export function TableOfContentsGroup({ section, prefix }: TableOfContentsGroupPr
 			<p className="table-of-contents-title">{section.title}</p>
 			<ol>
 				{section.items.map(({ step, index }) => (
-					<TableOfContentsLink key={step.title} title={step.title} index={index} prefix={prefix} />
+					<TableOfContentsLink key={step.id} title={step.title} index={index} prefix={prefix} />
 				))}
 			</ol>
 		</div>

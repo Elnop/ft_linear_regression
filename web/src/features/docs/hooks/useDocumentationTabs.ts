@@ -30,7 +30,7 @@ export function useDocumentationTabs() {
 		const target = next === null ? undefined : TABS[next];
 		if (next === null || !target) return;
 		event.preventDefault();
-		selectTab(target.id);
+		selectTab(target);
 		tabRefs.current[next]?.focus();
 	}
 

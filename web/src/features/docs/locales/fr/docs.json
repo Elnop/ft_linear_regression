@@ -1,1 +1,46 @@
-{}
+{
+	"header": {
+		"label": "Documentation",
+		"title": "Comment la droite est trouvée",
+		"lead_one": "Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par descente de gradient sur {{count}} voiture. La théorie d'abord, puis le code : celui du projet, que la CLI et cette page utilisent tel quel.",
+		"lead_other": "Régression linéaire du prix d'une voiture en fonction de son kilométrage, entraînée par descente de gradient sur {{count}} voitures. La théorie d'abord, puis le code : celui du projet, que la CLI et cette page utilisent tel quel."
+	},
+	"tabs": {
+		"label": "Sections de la documentation",
+		"theory": "Théorie",
+		"code": "Code"
+	},
+	"toc": {
+		"label": "Sommaire",
+		"title": "Sommaire"
+	},
+	"cli": {
+		"title": "La CLI",
+		"intro": "Partie obligatoire, Node ≥ 22.18, sans build ni dépendance à l'exécution."
+	},
+	"project": {
+		"title": "Le projet",
+		"tree": "core/  calcul pur, partagé\ncli/   train, predict, precision\nweb/   cette page (React, WebGL)\ndocs/  documentation détaillée",
+		"coreNoNode": "<code>core/</code> n'utilise aucune API Node et aucune dépendance : il tourne tel quel sous Node et dans le navigateur.",
+		"noImage": "Ici, rien n'est une image : le titre, les points et chaque droite sont pulvérisés en direct par un moteur de peinture (épaisseur de peinture par pixel, coulures simulées sur la rugosité du mur).",
+		"github": "Code source sur GitHub ↗"
+	},
+	"sources": {
+		"title": "Sources",
+		"intro": "La partie théorique suit l'ordre de la série de vidéos de Guillaume Saint-Cirgue (Machine Learnia) sur les bases du machine learning :",
+		"own": "Les notions mathématiques, la normalisation et la vérification sont propres au projet.",
+		"video": {
+			"machineLearning1": "Formation Machine Learning (2019)",
+			"machineLearning3": "La régression linéaire (partie 1/2)",
+			"machineLearning4": "Descente de gradient"
+		}
+	},
+	"figure": {
+		"ariaLabel": "Courbe du coût J en forme de bol, avec des pas successifs qui descendent vers le minimum",
+		"caption": "Chaque pas suit la pente. Les pas raccourcissent à mesure que la pente s'aplatit.",
+		"start": "départ",
+		"minimum": "minimum",
+		"theta": "θ",
+		"cost": "J(θ)"
+	}
+}

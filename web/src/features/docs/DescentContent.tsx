@@ -7,6 +7,8 @@ const FIGURES = figures();
 
 export const DESCENT: DocStep[] = [
 	{
+		id: 'descent-valley',
+		sectionId: 'descent',
 		label: 'Descente de gradient',
 		section: 'Descente de gradient',
 		title: 'Perdu dans la montagne',
@@ -26,6 +28,8 @@ export const DESCENT: DocStep[] = [
 		),
 	},
 	{
+		id: 'descent-formula',
+		sectionId: 'descent',
 		label: 'Descente de gradient',
 		section: 'Descente de gradient',
 		title: 'La formule',
@@ -49,6 +53,8 @@ pente > 0  →  θ − (positif)  →  θ diminue`}</Formula>
 		),
 	},
 	{
+		id: 'descent-learning-rate',
+		sectionId: 'descent',
 		label: 'Descente de gradient',
 		section: 'Descente de gradient',
 		title: 'Le learning rate',
@@ -76,6 +82,8 @@ sur ce dataset (km normalisés) :
 		),
 	},
 	{
+		id: 'descent-gradient',
+		sectionId: 'descent',
 		label: 'Descente de gradient',
 		section: 'Descente de gradient',
 		title: 'Calculer le gradient',

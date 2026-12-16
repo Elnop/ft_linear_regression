@@ -3,6 +3,8 @@ import type { DocStep } from '@/features/docs/DocsTypes.ts';
 
 export const INTRODUCTION: DocStep[] = [
 	{
+		id: 'introduction-ml',
+		sectionId: 'introduction',
 		label: 'Introduction',
 		section: 'Introduction',
 		title: 'Le machine learning',
@@ -24,6 +26,8 @@ machine learning          exemples  →  modèle appris  →  réponse`}</Formul
 		),
 	},
 	{
+		id: 'introduction-supervised',
+		sectionId: 'introduction',
 		label: 'Introduction',
 		section: 'Introduction',
 		title: 'Apprentissage supervisé',

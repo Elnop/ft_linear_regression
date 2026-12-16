@@ -17,6 +17,8 @@ const ESTIMATE_TEXT = thousands(INTERCEPT - DROP);
 
 export const MATHS: DocStep[] = [
 	{
+		id: 'maths-notation',
+		sectionId: 'maths',
 		label: 'Notions mathématiques',
 		section: 'Notions mathématiques',
 		title: 'Les notations',
@@ -48,6 +50,8 @@ J   la fonction coût`}</Formula>
 		),
 	},
 	{
+		id: 'maths-affine',
+		sectionId: 'maths',
 		label: 'Notions mathématiques',
 		section: 'Notions mathématiques',
 		title: 'La fonction affine',
@@ -75,6 +79,8 @@ f(${MILEAGE_TEXT}) ≈ ${INTERCEPT_TEXT} − ${DROP_TEXT} = ${ESTIMATE_TEXT} €
 		),
 	},
 	{
+		id: 'maths-sigma',
+		sectionId: 'maths',
 		label: 'Notions mathématiques',
 		section: 'Notions mathématiques',
 		title: 'Le symbole Σ',
@@ -100,6 +106,8 @@ for (let i = 1; i <= m; i++) s += u[i];`}</Formula>
 		),
 	},
 	{
+		id: 'maths-derivative',
+		sectionId: 'maths',
 		label: 'Notions mathématiques',
 		section: 'Notions mathématiques',
 		title: 'La dérivée',
@@ -128,6 +136,8 @@ f' = 0   un creux (ou un sommet)`}</Formula>
 		),
 	},
 	{
+		id: 'maths-partial',
+		sectionId: 'maths',
 		label: 'Notions mathématiques',
 		section: 'Notions mathématiques',
 		title: 'Dérivées partielles',
@@ -153,6 +163,8 @@ gradient   ∇g = ( ∂g/∂θ0 , ∂g/∂θ1 )`}</Formula>
 		),
 	},
 	{
+		id: 'maths-composition',
+		sectionId: 'maths',
 		label: 'Notions mathématiques',
 		section: 'Notions mathématiques',
 		title: 'Fonctions composées',

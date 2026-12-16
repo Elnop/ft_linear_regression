@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { videoUrl } from '@/features/docs/lib/videoUrl.ts';
 
 type SourceLinkProps = {
 	id: string;
 	tag: string;
-	title: string;
+	title: ReactNode;
 };
 
 export function SourceLink({ id, tag, title }: SourceLinkProps) {

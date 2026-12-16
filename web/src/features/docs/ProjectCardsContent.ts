@@ -25,8 +25,3 @@ $ npm run train -- data.csv --lr ${FIGURES.divergentLearningRate}
 Error: training diverged at iteration ${
 	FIGURES.divergenceIteration
 }, model not saved (try a smaller --lr)`;
-
-export const TREE = `core/  calcul pur, partagé
-cli/   train, predict, precision
-web/   cette page (React, WebGL)
-docs/  documentation détaillée`;

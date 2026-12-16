@@ -14,6 +14,8 @@ const FIGURES = figures();
 
 export const CODE: DocStep[] = [
 	{
+		id: 'code-parse',
+		sectionId: 'code-model',
 		label: 'core/parseDataset.ts',
 		section: 'Le modèle',
 		title: 'Lire le dataset',
@@ -32,6 +34,8 @@ export const CODE: DocStep[] = [
 		),
 	},
 	{
+		id: 'code-estimate',
+		sectionId: 'code-model',
 		label: 'core/estimatePrice.ts',
 		section: 'Le modèle',
 		title: 'Estimer un prix',
@@ -49,6 +53,8 @@ export const CODE: DocStep[] = [
 		),
 	},
 	{
+		id: 'code-metrics',
+		sectionId: 'code-model',
 		label: 'core/metrics.ts',
 		section: 'Le modèle',
 		title: 'Coût et précision',
@@ -73,6 +79,8 @@ export const CODE: DocStep[] = [
 		),
 	},
 	{
+		id: 'code-step',
+		sectionId: 'code-training',
 		label: 'core/gradientStep.ts',
 		section: "L'entraînement",
 		title: 'Une étape de descente',
@@ -91,6 +99,8 @@ export const CODE: DocStep[] = [
 		),
 	},
 	{
+		id: 'code-normalize',
+		sectionId: 'code-training',
 		label: 'core/normalize.ts',
 		section: "L'entraînement",
 		title: 'Normaliser le kilométrage',
@@ -114,6 +124,8 @@ export const CODE: DocStep[] = [
 		),
 	},
 	{
+		id: 'code-loop',
+		sectionId: 'code-training',
 		label: 'core/trainSteps.ts',
 		section: "L'entraînement",
 		title: 'La boucle de descente',

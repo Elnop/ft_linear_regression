@@ -3,16 +3,22 @@ import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
 import type { TABS } from '@/features/docs/TabsConfig.ts';
 
 export type DocStep = {
-	section: string;
-	label: string;
-	title: string;
+	id: string;
+	sectionId: string;
+	section: ReactNode;
+	label: ReactNode;
+	title: ReactNode;
 	aside: ReactNode;
 	children: ReactNode;
 };
 
-export type TabId = (typeof TABS)[number]['id'];
+export type TabId = (typeof TABS)[number];
 
-export type TableOfContentsSection = { title: string; items: { step: DocStep; index: number }[] };
+export type TableOfContentsSection = {
+	id: string;
+	title: ReactNode;
+	items: { step: DocStep; index: number }[];
+};
 
 export type Token = {
 	kind: 'string' | 'number' | 'keyword' | 'type' | 'call' | 'text';

@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { stepId, stepNumber } from '@/features/docs/lib/sections.ts';
 import { scrollToElement } from '@/shared/features/scroll/lib/scrollToElement.ts';
 
 type TableOfContentsLinkProps = {
-	title: string;
+	title: ReactNode;
 	index: number;
 	prefix: string;
 };

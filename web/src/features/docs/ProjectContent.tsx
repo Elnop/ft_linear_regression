@@ -14,6 +14,8 @@ const DESCENT_SLOPE = fixed(descent.theta1, 12).replace('-', '−');
 
 export const PROJECT: DocStep[] = [
 	{
+		id: 'project-normalize',
+		sectionId: 'project',
 		label: 'Le projet',
 		section: 'Le projet',
 		title: 'Normaliser le kilométrage',
@@ -41,6 +43,8 @@ après l'entraînement :
 		),
 	},
 	{
+		id: 'project-verify',
+		sectionId: 'project',
 		label: 'Le projet',
 		section: 'Le projet',
 		title: 'Vérifier le résultat',
