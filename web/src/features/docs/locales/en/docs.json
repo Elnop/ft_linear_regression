@@ -51,5 +51,46 @@
 		"minimum": "minimum",
 		"theta": "θ",
 		"cost": "J(θ)"
+	},
+	"theory": {
+		"introduction": {
+			"ml": {
+				"title": "Machine learning",
+				"formula": "classic programming   rules written by hand  →  answer\nmachine learning      examples  →  learned model  →  answer",
+				"p1": "Machine learning means giving a machine the ability to <strong>learn</strong> without programming it explicitly.",
+				"p2": "It is impossible to hand-write a price rule for every possible car. Instead, we show examples to the machine and it works out the rule."
+			},
+			"supervised": {
+				"title": "Supervised learning",
+				"formula": "regression       continuous y   price of a car  ← this project\nclassification   discrete y     spam (1) or not (0)",
+				"p1": "Like a student with a teacher, the machine studies examples whose answer is known: pairs <code>(x, y)</code> gathered in a table, the <strong>dataset</strong>. It draws a model from them, the relation between <code>x</code> and <code>y</code>.",
+				"p2": "Predicting a price, which can take infinitely many values, is a regression problem. Predicting a category would be a classification problem."
+			}
+		},
+		"descent": {
+			"valley": {
+				"title": "Lost in the mountains",
+				"p1": "You are lost in the mountains, without a map, and the shelter is at the lowest point of the valley. The simplest approach: look where the slope drops the most, walk a little in that direction, then start again.",
+				"p2": "The valley is <code>J</code>. We start from a random θ (here 0), compute the slope (the derivative), take a small step downhill, and repeat until we reach the bottom."
+			},
+			"formula": {
+				"title": "The formula",
+				"formula": "θ ← θ − α · ∂J/∂θ\n\nslope < 0  →  θ − (negative)  →  θ increases\nslope > 0  →  θ − (positive)  →  θ decreases",
+				"p1": "At each iteration, we subtract from each parameter the slope multiplied by <code>α</code>, the <strong>learning rate</strong> (always positive).",
+				"p2": "Whichever side of the valley we start on, the sign of the derivative pushes θ toward the minimum. The algorithm just repeats this line."
+			},
+			"learningRate": {
+				"title": "The learning rate",
+				"formula": "α too large  →  jumps over the minimum, diverges\nα too small  →  converges, but very slowly\n\non this dataset (normalized km):\nα = {{learningRate, number}}  →  converges\nα = {{divergentLearningRate, number}}    →  diverges at iteration {{divergenceIteration, number}}",
+				"p1": "<code>α</code> sets the size of the step. Too large, and we bounce from one side of the valley to the other, higher and higher. Too small, and the number of iterations needed is huge.",
+				"p2": "It cannot be computed in advance, so we try several values. The slider on the wall is for that."
+			},
+			"gradient": {
+				"title": "Computing the gradient",
+				"formula": "∂J/∂θ0 = 1/m · Σ ( f(x[i]) − y[i] )\n∂J/∂θ1 = 1/m · Σ ( f(x[i]) − y[i] ) · x[i]\n\ntmpθ0 = α · ∂J/∂θ0     θ0 = θ0 − tmpθ0\ntmpθ1 = α · ∂J/∂θ1     θ1 = θ1 − tmpθ1",
+				"p1": "What remains is computing the derivatives. <code>J</code> is a composite function: the square comes down and cancels with the <code>½</code>, then we multiply by the derivative of the inside, <code>1</code> for <code>θ0</code> and <code>x[i]</code> for <code>θ1</code>.",
+				"p2": "We find exactly the formulas from the subject. Both are computed with the same θ, the ones from before the iteration: this is the <strong>simultaneous update</strong>."
+			}
+		}
 	}
 }

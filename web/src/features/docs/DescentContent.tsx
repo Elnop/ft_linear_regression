@@ -1,3 +1,4 @@
+import { Trans } from 'react-i18next';
 import { DescentFigure } from '@/features/docs/components/presenters/DescentFigure.tsx';
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
@@ -9,18 +10,23 @@ export const DESCENT: DocStep[] = [
 	{
 		id: 'descent-valley',
 		sectionId: 'descent',
-		title: 'Perdu dans la montagne',
+		title: <Trans i18nKey="theory.descent.valley.title" ns="docs" />,
 		aside: <DescentFigure />,
 		children: (
 			<>
 				<p>
-					Vous êtes perdu en montagne, sans carte, et le refuge est au point le plus bas de la
-					vallée. Le plus simple : regarder où la pente descend le plus fort, marcher un peu dans
-					cette direction, puis recommencer.
+					<Trans
+						i18nKey="theory.descent.valley.p1"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 				<p>
-					La vallée, c'est <code>J</code>. On part de θ au hasard (ici 0), on calcule la pente (la
-					dérivée), on fait un petit pas vers le bas, et on répète jusqu'au fond.
+					<Trans
+						i18nKey="theory.descent.valley.p2"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 			</>
 		),
@@ -28,22 +34,27 @@ export const DESCENT: DocStep[] = [
 	{
 		id: 'descent-formula',
 		sectionId: 'descent',
-		title: 'La formule',
+		title: <Trans i18nKey="theory.descent.formula.title" ns="docs" />,
 		aside: (
-			<Formula>{`θ ← θ − α · ∂J/∂θ
-
-pente < 0  →  θ − (négatif)  →  θ augmente
-pente > 0  →  θ − (positif)  →  θ diminue`}</Formula>
+			<Formula>
+				<Trans i18nKey="theory.descent.formula.formula" ns="docs" />
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					À chaque itération, on retire à chaque paramètre la pente multipliée par <code>α</code>,
-					le <strong>learning rate</strong> (toujours positif).
+					<Trans
+						i18nKey="theory.descent.formula.p1"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 				<p>
-					Quel que soit le côté de la vallée où l'on démarre, le signe de la dérivée pousse θ vers
-					le minimum. L'algorithme ne fait que répéter cette ligne.
+					<Trans
+						i18nKey="theory.descent.formula.p2"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 			</>
 		),
@@ -51,26 +62,35 @@ pente > 0  →  θ − (positif)  →  θ diminue`}</Formula>
 	{
 		id: 'descent-learning-rate',
 		sectionId: 'descent',
-		title: 'Le learning rate',
+		title: <Trans i18nKey="theory.descent.learningRate.title" ns="docs" />,
 		aside: (
-			<Formula>{`α trop grand  →  saute par-dessus le minimum, diverge
-α trop petit  →  converge, mais très lentement
-
-sur ce dataset (km normalisés) :
-α = ${String(FIGURES.learningRate).padEnd(5)}→  converge
-α = ${String(FIGURES.divergentLearningRate).padEnd(5)}→  diverge à l'itération ${
-				FIGURES.divergenceIteration
-			}`}</Formula>
+			<Formula>
+				<Trans
+					i18nKey="theory.descent.learningRate.formula"
+					ns="docs"
+					values={{
+						learningRate: FIGURES.learningRate,
+						divergentLearningRate: FIGURES.divergentLearningRate,
+						divergenceIteration: FIGURES.divergenceIteration,
+					}}
+				/>
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					<code>α</code> règle la taille du pas. Trop grand, on rebondit d'un flanc de la vallée à
-					l'autre, de plus en plus haut. Trop petit, il faut un nombre d'itérations énorme.
+					<Trans
+						i18nKey="theory.descent.learningRate.p1"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 				<p>
-					On ne peut pas le calculer à l'avance, on essaie plusieurs valeurs. Le curseur du mur sert
-					à ça.
+					<Trans
+						i18nKey="theory.descent.learningRate.p2"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 			</>
 		),
@@ -78,25 +98,27 @@ sur ce dataset (km normalisés) :
 	{
 		id: 'descent-gradient',
 		sectionId: 'descent',
-		title: 'Calculer le gradient',
+		title: <Trans i18nKey="theory.descent.gradient.title" ns="docs" />,
 		aside: (
-			<Formula>{`∂J/∂θ0 = 1/m · Σ ( f(x[i]) − y[i] )
-∂J/∂θ1 = 1/m · Σ ( f(x[i]) − y[i] ) · x[i]
-
-tmpθ0 = α · ∂J/∂θ0     θ0 = θ0 − tmpθ0
-tmpθ1 = α · ∂J/∂θ1     θ1 = θ1 − tmpθ1`}</Formula>
+			<Formula>
+				<Trans i18nKey="theory.descent.gradient.formula" ns="docs" />
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					Il reste à calculer les dérivées. <code>J</code> est une fonction composée : le carré
-					descend et s'annule avec le <code>½</code>, puis on multiplie par la dérivée de
-					l'intérieur, <code>1</code> pour <code>θ0</code> et <code>x[i]</code> pour <code>θ1</code>
-					.
+					<Trans
+						i18nKey="theory.descent.gradient.p1"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 				<p>
-					On retrouve exactement les formules du sujet. Les deux sont calculées avec les mêmes θ,
-					ceux d'avant l'itération : c'est la <strong>mise à jour simultanée</strong>.
+					<Trans
+						i18nKey="theory.descent.gradient.p2"
+						ns="docs"
+						components={{ strong: <strong />, code: <code /> }}
+					/>
 				</p>
 			</>
 		),
