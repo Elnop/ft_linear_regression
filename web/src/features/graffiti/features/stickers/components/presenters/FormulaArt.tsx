@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import { PALETTE } from '@/shared/features/palette/PaletteConfig.ts';
 
 export function FormulaArt() {
+	const { t } = useTranslation('graffiti');
 	return (
 		<>
 			<path
@@ -12,10 +14,10 @@ export function FormulaArt() {
 			/>
 			<rect x="0" y="0" width="12" height="84" fill={PALETTE.magenta} />
 			<text x="24" y="26" fontFamily="var(--monospace)" fontSize="12.5" fill="#555">
-				estimatePrice(km) =
+				{t('stickers.formulaLabel')}
 			</text>
 			<text x="24" y="62" fontFamily="var(--monospace)" fontWeight="800" fontSize="29" fill="#111">
-				θ₀ + θ₁·km
+				{t('stickers.formulaValue')}
 			</text>
 		</>
 	);

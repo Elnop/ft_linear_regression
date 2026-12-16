@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 export function CarCaptions() {
+	const { t } = useTranslation('graffiti');
 	return (
 		<>
 			<text x="65" y="108" textAnchor="middle" fontFamily="var(--anton)" fontSize="19" fill="#111">
-				KM → €
+				{t('stickers.carRoute')}
 			</text>
 			<text
 				x="65"
@@ -13,7 +15,7 @@ export function CarCaptions() {
 				fontSize="10"
 				fill="#111"
 			>
-				data.csv
+				{t('stickers.carData')}
 			</text>
 		</>
 	);

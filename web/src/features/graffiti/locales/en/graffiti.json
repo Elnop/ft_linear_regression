@@ -1,1 +1,20 @@
-{}
+{
+	"sprayCan": {
+		"formula": "θ0 + θ1 · KM",
+		"label": "Paint spray can 42",
+		"name": "ft_linear_regression",
+		"volume": "SPRAY · 400 ML"
+	},
+	"stickers": {
+		"carData": "data.csv",
+		"carRoute": "KM → €",
+		"descent": "gradient descent",
+		"formulaLabel": "estimatePrice(km) =",
+		"formulaValue": "θ₀ + θ₁·km",
+		"norminetteStamp": "OK · 0 ERROR",
+		"norminetteTitle": "NORMINETTE",
+		"piscineSubtitle": "survivor · 42",
+		"piscineTitle": "PISCINE",
+		"typescript": "TS"
+	}
+}

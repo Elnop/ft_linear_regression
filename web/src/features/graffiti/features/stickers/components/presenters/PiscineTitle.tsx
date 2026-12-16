@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next';
 export function PiscineTitle() {
+	const { t } = useTranslation('graffiti');
 	return (
 		<text
 			x="95"
@@ -9,7 +11,7 @@ export function PiscineTitle() {
 			fill="#0d0c10"
 			letterSpacing="1"
 		>
-			PISCINE
+			{t('stickers.piscineTitle')}
 		</text>
 	);
 }

@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next';
 export function NorminetteStamp() {
+	const { t } = useTranslation('graffiti');
 	return (
 		<>
 			<path
@@ -17,7 +19,7 @@ export function NorminetteStamp() {
 				fontSize="12"
 				fill="#1f9d55"
 			>
-				OK · 0 ERROR
+				{t('stickers.norminetteStamp')}
 			</text>
 		</>
 	);

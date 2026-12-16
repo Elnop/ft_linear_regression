@@ -1,1 +1,20 @@
-{}
+{
+	"sprayCan": {
+		"formula": "θ0 + θ1 · KM",
+		"label": "Bombe de peinture 42",
+		"name": "ft_linear_regression",
+		"volume": "SPRAY · 400 ML"
+	},
+	"stickers": {
+		"carData": "data.csv",
+		"carRoute": "KM → €",
+		"descent": "descente de gradient",
+		"formulaLabel": "estimatePrice(km) =",
+		"formulaValue": "θ₀ + θ₁·km",
+		"norminetteStamp": "OK · 0 ERROR",
+		"norminetteTitle": "NORMINETTE",
+		"piscineSubtitle": "survivant · 42",
+		"piscineTitle": "PISCINE",
+		"typescript": "TS"
+	}
+}

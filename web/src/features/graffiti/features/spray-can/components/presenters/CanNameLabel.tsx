@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import { MONOSPACE_FONT } from '@/features/graffiti/features/spray-can/configs/ShapeConfig.ts';
 
 export function CanNameLabel() {
+	const { t } = useTranslation('graffiti');
 	return (
 		<text
 			x="70"
@@ -12,7 +14,7 @@ export function CanNameLabel() {
 			letterSpacing=".35"
 			fill="#f5f5f7"
 		>
-			ft_linear_regression
+			{t('sprayCan.name')}
 		</text>
 	);
 }

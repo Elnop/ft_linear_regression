@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { CanActuator } from '@/features/graffiti/features/spray-can/components/presenters/CanActuator.tsx';
 import { CanBodyArt } from '@/features/graffiti/features/spray-can/components/presenters/CanBodyArt.tsx';
 import { CanFinish } from '@/features/graffiti/features/spray-can/components/presenters/CanFinish.tsx';
@@ -10,12 +11,13 @@ import {
 } from '@/features/graffiti/features/spray-can/configs/ShapeConfig.ts';
 
 export function SprayCanArt() {
+	const { t } = useTranslation('graffiti');
 	return (
 		<svg
 			viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
 			width="100%"
 			role="img"
-			aria-label="Bombe de peinture 42"
+			aria-label={t('sprayCan.label')}
 		>
 			<CanGradients />
 			<CanActuator />
