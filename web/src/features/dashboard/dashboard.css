@@ -34,6 +34,7 @@
 	width: var(--space-12);
 	height: var(--space-12);
 }
+.dashboard-head-actions > .language-switch,
 .dashboard-head-actions > .documentation-jump {
 	grid-column: 1 / -1;
 }

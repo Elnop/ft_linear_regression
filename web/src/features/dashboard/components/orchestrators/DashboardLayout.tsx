@@ -9,9 +9,9 @@ import { useAnimationPlayback } from '@/features/dashboard/shared/features/dashb
 import { useScene } from '@/shared/features/scene/useScene.ts';
 import '@/features/dashboard/dashboard.css';
 
-type DashboardLayoutProps = { documentation: ReactNode };
+type DashboardLayoutProps = { documentation: ReactNode; languageSwitch: ReactNode };
 
-export function DashboardLayout({ documentation }: DashboardLayoutProps) {
+export function DashboardLayout({ documentation, languageSwitch }: DashboardLayoutProps) {
 	const { padding } = useScene();
 	const visible = useAnimationPlayback(selectInterfaceVisible);
 
@@ -21,7 +21,7 @@ export function DashboardLayout({ documentation }: DashboardLayoutProps) {
 			<WallMarkerContainer />
 			<PlainChartContainer />
 			<DatasetPanelContainer />
-			<DashboardMainLayout />
+			<DashboardMainLayout languageSwitch={languageSwitch} />
 			{visible && (
 				<div className="documentation-page" style={{ padding: `0 ${padding}px ${padding}px` }}>
 					{documentation}

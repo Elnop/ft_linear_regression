@@ -2,13 +2,14 @@ import type { ReactNode } from 'react';
 import { scrollToDocumentation } from '@/features/dashboard/lib/scrollToDocumentation.ts';
 import '@/features/dashboard/shared/features/panels/panels.css';
 
-type HeadBarProps = { chips: ReactNode; toggles: ReactNode };
+type HeadBarProps = { chips: ReactNode; toggles: ReactNode; languageSwitch: ReactNode };
 
-export function HeadBar({ chips, toggles }: HeadBarProps) {
+export function HeadBar({ chips, toggles, languageSwitch }: HeadBarProps) {
 	return (
 		<div className="dashboard-head">
 			{chips}
 			<div className="dashboard-head-actions">
+				{languageSwitch}
 				{toggles}
 				<button
 					type="button"
