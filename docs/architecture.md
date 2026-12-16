@@ -63,7 +63,7 @@ Node ≥ 26 exécute les fichiers `.ts` directement, en retirant les annotations
 
 ## Tests et vérifications
 
-`core/` n'a pas de tests. `npm run check` lance les contrôles du web, dont knip, qui refuse un export que personne n'importe, un fichier mort et une dépendance inutilisée ou non déclarée. Les tests unitaires du web tournent avec Vitest, chacun dans `web/test/unit/`, au chemin du fichier qu'il teste sous `web/src/` (plan d'entraînement animé, `Timeline`, `Scheduler`, `PaintlessDirector`, mouvement de la bombe, sélecteurs, géométrie du graphe, extraction du code affiché dans la doc). Vitest reprend les alias de `web/vite.config.ts`. Le détail est dans [web/verifications.md](web/verifications.md).
+`core/` n'a pas de tests. `npm run check` lance les contrôles du web, dont knip, qui refuse un export que personne n'importe, un fichier mort et une dépendance inutilisée ou non déclarée. Les tests unitaires du web tournent avec Vitest, chacun dans `web/test/unit/`, au chemin du fichier qu'il teste sous `web/src/` (plan d'entraînement animé, `Timeline`, `Scheduler`, `PaintlessDirector`, mouvement de la bombe, sélecteurs, géométrie du graphe, extraction du code affiché dans la doc). Vitest reprend les alias de `web/vite.config.ts`. Le plugin Vite qui annote le code affiché dans la doc vit dans `web/plugins/`, hors de `src/` parce qu'il lance un process Node ; Oxlint, `tsc` et knip le lisent, les imports relatifs y sont permis. Le détail est dans [web/verifications.md](web/verifications.md).
 
 ```
 npm test            # tests du web

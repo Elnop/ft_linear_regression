@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode, RefObject } from 'react';
 import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
 import type { SECTIONS } from '@/features/docs/configs/SectionsConfig.ts';
 import type { TABS } from '@/features/docs/configs/TabsConfig.ts';
@@ -21,11 +21,13 @@ export type TableOfContentsSection = {
 	items: { step: DocStep; index: number }[];
 };
 
-export type Token = {
-	kind: 'string' | 'number' | 'keyword' | 'type' | 'call' | 'text';
-	text: string;
-	offset: number;
-};
+type AnnotatedToken = { text: string; color?: string; hover?: string };
+
+export type AnnotatedLine = AnnotatedToken[];
+
+export type CodeCell = { key: string; text: string; style?: CSSProperties; hover?: string };
+
+export type CodeRow = { key: string; cells: CodeCell[] };
 
 export type DocFigures = {
 	sampleCount: number;
@@ -54,4 +56,22 @@ export type DescentGeometry = {
 	start: FigurePoint;
 	dots: FigurePoint[];
 	strides: { from: FigurePoint; to: FigurePoint }[];
+};
+
+export type CodeTooltip = { key: string; text: string; style: CSSProperties };
+
+export type CodeBubble = {
+	tooltip: CodeTooltip | null;
+	id: string;
+	label: string;
+	ref: RefObject<HTMLDivElement | null>;
+};
+
+export type CodeHandlers = {
+	onShow: (target: HTMLElement, key: string, text: string) => void;
+	onFocusCell: (target: HTMLElement, key: string, text: string) => void;
+	onLeave: () => void;
+	onBlur: () => void;
+	onKeep: () => void;
+	onNavigate: (pressed: string, from: string) => boolean;
 };

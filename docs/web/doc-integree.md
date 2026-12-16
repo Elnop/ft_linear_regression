@@ -11,7 +11,9 @@ L'id de la section (`documentation`) est défini une seule fois, dans `web/src/s
 
 ## Le code affiché est le vrai code
 
-Le code n'est pas recopié : les fichiers de `core/` sont importés en texte (`?raw`) au build, et `pick` (`web/src/features/docs/lib/pick.ts`) en extrait chaque fonction. `tokenize` (`web/src/features/docs/lib/tokenize.ts`) le découpe ensuite pour la coloration. La documentation montre donc toujours le code qui tourne.
+Le code n'est pas recopié : les fichiers de `core/` sont importés avec le suffixe `?annotated` (`@core/trainSteps.ts?annotated`) au build. Le plugin Vite `web/plugins/annotatedCode.ts` renvoie le fichier entier, ligne par ligne, en morceaux `{ text, color?, hover? }`. Shiki (thème CSS variables) donne la couleur, un nom de variable CSS que `web/src/features/docs/styles/code.css` rattache aux tokens de `globals.css`. Le `hover` est la réponse du serveur de langage de TypeScript 7 (`tsc --lsp --stdio`, lancé depuis la racine, un seul process par build) pour chaque identifiant : la définition d'un type défini ailleurs, comme dans VS Code. `pick` (`web/src/features/docs/lib/pick.ts`) extrait ensuite chaque fonction de ces lignes. La documentation montre donc toujours le code qui tourne, et rien de Shiki ni du serveur n'arrive dans le navigateur.
+
+Les définitions sont des arrêts de tabulation d'un seul bloc : le `<pre>` est un groupe nommé (`role="group"`, texte des locales) et un seul identifiant est focalisable à la fois (`tabIndex` 0, les autres -1). Les flèches gauche et droite, Début et Fin passent d'une définition à l'autre. Les mots-clés n'ont pas de bulle. Au survol ou au focus, `CodeContainer` affiche une bulle (`role="tooltip"`) liée au morceau par `aria-describedby`. Elle est rendue dans `document.body` par un portail, dans un `<aside>` nommé (la règle `region` d'axe veut tout contenu dans un repère) : le panneau de la doc a un `backdrop-filter`, qui deviendrait le bloc conteneur d'un `position: fixed`. Elle est mesurée après rendu, bornée à l'écran (au-dessus du morceau si elle déborde en bas) et suit le défilement et le redimensionnement. Elle reste ouverte quand le pointeur passe du morceau à la bulle (fermeture retardée de 150 ms) ; Échap la ferme.
 
 Si une fonction de `core/` est renommée, `pick` lève une erreur au chargement. Le test `web/test/unit/features/docs/lib/pick.test.ts` le détecte avant : il vérifie que chaque fonction citée par la doc est trouvée en entier.
 
@@ -41,7 +43,7 @@ Si `data.csv` ou les réglages par défaut changent, la doc suit d'elle-même. `
 
 | Fichier | Rôle |
 |---|---|
-| `web/src/features/docs/components/DocumentationPage.tsx` | assemble l'en-tête, les onglets et le panneau actif |
+| `web/src/features/docs/components/orchestrators/DocumentationPage.tsx` | assemble l'en-tête, les onglets et le panneau actif |
 | `web/src/features/docs/TheoryContent.ts` | textes de la documentation, un `XContent` par sujet, à la racine de la feature |
 | `web/src/features/docs/configs/TabsConfig.ts` | les deux onglets, dont le libellé est la clé `tabs.<id>` |
 | `web/src/features/docs/configs/SectionsConfig.ts` | les sections, dont le titre est la clé `sections.<id>`, écrit une seule fois par section |

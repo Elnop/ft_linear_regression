@@ -1,6 +1,13 @@
 .documentation-code {
-	--syntax-number: var(--amber);
-	--syntax-call: var(--sky);
+	--shiki-token-keyword: var(--magenta);
+	--shiki-token-string: var(--acid);
+	--shiki-token-string-expression: var(--acid);
+	--shiki-token-constant: var(--amber);
+	--shiki-token-function: var(--sky);
+	--shiki-token-parameter: var(--ink);
+	--shiki-token-punctuation: var(--ink);
+	--shiki-token-comment: var(--ink-dimmed);
+	--shiki-token-link: var(--sky);
 	margin: 0;
 	padding: 1.125rem var(--space-20);
 	border-radius: var(--space-12);
@@ -15,20 +22,27 @@
 	color: var(--ink-dimmed);
 	white-space: pre;
 }
-.token-string {
-	color: var(--acid);
+.code-hover {
+	border-radius: var(--space-4);
+	cursor: help;
 }
-.token-number {
-	color: var(--syntax-number);
+.code-hover:hover,
+.code-hover:focus-visible {
+	background: var(--white-08);
+	outline: 1px solid var(--white-08);
 }
-.token-keyword {
-	color: var(--magenta);
-}
-.token-type {
-	color: var(--cyan);
-}
-.token-call {
-	color: var(--syntax-call);
+.code-tooltip {
+	position: fixed;
+	z-index: 10;
+	width: max-content;
+	max-width: min(32rem, calc(100vw - 2rem));
+	padding: var(--space-8) var(--space-12);
+	border-radius: var(--space-8);
+	background: var(--black-80);
+	border: 1px solid var(--white-08);
+	font: var(--text-sm)/1.5 var(--monospace);
+	color: var(--ink);
+	white-space: pre-wrap;
 }
 .documentation-math {
 	color: var(--cyan);

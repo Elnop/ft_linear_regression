@@ -1,14 +1,14 @@
-import csvSource from '@core/parseDataset.ts?raw';
-import gradientSource from '@core/gradientStep.ts?raw';
-import hypothesisSource from '@core/estimatePrice.ts?raw';
-import metricsSource from '@core/metrics.ts?raw';
-import normalizeSource from '@core/normalize.ts?raw';
-import trainSource from '@core/trainSteps.ts?raw';
+import csvSource from '@core/parseDataset.ts?annotated';
+import gradientSource from '@core/gradientStep.ts?annotated';
+import hypothesisSource from '@core/estimatePrice.ts?annotated';
+import metricsSource from '@core/metrics.ts?annotated';
+import normalizeSource from '@core/normalize.ts?annotated';
+import trainSource from '@core/trainSteps.ts?annotated';
 import { Trans } from 'react-i18next';
 import { CLI } from '@/features/docs/CliContent.ts';
 import { REPOSITORY } from '@/features/docs/SourcesContent.ts';
-import { Code } from '@/features/docs/components/presenters/Code.tsx';
-import { pick } from '@/features/docs/lib/pick.ts';
+import { CodeContainer } from '@/features/docs/components/orchestrators/CodeContainer.tsx';
+import { pick, pickAll } from '@/features/docs/lib/pick.ts';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 
@@ -67,7 +67,7 @@ export const CODE: DocStep[] = [
 		sectionId: 'codeModel',
 		label: 'core/parseDataset.ts',
 		title: <Trans i18nKey="code.parse.title" ns="docs" />,
-		aside: <Code code={pick(csvSource, 'parseDataset')} />,
+		aside: <CodeContainer lines={pick(csvSource, 'parseDataset')} />,
 		children: (
 			<>
 				<p>
@@ -84,7 +84,7 @@ export const CODE: DocStep[] = [
 		sectionId: 'codeModel',
 		label: 'core/estimatePrice.ts',
 		title: <Trans i18nKey="code.estimate.title" ns="docs" />,
-		aside: <Code code={pick(hypothesisSource, 'estimatePrice')} />,
+		aside: <CodeContainer lines={pick(hypothesisSource, 'estimatePrice')} />,
 		children: (
 			<>
 				<p>
@@ -101,13 +101,7 @@ export const CODE: DocStep[] = [
 		sectionId: 'codeModel',
 		label: 'core/metrics.ts',
 		title: <Trans i18nKey="code.metrics.title" ns="docs" />,
-		aside: (
-			<Code
-				code={['sumOfSquaredErrors', 'cost', 'r2']
-					.map((name) => pick(metricsSource, name))
-					.join('\n\n')}
-			/>
-		),
+		aside: <CodeContainer lines={pickAll(metricsSource, ['sumOfSquaredErrors', 'cost', 'r2'])} />,
 		children: (
 			<>
 				<p>
@@ -124,7 +118,7 @@ export const CODE: DocStep[] = [
 		sectionId: 'codeTraining',
 		label: 'core/gradientStep.ts',
 		title: <Trans i18nKey="code.step.title" ns="docs" />,
-		aside: <Code code={pick(gradientSource, 'gradientStep')} />,
+		aside: <CodeContainer lines={pick(gradientSource, 'gradientStep')} />,
 		children: (
 			<>
 				<p>
@@ -150,11 +144,7 @@ export const CODE: DocStep[] = [
 		label: 'core/normalize.ts',
 		title: <Trans i18nKey="code.normalize.title" ns="docs" />,
 		aside: (
-			<Code
-				code={['normalizeSamples', 'denormalizeThetas']
-					.map((name) => pick(normalizeSource, name))
-					.join('\n\n')}
-			/>
+			<CodeContainer lines={pickAll(normalizeSource, ['normalizeSamples', 'denormalizeThetas'])} />
 		),
 		children: (
 			<>
@@ -172,7 +162,7 @@ export const CODE: DocStep[] = [
 		sectionId: 'codeTraining',
 		label: 'core/trainSteps.ts',
 		title: <Trans i18nKey="code.loop.title" ns="docs" />,
-		aside: <Code code={pick(trainSource, 'trainSteps')} />,
+		aside: <CodeContainer lines={pick(trainSource, 'trainSteps')} />,
 		children: (
 			<>
 				<p>
