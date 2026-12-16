@@ -21,5 +21,49 @@
 		"errorInvalid": "kilométrage invalide : un nombre positif, sans signe ni exposant",
 		"errorOutOfRange": "prix hors de l'échelle affichable pour ce kilométrage",
 		"stickerCaption": "MON PRIX EST"
+	},
+	"views": {
+		"chart": "GRAPHE",
+		"chartTitle": "Afficher le graphe en version lisible",
+		"dataset": "DATA",
+		"datasetTitle": "Afficher le dataset",
+		"axisKm": "kilométrage (km)",
+		"axisPrice": "prix (€)",
+		"wallAxisKm": "kilométrage (km) →",
+		"wallAxisPrice": "↑ prix (€)",
+		"datasetLabel": "Dataset",
+		"datasetCaption_one": "data.csv · {{count}} voiture",
+		"datasetCaption_other": "data.csv · {{count}} voitures",
+		"column": {
+			"km": "km",
+			"price": "prix (€)",
+			"estimate": "estimé (€)",
+			"gap": "écart (€)"
+		},
+		"plainChartLabel_one": "Prix en fonction du kilométrage : {{count}} voiture et droite de régression",
+		"plainChartLabel_other": "Prix en fonction du kilométrage : {{count}} voitures et droite de régression",
+		"wallAxesLabel": "Graphe du prix ({{priceMin}} à {{priceMax}} €) en fonction du kilométrage ({{kmMin}} à {{kmMax}} km)",
+		"plainPrediction": "{{km}} km → {{price}} €"
+	},
+	"readout": {
+		"cost": "Coût J(θ) · log-log",
+		"empty": "—",
+		"iterations_one": "{{iterations}} itération",
+		"iterations_other": "{{iterations}} itérations",
+		"chartLabel_one": "Évolution du coût sur {{count}} itération",
+		"chartLabel_other": "Évolution du coût sur {{count}} itérations",
+		"precision": "Précision",
+		"modelParameters": "Paramètres du modèle",
+		"metric": {
+			"theta0": "θ0",
+			"theta1": "θ1",
+			"r2": "R²",
+			"rmse": "RMSE",
+			"mae": "MAE"
+		},
+		"progress": {
+			"iteration": "ITÉRATION",
+			"points": "POINTS"
+		}
 	}
 }

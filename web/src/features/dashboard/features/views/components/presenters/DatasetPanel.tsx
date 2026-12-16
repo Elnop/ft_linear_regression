@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { DatasetTableRow } from '@/features/dashboard/features/views/components/presenters/DatasetTableRow.tsx';
 import '@/features/dashboard/features/views/styles/dataset-panel.css';
 import type { DatasetRow } from '@/features/dashboard/features/views/types/DatasetPanelTypes.ts';
@@ -7,17 +8,18 @@ type DatasetPanelProps = {
 };
 
 export function DatasetPanel({ rows }: DatasetPanelProps) {
+	const { t } = useTranslation('dashboard');
 	return (
-		<section className="dataset" aria-label="Dataset" tabIndex={0}>
-			<p className="label dataset-caption">data.csv · {rows.length} voitures</p>
+		<section className="dataset" aria-label={t('views.datasetLabel')} tabIndex={0}>
+			<p className="label dataset-caption">{t('views.datasetCaption', { count: rows.length })}</p>
 			<table>
 				<thead>
 					<tr>
 						<th scope="col">#</th>
-						<th scope="col">km</th>
-						<th scope="col">prix (€)</th>
-						<th scope="col">estimé (€)</th>
-						<th scope="col">écart (€)</th>
+						<th scope="col">{t('views.column.km')}</th>
+						<th scope="col">{t('views.column.price')}</th>
+						<th scope="col">{t('views.column.estimate')}</th>
+						<th scope="col">{t('views.column.gap')}</th>
 					</tr>
 				</thead>
 				<tbody>

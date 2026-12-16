@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { CostCurve } from '@/features/dashboard/features/regression-readout/components/presenters/CostCurve.tsx';
 import { COST_CHART } from '@/features/dashboard/features/regression-readout/CostChartConfig.ts';
 
@@ -8,11 +9,12 @@ type CostChartProps = {
 };
 
 export function CostChart({ points, color, iterations }: CostChartProps) {
+	const { t } = useTranslation('dashboard');
 	return (
 		<svg
 			viewBox={`0 0 ${COST_CHART.width} ${COST_CHART.height}`}
 			role="img"
-			aria-label={`Évolution du coût sur ${iterations} itérations`}
+			aria-label={t('readout.chartLabel', { count: iterations })}
 			className="cost-chart"
 		>
 			<line

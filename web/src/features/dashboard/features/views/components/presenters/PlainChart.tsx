@@ -1,6 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import { PlainAxes } from '@/features/dashboard/features/views/components/presenters/PlainAxes.tsx';
 import { PlainMarks } from '@/features/dashboard/features/views/components/presenters/PlainMarks.tsx';
-import { plainChartLabel } from '@/features/dashboard/features/views/lib/plainChartLabel.ts';
 import { axisLayout } from '@/features/dashboard/features/views/lib/axisLayout.ts';
 import { textSize } from '@/shared/features/type-scale/lib/typeScale.ts';
 import type { PlainChartData } from '@/features/dashboard/features/views/types/PlainChartTypes.ts';
@@ -16,6 +16,7 @@ type PlainChartProps = {
 };
 
 export function PlainChart({ chart, scale, rectangle, data }: PlainChartProps) {
+	const { t } = useTranslation('dashboard');
 	const fontSize = textSize('xs', scale.width, scale.rem);
 	const layout = axisLayout(chart, fontSize, 0.625 * scale.rem);
 	return (
@@ -24,7 +25,7 @@ export function PlainChart({ chart, scale, rectangle, data }: PlainChartProps) {
 			height={rectangle.height}
 			viewBox={`${rectangle.x} ${rectangle.y} ${rectangle.width} ${rectangle.height}`}
 			role="img"
-			aria-label={plainChartLabel(data.samples.length)}
+			aria-label={t('views.plainChartLabel', { count: data.samples.length })}
 			fontSize={fontSize}
 		>
 			<PlainAxes area={chart.area} layout={layout} rem={scale.rem} />

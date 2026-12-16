@@ -8,7 +8,7 @@ test('aria-pressed follows the view prop', async () => {
 		<ViewToggles view="chart" onToggle={vi.fn<(view: View) => void>()} />,
 	);
 	await expect
-		.element(screen.getByRole('button', { name: /GRAPHE/u }))
+		.element(screen.getByRole('button', { name: /CHART/u }))
 		.toHaveAttribute('aria-pressed', 'true');
 	await expect
 		.element(screen.getByRole('button', { name: /DATA/u }))

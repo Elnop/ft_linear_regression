@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { CostFooter } from '@/features/dashboard/features/regression-readout/components/presenters/CostFooter.tsx';
 import { CostChart } from '@/features/dashboard/features/regression-readout/components/presenters/CostChart.tsx';
 import { costSparkline } from '@/features/dashboard/features/regression-readout/costSparkline.ts';
 import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
@@ -11,6 +13,7 @@ type CostPanelProps = {
 };
 
 export function CostPanel({ history, diverged }: CostPanelProps) {
+	const { t } = useTranslation('dashboard');
 	const last = history[history.length - 1];
 	const color = diverged ? 'var(--danger)' : 'var(--cyan)';
 	const lastIteration = last?.iteration ?? 0;
@@ -18,16 +21,13 @@ export function CostPanel({ history, diverged }: CostPanelProps) {
 		<figure className="dashboard-panel glass dashboard-hit">
 			<div className="tape cost-tape" aria-hidden="true" />
 			<figcaption className="cost-header">
-				<span className="label">Coût J(θ) · log-log</span>
+				<span className="label">{t('readout.cost')}</span>
 				<span className="cost-value" style={{ color }}>
-					{last ? formatNumber(last.cost) : '—'}
+					{last ? formatNumber(last.cost) : t('readout.empty')}
 				</span>
 			</figcaption>
 			<CostChart points={costSparkline(history)} color={color} iterations={lastIteration} />
-			<div className="cost-footer">
-				<span>0</span>
-				<span>{formatNumber(lastIteration)} itérations</span>
-			</div>
+			<CostFooter iteration={lastIteration} />
 		</figure>
 	);
 }

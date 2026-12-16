@@ -21,5 +21,49 @@
 		"errorInvalid": "invalid mileage: a positive number, with no sign or exponent",
 		"errorOutOfRange": "price out of the displayable range for this mileage",
 		"stickerCaption": "MY PRICE IS"
+	},
+	"views": {
+		"chart": "CHART",
+		"chartTitle": "Show the chart in its readable version",
+		"dataset": "DATA",
+		"datasetTitle": "Show the dataset",
+		"axisKm": "mileage (km)",
+		"axisPrice": "price (€)",
+		"wallAxisKm": "mileage (km) →",
+		"wallAxisPrice": "↑ price (€)",
+		"datasetLabel": "Dataset",
+		"datasetCaption_one": "data.csv · {{count}} car",
+		"datasetCaption_other": "data.csv · {{count}} cars",
+		"column": {
+			"km": "km",
+			"price": "price (€)",
+			"estimate": "estimated (€)",
+			"gap": "gap (€)"
+		},
+		"plainChartLabel_one": "Price by mileage: {{count}} car and regression line",
+		"plainChartLabel_other": "Price by mileage: {{count}} cars and regression line",
+		"wallAxesLabel": "Chart of the price ({{priceMin}} to {{priceMax}} €) by mileage ({{kmMin}} to {{kmMax}} km)",
+		"plainPrediction": "{{km}} km → {{price}} €"
+	},
+	"readout": {
+		"cost": "Cost J(θ) · log-log",
+		"empty": "—",
+		"iterations_one": "{{iterations}} iteration",
+		"iterations_other": "{{iterations}} iterations",
+		"chartLabel_one": "Cost over {{count}} iteration",
+		"chartLabel_other": "Cost over {{count}} iterations",
+		"precision": "Precision",
+		"modelParameters": "Model parameters",
+		"metric": {
+			"theta0": "θ0",
+			"theta1": "θ1",
+			"r2": "R²",
+			"rmse": "RMSE",
+			"mae": "MAE"
+		},
+		"progress": {
+			"iteration": "ITERATION",
+			"points": "POINTS"
+		}
 	}
 }
