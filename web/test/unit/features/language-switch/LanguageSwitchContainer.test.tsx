@@ -16,6 +16,8 @@ describe('LanguageSwitchContainer', () => {
 		await french.click();
 		await expect.element(french).toHaveAttribute('aria-pressed', 'true');
 		await expect.element(english).toHaveAttribute('aria-pressed', 'false');
-		await expect.element(screen.getByRole('group', { name: 'Langue' })).toBeVisible();
+		const group = screen.getByRole('group', { name: 'Langue' });
+		await expect.element(group).toBeVisible();
+		expect(group.element().classList.contains('dashboard-hit')).toBe(false);
 	});
 });

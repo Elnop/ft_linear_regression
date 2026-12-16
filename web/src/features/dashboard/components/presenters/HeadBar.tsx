@@ -11,7 +11,7 @@ export function HeadBar({ chips, toggles, languageSwitch }: HeadBarProps) {
 		<div className="dashboard-head">
 			{chips}
 			<div className="dashboard-head-actions">
-				{languageSwitch}
+				<div className="dashboard-head-language dashboard-hit">{languageSwitch}</div>
 				{toggles}
 				<button
 					type="button"

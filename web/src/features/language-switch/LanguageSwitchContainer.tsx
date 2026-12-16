@@ -11,7 +11,7 @@ export function LanguageSwitchContainer() {
 	}
 
 	return (
-		<div className="language-switch dashboard-hit" role="group" aria-label={t('language')}>
+		<div className="language-switch" role="group" aria-label={t('language')}>
 			{LANGUAGES.map((language) => (
 				<button
 					key={language}

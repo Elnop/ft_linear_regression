@@ -34,9 +34,12 @@
 	width: var(--space-12);
 	height: var(--space-12);
 }
-.dashboard-head-actions > .language-switch,
+.dashboard-head-actions > .dashboard-head-language,
 .dashboard-head-actions > .documentation-jump {
 	grid-column: 1 / -1;
+}
+.dashboard-head-language {
+	display: grid;
 }
 .dashboard-head-slot {
 	position: absolute;
