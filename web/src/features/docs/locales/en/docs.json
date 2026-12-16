@@ -20,19 +20,9 @@
 		"regression": "Linear regression",
 		"descent": "Gradient descent",
 		"project": "The project",
+		"codeProject": "Using the project",
 		"codeModel": "The model",
 		"codeTraining": "Training"
-	},
-	"cli": {
-		"title": "The CLI",
-		"intro": "Mandatory part, Node ≥ 22.18, no build and no runtime dependency."
-	},
-	"project": {
-		"title": "The project",
-		"tree": "core/  pure computation, shared\ncli/   train, predict, precision\nweb/   this page (React, WebGL)\ndocs/  detailed documentation",
-		"coreNoNode": "<code>core/</code> uses no Node API and no dependency: it runs as is in Node and in the browser.",
-		"noImage": "Nothing here is an image: the title, the points and every line are sprayed live by a paint engine (paint thickness per pixel, drips simulated on the roughness of the wall).",
-		"github": "Source code on GitHub ↗"
 	},
 	"sources": {
 		"title": "Sources",
@@ -190,6 +180,18 @@
 		}
 	},
 	"code": {
+		"project": {
+			"title": "Project layout",
+			"tree": "core/  pure computation, shared\ncli/   train, predict, precision\nweb/   this page (React, WebGL)\ndocs/  detailed documentation",
+			"coreNoNode": "<code>core/</code> uses no Node API and no dependency: it runs as is in Node and in the browser.",
+			"noImage": "Nothing here is an image: the title, the points and every line are sprayed live by a paint engine (paint thickness per pixel, drips simulated on the roughness of the wall).",
+			"github": "Source code on GitHub ↗"
+		},
+		"cli": {
+			"title": "The CLI",
+			"intro": "Mandatory part, Node ≥ 22.18, no build and no runtime dependency.",
+			"computed": "The transcript beside it is not written by hand: it is computed with <code>core/</code> on the dataset, so it matches what <code>npm run train</code>, <code>predict</code> and <code>precision</code> really print."
+		},
 		"parse": {
 			"title": "Reading the dataset",
 			"p1": "Takes the CSV text, not a path: <code>core/</code> uses no Node API. The CLI reads the file, the web app imports it at build time.",

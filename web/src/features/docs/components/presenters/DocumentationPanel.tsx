@@ -6,7 +6,7 @@ type DocumentationPanelProps = {
 	tab: TabId;
 	steps: DocStep[];
 	sections: TableOfContentsSection[];
-	footer: ReactNode;
+	footer?: ReactNode;
 };
 
 export function DocumentationPanel({ tab, steps, sections, footer }: DocumentationPanelProps) {

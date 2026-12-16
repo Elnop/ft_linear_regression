@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { DocumentationHeader } from '@/features/docs/components/presenters/DocumentationHeader.tsx';
 import { DocumentationTabs } from '@/features/docs/components/presenters/DocumentationTabs.tsx';
-import { ProjectCards } from '@/features/docs/components/presenters/ProjectCards.tsx';
 import { SourcesCard } from '@/features/docs/components/presenters/SourcesCard.tsx';
 import { DocumentationPanel } from '@/features/docs/components/presenters/DocumentationPanel.tsx';
 import { CODE } from '@/features/docs/CodeContent.tsx';
@@ -16,7 +15,7 @@ const FIGURES = figures();
 
 const PANELS = {
 	theory: { steps: THEORY, sections: groupSections(THEORY), footer: <SourcesCard /> },
-	code: { steps: CODE, sections: groupSections(CODE), footer: <ProjectCards /> },
+	code: { steps: CODE, sections: groupSections(CODE) },
 };
 
 type DocumentationPageProps = {
