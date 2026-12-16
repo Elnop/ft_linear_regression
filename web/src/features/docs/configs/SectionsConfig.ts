@@ -4,6 +4,7 @@ export const SECTIONS = [
 	'regression',
 	'descent',
 	'project',
+	'codeProject',
 	'codeModel',
 	'codeTraining',
 ] as const;

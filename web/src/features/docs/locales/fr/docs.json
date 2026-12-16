@@ -20,19 +20,9 @@
 		"regression": "Régression linéaire",
 		"descent": "Descente de gradient",
 		"project": "Le projet",
+		"codeProject": "Utiliser le projet",
 		"codeModel": "Le modèle",
 		"codeTraining": "L'entraînement"
-	},
-	"cli": {
-		"title": "La CLI",
-		"intro": "Partie obligatoire, Node ≥ 22.18, sans build ni dépendance à l'exécution."
-	},
-	"project": {
-		"title": "Le projet",
-		"tree": "core/  calcul pur, partagé\ncli/   train, predict, precision\nweb/   cette page (React, WebGL)\ndocs/  documentation détaillée",
-		"coreNoNode": "<code>core/</code> n'utilise aucune API Node et aucune dépendance : il tourne tel quel sous Node et dans le navigateur.",
-		"noImage": "Ici, rien n'est une image : le titre, les points et chaque droite sont pulvérisés en direct par un moteur de peinture (épaisseur de peinture par pixel, coulures simulées sur la rugosité du mur).",
-		"github": "Code source sur GitHub ↗"
 	},
 	"sources": {
 		"title": "Sources",
@@ -190,6 +180,18 @@
 		}
 	},
 	"code": {
+		"project": {
+			"title": "Organisation du projet",
+			"tree": "core/  calcul pur, partagé\ncli/   train, predict, precision\nweb/   cette page (React, WebGL)\ndocs/  documentation détaillée",
+			"coreNoNode": "<code>core/</code> n'utilise aucune API Node et aucune dépendance : il tourne tel quel sous Node et dans le navigateur.",
+			"noImage": "Ici, rien n'est une image : le titre, les points et chaque droite sont pulvérisés en direct par un moteur de peinture (épaisseur de peinture par pixel, coulures simulées sur la rugosité du mur).",
+			"github": "Code source sur GitHub ↗"
+		},
+		"cli": {
+			"title": "La CLI",
+			"intro": "Partie obligatoire, Node ≥ 22.18, sans build ni dépendance à l'exécution.",
+			"computed": "La transcription ci-contre n'est pas écrite à la main : elle est calculée avec <code>core/</code> sur le dataset, comme ce qu'affichent vraiment <code>npm run train</code>, <code>predict</code> et <code>precision</code>."
+		},
 		"parse": {
 			"title": "Lire le dataset",
 			"p1": "Reçoit le texte du CSV, pas un chemin : <code>core/</code> n'utilise aucune API Node. La CLI lit le fichier, le web l'importe au build.",

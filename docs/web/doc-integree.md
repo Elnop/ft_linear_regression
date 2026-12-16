@@ -3,7 +3,7 @@
 Sous le premier écran (bouton *DOC* ou défilement), une feuille de verre presque pleine largeur présente la documentation en deux onglets. Le mur peint reste fixe en arrière-plan.
 
 - Théorie : ce qu'est le machine learning et l'apprentissage supervisé (régression ou classification), les notions mathématiques utiles (notations θ, α, Σ…, fonction affine, symbole Σ, dérivée, dérivées partielles et gradient, fonctions composées), les 4 étapes de l'apprentissage supervisé (dataset, modèle, fonction coût, minimisation), puis la descente de gradient (intuition, formule, learning rate, calcul des dérivées), et enfin ce qui est propre au projet (normalisation, vérification).
-- Code : les fonctions de `core/` dans le même ordre (`parseDataset`, `estimatePrice`, `cost` / `r2`, `gradientStep`, `normalizeSamples` / `denormalizeThetas`, `trainSteps`), puis la CLI et l'organisation du projet.
+- Code : d'abord comment utiliser le projet (section « Utiliser le projet » : l'organisation en `core/`, `cli/`, `web/`, puis la CLI avec sa transcription), ensuite les fonctions de `core/` dans l'ordre de l'apprentissage (`parseDataset`, `estimatePrice`, `cost` / `r2`, `gradientStep`, `normalizeSamples` / `denormalizeThetas`, `trainSteps`).
 
 Chaque onglet commence par un sommaire. Un lien du sommaire fait défiler jusqu'à l'étape, y place le focus et met à jour l'adresse (`#documentation-theory-4`), voir [accessibilite.md](accessibilite.md). Ouvrir une adresse qui contient une ancre d'étape ouvre le bon onglet et y fait défiler la page (`tabFromHash`). Changer d'onglet remet l'ancre sur `#documentation`, pour qu'elle ne désigne pas une étape qui n'est plus affichée.
 
@@ -33,7 +33,7 @@ Aucun chiffre lié au dataset ou à l'entraînement n'est écrit à la main. `do
 - R², RMSE, MAE et le prix prédit à 100 000 km ;
 - l'itération à laquelle l'entraînement diverge avec α = 3.
 
-Les pages de théorie, la page de code, l'en-tête et la transcription de la CLI lisent ces valeurs. La transcription est donc identique à ce qu'affiche vraiment `npm run train`, `predict` et `precision`. `scientificParts` découpe les grands nombres en mantisse et exposant (`1,3 × 10¹⁰` en français, `1.3 × 10¹⁰` en anglais), que le message assemble.
+Les pages de théorie, la page de code, l'en-tête et la transcription de la CLI (une étape de l'onglet Code) lisent ces valeurs. La transcription est donc identique à ce qu'affiche vraiment `npm run train`, `predict` et `precision`. `scientificParts` découpe les grands nombres en mantisse et exposant (`1,3 × 10¹⁰` en français, `1.3 × 10¹⁰` en anglais), que le message assemble.
 
 Si `data.csv` ou les réglages par défaut changent, la doc suit d'elle-même. `web/test/unit/features/docs/lib/docFigures.test.ts` fige les valeurs actuelles et vérifie que la descente retombe sur la solution des moindres carrés.
 

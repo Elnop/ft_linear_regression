@@ -8,7 +8,7 @@ type StepsPanelProps = {
 	steps: DocStep[];
 	sections: TableOfContentsSection[];
 	prefix: string;
-	footer: ReactNode;
+	footer?: ReactNode;
 };
 
 export function StepsPanel({ steps, sections, prefix, footer }: StepsPanelProps) {
