@@ -49,6 +49,7 @@
 		"@brutalway/check-secrets": "0.2.0",
 		"@brutalway/check-tree": "0.21.0",
 		"@brutalway/dependency-cruiser-config": "0.18.4",
+		"@brutalway/oxlint-config-i18next": "0.4.3",
 		"@brutalway/oxlint-config-react-vite": "0.7.7",
 		"@brutalway/oxlint-config-testing": "0.3.2",
 		"@brutalway/oxlint-config-typescript": "0.16.0",

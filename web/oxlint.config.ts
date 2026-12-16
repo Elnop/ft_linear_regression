@@ -1,10 +1,11 @@
+import { i18nextConfig } from '@brutalway/oxlint-config-i18next';
 import { reactViteConfig } from '@brutalway/oxlint-config-react-vite';
 import { testingConfig } from '@brutalway/oxlint-config-testing';
 import { typescriptConfig } from '@brutalway/oxlint-config-typescript';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-	extends: [typescriptConfig(), reactViteConfig, testingConfig],
+	extends: [typescriptConfig(), reactViteConfig, testingConfig, i18nextConfig],
 	ignorePatterns: ['dist'],
 	overrides: [{ files: ['*.config.ts'], rules: { 'no-restricted-imports': 'off' } }],
 	rules: {
