@@ -11,7 +11,9 @@ L'id de la section (`documentation`) est défini une seule fois, dans `web/src/s
 
 ## Le code affiché est le vrai code
 
-Le code n'est pas recopié : les fichiers de `core/` sont importés en texte (`?raw`) au build, et `pick` (`web/src/features/docs/lib/pick.ts`) en extrait chaque fonction. `tokenize` (`web/src/features/docs/lib/tokenize.ts`) le découpe ensuite pour la coloration. La documentation montre donc toujours le code qui tourne.
+Le code n'est pas recopié : les fichiers de `core/` sont importés avec le suffixe `?annotated` (`@core/trainSteps.ts?annotated`) au build. Le plugin Vite `web/plugins/annotatedCode.ts` renvoie le fichier entier, ligne par ligne, en morceaux `{ text, color?, hover? }`. Shiki (thème CSS variables) donne la couleur, un nom de variable CSS que `web/src/features/docs/styles/code.css` rattache aux tokens de `globals.css`. Le `hover` est la réponse du serveur de langage de TypeScript 7 (`tsc --lsp --stdio`, lancé depuis la racine, un seul process par build) pour chaque identifiant : la définition d'un type défini ailleurs, comme dans VS Code. `pick` (`web/src/features/docs/lib/pick.ts`) extrait ensuite chaque fonction de ces lignes. La documentation montre donc toujours le code qui tourne, et rien de Shiki ni du serveur n'arrive dans le navigateur.
+
+Un identifiant qui a une définition est focalisable. Au survol ou au focus, `CodeContainer` affiche une bulle (`role="tooltip"`, hors du `<pre>` qui défile, en `position: fixed`) liée au morceau par `aria-describedby` ; Échap ou un défilement la ferme.
 
 Si une fonction de `core/` est renommée, `pick` lève une erreur au chargement. Le test `web/test/unit/features/docs/lib/pick.test.ts` le détecte avant : il vérifie que chaque fonction citée par la doc est trouvée en entier.
 
@@ -41,7 +43,7 @@ Si `data.csv` ou les réglages par défaut changent, la doc suit d'elle-même. `
 
 | Fichier | Rôle |
 |---|---|
-| `web/src/features/docs/components/DocumentationPage.tsx` | assemble l'en-tête, les onglets et le panneau actif |
+| `web/src/features/docs/components/orchestrators/DocumentationPage.tsx` | assemble l'en-tête, les onglets et le panneau actif |
 | `web/src/features/docs/TheoryContent.ts` | textes de la documentation, un `XContent` par sujet, à la racine de la feature |
 | `web/src/features/docs/configs/TabsConfig.ts` | les deux onglets, dont le libellé est la clé `tabs.<id>` |
 | `web/src/features/docs/configs/SectionsConfig.ts` | les sections, dont le titre est la clé `sections.<id>`, écrit une seule fois par section |

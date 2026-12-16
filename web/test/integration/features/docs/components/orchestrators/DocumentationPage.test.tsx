@@ -1,7 +1,7 @@
 import { getI18n } from 'react-i18next';
 import { afterEach, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { DocumentationPage } from '@/features/docs/components/DocumentationPage.tsx';
+import { DocumentationPage } from '@/features/docs/components/orchestrators/DocumentationPage.tsx';
 
 afterEach(async () => {
 	await getI18n().changeLanguage('en');

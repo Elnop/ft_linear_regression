@@ -6,6 +6,7 @@
 			"@/*": ["./src/*"],
 			"@core/*": ["../core/*"],
 			"@dataset": ["../data.csv"],
+			"@plugins/*": ["./plugins/*"],
 			"@test-e2e/*": ["./test/e2e/*"],
 			"@test-support/*": ["./test/support/*"]
 		}
@@ -13,6 +14,7 @@
 	"include": [
 		"src",
 		"test",
+		"plugins",
 		"../core",
 		"node_modules/.cache/i18next",
 		"vite.config.ts",

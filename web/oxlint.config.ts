@@ -7,7 +7,9 @@ import { defineConfig } from 'oxlint';
 export default defineConfig({
 	extends: [typescriptConfig(), reactViteConfig, testingConfig, i18nextConfig],
 	ignorePatterns: ['dist'],
-	overrides: [{ files: ['*.config.ts'], rules: { 'no-restricted-imports': 'off' } }],
+	overrides: [
+		{ files: ['*.config.ts', 'plugins/**/*.ts'], rules: { 'no-restricted-imports': 'off' } },
+	],
 	rules: {
 		'no-restricted-imports': [
 			'error',

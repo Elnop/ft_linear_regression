@@ -1,0 +1,9 @@
+export const IDENTIFIER = /[A-Za-z_$][\w$]*/gu;
+export const CSS_VARIABLE = /^var\((--[\w-]+)\)$/u;
+export const FOREGROUND_VARIABLE = '--shiki-foreground';
+export const ALIAS_PREFIX = '(alias) ';
+export const ANNOTATED_SUFFIX = '?annotated';
+export const THEME_NAME = 'css-variables';
+export const LANGUAGE = 'typescript';
+export const HEADER_END = '\r\n\r\n';
+export const LENGTH_HEADER = /Content-Length: (\d+)/iu;
