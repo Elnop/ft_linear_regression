@@ -180,6 +180,8 @@
 		}
 	},
 	"code": {
+		"definition": "Définition",
+		"groupLabel": "Code, flèches pour parcourir les définitions",
 		"project": {
 			"title": "Organisation du projet",
 			"tree": "core/  calcul pur, partagé\ncli/   train, predict, precision\nweb/   cette page (React, WebGL)\ndocs/  documentation détaillée",

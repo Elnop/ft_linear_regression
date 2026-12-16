@@ -1,19 +1,21 @@
-import { useCallback, useState } from 'react';
 import type { CodeTooltip } from '@/features/docs/DocsTypes.ts';
 import { useDismissOnEscape } from '@/features/docs/hooks/useDismissOnEscape.ts';
-import { tooltipPlacement } from '@/features/docs/lib/tooltipPlacement.ts';
+import { useShownTooltip } from '@/features/docs/hooks/useShownTooltip.ts';
+import { useTooltipPlacement } from '@/features/docs/hooks/useTooltipPlacement.ts';
 
 export function useCodeTooltip() {
-	const [tooltip, setTooltip] = useState<CodeTooltip | null>(null);
+	const state = useShownTooltip();
+	const { bubbleRef, placement } = useTooltipPlacement(state.shown?.target ?? null);
+	useDismissOnEscape(state.shown !== null, state.hide);
 
-	const hide = useCallback(() => setTooltip(null), []);
-
-	const show = useCallback((target: HTMLElement, key: string, text: string) => {
-		const placement = tooltipPlacement(target.getBoundingClientRect(), window.innerWidth);
-		setTooltip({ key, text, ...placement });
-	}, []);
-
-	useDismissOnEscape(tooltip !== null, hide);
-
-	return { tooltip, show, hide };
+	const tooltip: CodeTooltip | null = state.shown && {
+		key: state.shown.key,
+		text: state.shown.text,
+		style: {
+			top: placement?.top ?? 0,
+			left: placement?.left ?? 0,
+			visibility: placement ? 'visible' : 'hidden',
+		},
+	};
+	return { tooltip, bubbleRef, controls: state };
 }

@@ -34,6 +34,7 @@
 .code-tooltip {
 	position: fixed;
 	z-index: 10;
+	width: max-content;
 	max-width: min(32rem, calc(100vw - 2rem));
 	padding: var(--space-8) var(--space-12);
 	border-radius: var(--space-8);
@@ -42,7 +43,6 @@
 	font: var(--text-sm)/1.5 var(--monospace);
 	color: var(--ink);
 	white-space: pre-wrap;
-	pointer-events: none;
 }
 .documentation-math {
 	color: var(--cyan);

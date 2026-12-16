@@ -16,3 +16,9 @@ export function codeRows(lines: AnnotatedLine[]): CodeRow[] {
 		return { key: String(row), cells };
 	});
 }
+
+export function focusableKeys(rows: CodeRow[]): string[] {
+	return rows
+		.flatMap((row) => row.cells.filter((cell) => cell.hover !== undefined))
+		.map((cell) => cell.key);
+}

@@ -1,38 +1,39 @@
-import { CodeCellView } from '@/features/docs/components/presenters/CodeCellView.tsx';
+import type { RefObject } from 'react';
+import { CodeRowView } from '@/features/docs/components/presenters/CodeRowView.tsx';
 import { CodeTooltipBubble } from '@/features/docs/components/presenters/CodeTooltipBubble.tsx';
-import type { CodeRow, CodeTooltip } from '@/features/docs/DocsTypes.ts';
+import type { CodeBubble, CodeHandlers, CodeRow } from '@/features/docs/DocsTypes.ts';
 import '@/features/docs/styles/code.css';
 
 type CodeProps = {
 	rows: CodeRow[];
-	tooltip: CodeTooltip | null;
-	tooltipId: string;
-	onShow: (target: HTMLElement, key: string, text: string) => void;
-	onHide: () => void;
+	label: string;
+	stopKey: string | undefined;
+	groupRef: RefObject<HTMLPreElement | null>;
+	handlers: CodeHandlers;
+	bubble: CodeBubble;
 };
 
-export function Code({ rows, tooltip, tooltipId, onShow, onHide }: CodeProps) {
+export function Code({ rows, label, stopKey, groupRef, handlers, bubble }: CodeProps) {
 	return (
 		<>
-			<pre className="documentation-code" tabIndex={0}>
+			<pre ref={groupRef} className="documentation-code" role="group" aria-label={label}>
 				<code>
 					{rows.map((row, index) => (
-						<span key={row.key}>
-							{row.cells.map((cell) => (
-								<CodeCellView
-									key={cell.key}
-									cell={cell}
-									described={tooltip?.key === cell.key ? tooltipId : undefined}
-									onShow={onShow}
-									onHide={onHide}
-								/>
-							))}
-							{index < rows.length - 1 ? '\n' : null}
-						</span>
+						<CodeRowView
+							key={row.key}
+							row={row}
+							activeKey={bubble.tooltip?.key}
+							tooltipId={bubble.id}
+							stopKey={stopKey}
+							handlers={handlers}
+							isLast={index === rows.length - 1}
+						/>
 					))}
 				</code>
 			</pre>
-			{tooltip ? <CodeTooltipBubble tooltip={tooltip} tooltipId={tooltipId} /> : null}
+			{bubble.tooltip ? (
+				<CodeTooltipBubble bubble={bubble} onKeep={handlers.onKeep} onLeave={handlers.onLeave} />
+			) : null}
 		</>
 	);
 }

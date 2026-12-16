@@ -7,10 +7,6 @@ export function useDismissOnEscape(active: boolean, dismiss: () => void) {
 			if (event.key === 'Escape') dismiss();
 		}
 		document.addEventListener('keydown', onKeyDown);
-		document.addEventListener('scroll', dismiss, true);
-		return () => {
-			document.removeEventListener('keydown', onKeyDown);
-			document.removeEventListener('scroll', dismiss, true);
-		};
+		return () => document.removeEventListener('keydown', onKeyDown);
 	}, [active, dismiss]);
 }

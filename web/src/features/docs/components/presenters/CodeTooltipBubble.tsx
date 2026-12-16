@@ -1,16 +1,27 @@
-import type { CodeTooltip } from '@/features/docs/DocsTypes.ts';
+import { createPortal } from 'react-dom';
+import type { CodeBubble } from '@/features/docs/DocsTypes.ts';
 
-type CodeTooltipBubbleProps = { tooltip: CodeTooltip; tooltipId: string };
+type CodeTooltipBubbleProps = {
+	bubble: CodeBubble;
+	onKeep: () => void;
+	onLeave: () => void;
+};
 
-export function CodeTooltipBubble({ tooltip, tooltipId }: CodeTooltipBubbleProps) {
-	return (
-		<div
-			id={tooltipId}
-			role="tooltip"
-			className="code-tooltip"
-			style={{ top: tooltip.top, left: tooltip.left }}
-		>
-			{tooltip.text}
-		</div>
+export function CodeTooltipBubble({ bubble, onKeep, onLeave }: CodeTooltipBubbleProps) {
+	return createPortal(
+		<aside aria-label={bubble.label}>
+			<div
+				ref={bubble.ref}
+				id={bubble.id}
+				role="tooltip"
+				className="code-tooltip"
+				style={bubble.tooltip?.style}
+				onMouseEnter={onKeep}
+				onMouseLeave={onLeave}
+			>
+				{bubble.tooltip?.text}
+			</div>
+		</aside>,
+		document.body,
 	);
 }
