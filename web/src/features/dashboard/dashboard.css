@@ -18,14 +18,14 @@
 }
 .dashboard-head-actions {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, 6.5rem);
 	gap: var(--space-6);
 }
 .dashboard-head-actions > button {
 	justify-content: center;
 	height: auto;
 	min-height: 0;
-	padding: 0 var(--space-10);
+	padding: var(--space-6) var(--space-12);
 	border-radius: var(--space-10);
 	font-size: var(--text-xs);
 	gap: var(--space-6);
@@ -49,7 +49,7 @@
 }
 .dashboard-aside {
 	position: absolute;
-	top: calc(var(--dashboard-top) + 5.75rem);
+	top: calc(var(--dashboard-top) + 7.25rem);
 	right: var(--dashboard-padding);
 	width: var(--aside-width);
 	display: flex;
@@ -107,12 +107,11 @@
 		flex-wrap: wrap;
 	}
 	.dashboard-root .dashboard-head-actions {
-		display: flex;
-		flex-wrap: wrap;
+		flex: 1 1 100%;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-10);
 	}
 	.dashboard-root .dashboard-head-actions > button {
-		flex: 1 1 auto;
 		min-height: var(--space-48);
 		padding: 0 var(--space-12);
 		border-radius: var(--space-12);

@@ -1,14 +1,14 @@
 .language-switch {
-	display: flex;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--space-6);
 }
 .language-switch > button {
-	flex: 1 1 auto;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	min-height: 0;
-	padding: 0 var(--space-10);
+	padding: var(--space-6) var(--space-12);
 	border: 1px solid var(--glass-line);
 	border-radius: var(--space-10);
 	background: var(--glass);
@@ -22,6 +22,9 @@
 	color: var(--on-accent);
 }
 @media (max-width: 63.99em) {
+	.language-switch {
+		gap: var(--space-10);
+	}
 	.language-switch > button {
 		min-height: var(--space-48);
 		padding: 0 var(--space-12);

@@ -194,3 +194,40 @@ test.describe('switching during the animation', () => {
 		},
 	);
 });
+
+async function headButtonRectangles(page: Page) {
+	return page.locator('.dashboard-head-actions button').evaluateAll((buttons) =>
+		buttons.map((button) => {
+			const { x, y, width, height } = button.getBoundingClientRect();
+			return { x, y, width, height };
+		}),
+	);
+}
+
+for (const viewport of [
+	{ name: 'desktop', width: 1400, height: 900 },
+	{ name: 'mobile', width: 390, height: 844 },
+]) {
+	test.describe(`the head buttons on ${viewport.name}`, () => {
+		test.use({
+			locale: 'en-US',
+			viewport: { width: viewport.width, height: viewport.height },
+			reducedMotion: 'reduce',
+		});
+
+		test('stay in place and keep their size when the language changes', async ({ page }) => {
+			await openApp(page);
+			await settled(page);
+			await languageButton(page, 'EN').scrollIntoViewIfNeeded();
+			const before = await headButtonRectangles(page);
+
+			await languageButton(page, 'FR').click();
+			await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+			expect(await headButtonRectangles(page)).toEqual(before);
+
+			await languageButton(page, 'EN').click();
+			await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+			expect(await headButtonRectangles(page)).toEqual(before);
+		});
+	});
+}
