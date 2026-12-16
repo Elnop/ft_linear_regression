@@ -19,7 +19,7 @@ Si une fonction de `core/` est renommée, `pick` lève une erreur au chargement.
 
 Le contenu de la doc est en anglais et en français. Chaque `XContent` lit ses textes dans `web/src/features/docs/locales/<langue>/docs.json` : un message par paragraphe, avec `<Trans>` quand il contient du balisage (`<code>`, `<strong>`), et une `Formula` reçoit son message comme enfant. Les nombres passent par `values` et sont écrits `{{n, number}}` dans le message : c'est le formateur d'i18next qui choisit les séparateurs de la langue. Le signe moins d'une valeur absolue est écrit `−` dans le message.
 
-Changer de langue remplace les textes sans démonter le panneau : l'onglet actif et le défilement sont conservés (`useDocumentationTabs`). Les ancres d'étape ne dépendent pas de la langue, puisqu'elles viennent de `id`.
+Changer de langue remplace les textes sans démonter le panneau : l'onglet actif et le défilement sont conservés parce que le panneau n'est pas remonté au changement de langue. Les ancres d'étape ne dépendent pas de la langue : elles valent `stepId(prefix, index)` (`web/src/features/docs/lib/sections.ts`), le préfixe de l'onglet suivi de la position de l'étape. Le champ `id` d'une étape ne sert que de `key` React.
 
 Un test qui rend un contenu de doc est dans `web/test/integration/features/docs/`, comme `CodeContent.test.tsx` : brutal-check refuse un test unitaire qui importe un `XContent`.
 
@@ -45,5 +45,5 @@ Si `data.csv` ou les réglages par défaut changent, la doc suit d'elle-même. `
 | `web/src/features/docs/TheoryContent.ts` | textes de la documentation, un `XContent` par sujet, à la racine de la feature |
 | `web/src/features/docs/configs/TabsConfig.ts` | les deux onglets, dont le libellé est la clé `tabs.<id>` |
 | `web/src/features/docs/configs/SectionsConfig.ts` | les sections, dont le titre est la clé `sections.<id>`, écrit une seule fois par section |
-| `web/src/features/docs/hooks/useDocumentationTabs.ts` | onglet actif et navigation au clavier (`nextTab`), conservé au changement de langue |
+| `web/src/features/docs/hooks/useDocumentationTabs.ts` | onglet actif et navigation au clavier (`nextTab`) |
 | `web/src/features/docs/lib/sections.ts` | regroupe les étapes consécutives de même `sectionId` pour le sommaire |
