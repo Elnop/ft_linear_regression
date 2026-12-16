@@ -4,10 +4,10 @@ import hypothesisSource from '@core/estimatePrice.ts?raw';
 import metricsSource from '@core/metrics.ts?raw';
 import normalizeSource from '@core/normalize.ts?raw';
 import trainSource from '@core/trainSteps.ts?raw';
+import { Trans } from 'react-i18next';
 import { Code } from '@/features/docs/components/presenters/Code.tsx';
 import { pick } from '@/features/docs/lib/pick.ts';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { fixed } from '@/features/docs/lib/fixed.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 
 const FIGURES = figures();
@@ -17,17 +17,15 @@ export const CODE: DocStep[] = [
 		id: 'code-parse',
 		sectionId: 'codeModel',
 		label: 'core/parseDataset.ts',
-		title: 'Lire le dataset',
+		title: <Trans i18nKey="code.parse.title" ns="docs" />,
 		aside: <Code code={pick(csvSource, 'parseDataset')} />,
 		children: (
 			<>
 				<p>
-					Reçoit le texte du CSV, pas un chemin : <code>core/</code> n'utilise aucune API Node. La
-					CLI lit le fichier, le web l'importe au build.
+					<Trans i18nKey="code.parse.p1" ns="docs" components={{ code: <code /> }} />
 				</p>
 				<p>
-					Toute ligne invalide lève une erreur avec son numéro. La CLI l'affiche sur la sortie
-					d'erreur et quitte avec le code 1.
+					<Trans i18nKey="code.parse.p2" ns="docs" components={{ code: <code /> }} />
 				</p>
 			</>
 		),
@@ -36,16 +34,15 @@ export const CODE: DocStep[] = [
 		id: 'code-estimate',
 		sectionId: 'codeModel',
 		label: 'core/estimatePrice.ts',
-		title: 'Estimer un prix',
+		title: <Trans i18nKey="code.estimate.title" ns="docs" />,
 		aside: <Code code={pick(hypothesisSource, 'estimatePrice')} />,
 		children: (
 			<>
 				<p>
-					La droite <code>θ0 + θ1 × km</code>, telle que le sujet l'écrit.
+					<Trans i18nKey="code.estimate.p1" ns="docs" components={{ code: <code /> }} />
 				</p>
 				<p>
-					C'est la seule fonction qu'appelle <code>npm run predict</code>. Sur le mur, elle place
-					aussi le marqueur de prix.
+					<Trans i18nKey="code.estimate.p2" ns="docs" components={{ code: <code /> }} />
 				</p>
 			</>
 		),
@@ -54,7 +51,7 @@ export const CODE: DocStep[] = [
 		id: 'code-metrics',
 		sectionId: 'codeModel',
 		label: 'core/metrics.ts',
-		title: 'Coût et précision',
+		title: <Trans i18nKey="code.metrics.title" ns="docs" />,
 		aside: (
 			<Code
 				code={['sumOfSquaredErrors', 'cost', 'r2']
@@ -65,12 +62,10 @@ export const CODE: DocStep[] = [
 		children: (
 			<>
 				<p>
-					Le coût <code>J</code> est l'erreur quadratique moyenne divisée par 2 : c'est ce que la
-					descente minimise, et la courbe du panneau COÛT.
+					<Trans i18nKey="code.metrics.p1" ns="docs" components={{ code: <code /> }} />
 				</p>
 				<p>
-					Le R² mesure la part de la variance des prix expliquée par la droite :{' '}
-					{fixed(FIGURES.r2, 3)} sur ce dataset. RMSE et MAE donnent l'erreur typique en euros.
+					<Trans i18nKey="code.metrics.p2" ns="docs" values={{ r2: FIGURES.r2 }} />
 				</p>
 			</>
 		),
@@ -79,17 +74,23 @@ export const CODE: DocStep[] = [
 		id: 'code-step',
 		sectionId: 'codeTraining',
 		label: 'core/gradientStep.ts',
-		title: 'Une étape de descente',
+		title: <Trans i18nKey="code.step.title" ns="docs" />,
 		aside: <Code code={pick(gradientSource, 'gradientStep')} />,
 		children: (
 			<>
 				<p>
-					Les formules imposées par le sujet. Une seule boucle accumule les deux sommes d'erreurs,
-					puis <code>tmpθ0</code> et <code>tmpθ1</code> sont calculés.
+					<Trans
+						i18nKey="code.step.p1"
+						ns="docs"
+						components={{ code: <code />, strong: <strong /> }}
+					/>
 				</p>
 				<p>
-					<strong>Mise à jour simultanée</strong> : les deux sommes utilisent les mêmes θ, ceux
-					d'avant l'itération. La fonction renvoie un nouvel objet, l'ancien n'est jamais modifié.
+					<Trans
+						i18nKey="code.step.p2"
+						ns="docs"
+						components={{ code: <code />, strong: <strong /> }}
+					/>
 				</p>
 			</>
 		),
@@ -98,7 +99,7 @@ export const CODE: DocStep[] = [
 		id: 'code-normalize',
 		sectionId: 'codeTraining',
 		label: 'core/normalize.ts',
-		title: 'Normaliser le kilométrage',
+		title: <Trans i18nKey="code.normalize.title" ns="docs" />,
 		aside: (
 			<Code
 				code={['normalizeSamples', 'denormalizeThetas']
@@ -109,11 +110,10 @@ export const CODE: DocStep[] = [
 		children: (
 			<>
 				<p>
-					Min-max sur les km pour l'entraînement, puis conversion des θ appris vers le kilométrage
-					brut.
+					<Trans i18nKey="code.normalize.p1" ns="docs" />
 				</p>
 				<p>
-					Les θ sauvegardés s'utilisent donc tels quels dans <code>estimatePrice</code>.
+					<Trans i18nKey="code.normalize.p2" ns="docs" components={{ code: <code /> }} />
 				</p>
 			</>
 		),
@@ -122,19 +122,23 @@ export const CODE: DocStep[] = [
 		id: 'code-loop',
 		sectionId: 'codeTraining',
 		label: 'core/trainSteps.ts',
-		title: 'La boucle de descente',
+		title: <Trans i18nKey="code.loop.title" ns="docs" />,
 		aside: <Code code={pick(trainSource, 'trainSteps')} />,
 		children: (
 			<>
 				<p>
-					Un générateur : il produit l'état après chaque itération (θ sur km brut et coût).
-					L'itération 0 est l'état initial, <code>θ0 = θ1 = 0</code>. Il s'arrête dès qu'un θ ou le
-					coût devient infini : c'est la divergence.
+					<Trans
+						i18nKey="code.loop.p1"
+						ns="docs"
+						components={{ code: <code />, strong: <strong /> }}
+					/>
 				</p>
 				<p>
-					La CLI le parcourt jusqu'au bout et écrit <code>model.json</code>. La page reprend le{' '}
-					<strong>même générateur</strong> et peint un passage aux itérations 0, 1, 2, 4, 8… : la
-					droite finale est exactement celle de la CLI.
+					<Trans
+						i18nKey="code.loop.p2"
+						ns="docs"
+						components={{ code: <code />, strong: <strong /> }}
+					/>
 				</p>
 			</>
 		),

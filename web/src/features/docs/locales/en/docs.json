@@ -188,5 +188,37 @@
 				"p2": "The R² says the line explains 73% of the variance in prices. The rest depends on what the model ignores: age, brand, condition."
 			}
 		}
+	},
+	"code": {
+		"parse": {
+			"title": "Reading the dataset",
+			"p1": "Takes the CSV text, not a path: <code>core/</code> uses no Node API. The CLI reads the file, the web app imports it at build time.",
+			"p2": "Any invalid line throws an error with its line number. The CLI prints it on the error output and exits with code 1."
+		},
+		"estimate": {
+			"title": "Estimating a price",
+			"p1": "The line <code>θ0 + θ1 × km</code>, as the subject writes it.",
+			"p2": "It is the only function <code>npm run predict</code> calls. On the wall, it also places the price marker."
+		},
+		"metrics": {
+			"title": "Cost and accuracy",
+			"p1": "The cost <code>J</code> is the mean squared error divided by 2: it is what the descent minimizes, and the curve of the COST panel.",
+			"p2": "R² measures the share of the variance in prices explained by the line: {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} on this dataset. RMSE and MAE give the typical error in euros."
+		},
+		"step": {
+			"title": "One descent step",
+			"p1": "The formulas imposed by the subject. A single loop accumulates both sums of errors, then <code>tmpθ0</code> and <code>tmpθ1</code> are computed.",
+			"p2": "<strong>Simultaneous update</strong>: both sums use the same θ, the ones from before the iteration. The function returns a new object, the old one is never modified."
+		},
+		"normalize": {
+			"title": "Normalizing the mileage",
+			"p1": "Min-max on the km for training, then conversion of the learned θ back to raw mileage.",
+			"p2": "The saved θ can therefore be used as is in <code>estimatePrice</code>."
+		},
+		"loop": {
+			"title": "The descent loop",
+			"p1": "A generator: it yields the state after each iteration (θ on raw km and cost). Iteration 0 is the initial state, <code>θ0 = θ1 = 0</code>. It stops as soon as a θ or the cost becomes infinite: that is divergence.",
+			"p2": "The CLI runs it to the end and writes <code>model.json</code>. The page reuses the <strong>same generator</strong> and paints a frame at iterations 0, 1, 2, 4, 8…: the final line is exactly the CLI's."
+		}
 	}
 }
