@@ -11,12 +11,12 @@ async function renderedFormula(language: string) {
 
 test('the learning rate formula formats its numbers in english', async () => {
 	const formula = await renderedFormula('en');
-	expect(formula).toContain('α = 0.5  →  converges');
-	expect(formula).toContain('α = 3    →  diverges at iteration');
+	expect(formula).toContain('α = 0.05  →  converges');
+	expect(formula).toContain('α = 3     →  diverges at iteration');
 });
 
 test('the learning rate formula formats its numbers in french', async () => {
 	const formula = await renderedFormula('fr');
-	expect(formula).toContain('α = 0,5  →  converge');
-	expect(formula).toContain("α = 3    →  diverge à l'itération");
+	expect(formula).toContain('α = 0,05  →  converge');
+	expect(formula).toContain("α = 3     →  diverge à l'itération");
 });

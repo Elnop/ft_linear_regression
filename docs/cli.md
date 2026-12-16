@@ -15,7 +15,7 @@ Equivalent without npm: `node cli/train.ts [arguments]`.
 | Argument | Default | Description |
 |---|---|---|
 | `dataset.csv` | `data.csv` | `km,price` CSV file |
-| `--lr <rate>` | `0.5` | learning rate, strictly positive number |
+| `--lr <rate>` | `0.05` | learning rate, strictly positive number |
 | `--iterations <n>` | `10000` | number of gradient descent steps, integer ≥ 0 |
 | `-h`, `--help` | | prints the help |
 
@@ -26,7 +26,7 @@ With `npm run`, the `--` is needed to pass the options to the program rather tha
 ```
 $ npm run train
 Dataset: data.csv (24 samples)
-Training: lr=0.5, iterations=10000
+Training: lr=0.05, iterations=10000
 Done: theta0=8499.599649933207  theta1=-0.02144896359170222  cost=222822.62
 Saved to model.json
 ```
@@ -37,7 +37,7 @@ Learning rate too large:
 $ npm run train -- --lr 3
 Dataset: data.csv (24 samples)
 Training: lr=3, iterations=10000
-Error: training diverged at iteration 392, model not saved (try a smaller --lr)
+Error: training diverged at iteration 498, model not saved (try a smaller --lr)
 ```
 
 ### Dataset format

@@ -141,4 +141,4 @@ Components read the states with `useAnimationPlayback`, `useRegression` and `use
 
 The dashboard reads `selectCanSkip` to show *SKIP* during the intro and during a restarted training. `useView` does not always return the chosen view: when the director announces that it is not painting (`painted: false`, set by `PaintlessDirector`), the "wall" view is replaced by the chart (`shownView`).
 
-The divergence warning of the slider does not rely on a hand-written threshold: `willDiverge` compares the learning rate to `maxStableLearningRate(DATA)` (`core/`), the 2/λmax bound computed on the normalized km, that is 1.7599 for `data.csv`.
+The divergence warning of the slider does not rely on a hand-written threshold: `willDiverge` compares the learning rate to `maxStableLearningRate(DATA)` (`core/`), the 2/λmax bound computed on the normalized km, that is 2 for `data.csv` (the standardized km have a mean of 0 and a variance of 1).

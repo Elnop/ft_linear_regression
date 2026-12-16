@@ -153,7 +153,7 @@
 			},
 			"learningRate": {
 				"title": "The learning rate",
-				"formula": "α too large  →  jumps over the minimum, diverges\nα too small  →  converges, but very slowly\n\non this dataset (normalized km):\nα = {{learningRate, number}}  →  converges\nα = {{divergentLearningRate, number}}    →  diverges at iteration {{divergenceIteration, number}}",
+				"formula": "α too large  →  jumps over the minimum, diverges\nα too small  →  converges, but very slowly\n\non this dataset (normalized km):\nα = {{learningRate, number}}  →  converges\nα = {{divergentLearningRate, number}}     →  diverges at iteration {{divergenceIteration, number}}",
 				"p1": "<code>α</code> sets the size of the step. Too large, and we bounce from one side of the valley to the other, higher and higher. Too small, and the number of iterations needed is huge.",
 				"p2": "It cannot be computed in advance, so we try several values. The slider on the wall is for that."
 			},
@@ -167,9 +167,9 @@
 		"project": {
 			"normalize": {
 				"title": "Normalizing the mileage",
-				"formula": "x_norm = (x − min) / (max − min)      ∈ [0, 1]\n\nafter training:\nθ0 = θ0n − θ1n · min / (max − min)\nθ1 = θ1n / (max − min)",
+				"formula": "x_norm = (x − mean) / std      mean ≈ 0, std = 1\n\nafter training:\nθ0 = θ0n − θ1n · mean / std\nθ1 = θ1n / std",
 				"p1": "The mileage runs from {{kmMin, number}} to {{kmMax, number}}. The cost is then billions of times more curved along <code>θ1</code> than along <code>θ0</code> (the mean of <code>x²</code> is {{mantissa, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} × 10{{exponent}}): no single α suits both.",
-				"p2": "So we bring the mileage into <code>[0, 1]</code> for training, then convert the learned θ back to raw km. The prediction then applies the formula from the subject as is."
+				"p2": "So we standardize the mileage for training (z-score): we subtract the mean and divide by the standard deviation. The values are then of order 1, so a single α suits both θ, and centered on 0, which decouples <code>θ0</code> and <code>θ1</code> and makes the descent faster. The learned θ are then converted back to raw km. The prediction applies the formula from the subject as is."
 			},
 			"verify": {
 				"title": "Checking the result",
@@ -216,7 +216,7 @@
 		},
 		"normalize": {
 			"title": "Normalizing the mileage",
-			"p1": "Min-max on the km for training, then conversion of the learned θ back to raw mileage.",
+			"p1": "Z-score on the km for training (subtract the mean, divide by the standard deviation), then conversion of the learned θ back to raw mileage.",
 			"p2": "The saved θ can therefore be used as is in <code>estimatePrice</code>."
 		},
 		"loop": {

@@ -153,7 +153,7 @@
 			},
 			"learningRate": {
 				"title": "Le learning rate",
-				"formula": "α trop grand  →  saute par-dessus le minimum, diverge\nα trop petit  →  converge, mais très lentement\n\nsur ce dataset (km normalisés) :\nα = {{learningRate, number}}  →  converge\nα = {{divergentLearningRate, number}}    →  diverge à l'itération {{divergenceIteration, number}}",
+				"formula": "α trop grand  →  saute par-dessus le minimum, diverge\nα trop petit  →  converge, mais très lentement\n\nsur ce dataset (km normalisés) :\nα = {{learningRate, number}}  →  converge\nα = {{divergentLearningRate, number}}     →  diverge à l'itération {{divergenceIteration, number}}",
 				"p1": "<code>α</code> règle la taille du pas. Trop grand, on rebondit d'un flanc de la vallée à l'autre, de plus en plus haut. Trop petit, il faut un nombre d'itérations énorme.",
 				"p2": "On ne peut pas le calculer à l'avance, on essaie plusieurs valeurs. Le curseur du mur sert à ça."
 			},
@@ -167,9 +167,9 @@
 		"project": {
 			"normalize": {
 				"title": "Normaliser le kilométrage",
-				"formula": "x_norm = (x − min) / (max − min)      ∈ [0, 1]\n\naprès l'entraînement :\nθ0 = θ0n − θ1n · min / (max − min)\nθ1 = θ1n / (max − min)",
+				"formula": "x_norm = (x − moyenne) / σ      moyenne ≈ 0, σ = 1\n\naprès l'entraînement :\nθ0 = θ0n − θ1n · moyenne / σ\nθ1 = θ1n / σ",
 				"p1": "Les km vont de {{kmMin, number}} à {{kmMax, number}}. Le coût est alors des milliards de fois plus courbé selon <code>θ1</code> que selon <code>θ0</code> (la moyenne de <code>x²</code> vaut {{mantissa, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} × 10{{exponent}}) : aucun α ne convient aux deux.",
-				"p2": "On ramène donc les km dans <code>[0, 1]</code> pour l'entraînement, puis on convertit les θ appris vers les km bruts. La prédiction applique ensuite la formule du sujet telle quelle."
+				"p2": "On standardise donc les km pour l'entraînement (z-score) : on soustrait la moyenne et on divise par l'écart-type σ. Les valeurs sont alors d'ordre 1, donc un seul α convient aux deux θ, et centrées sur 0, ce qui découple <code>θ0</code> et <code>θ1</code> et accélère la descente. On convertit ensuite les θ appris vers les km bruts. La prédiction applique la formule du sujet telle quelle."
 			},
 			"verify": {
 				"title": "Vérifier le résultat",
@@ -216,7 +216,7 @@
 		},
 		"normalize": {
 			"title": "Normaliser le kilométrage",
-			"p1": "Min-max sur les km pour l'entraînement, puis conversion des θ appris vers le kilométrage brut.",
+			"p1": "Z-score sur les km pour l'entraînement (on soustrait la moyenne, on divise par l'écart-type), puis conversion des θ appris vers le kilométrage brut.",
 			"p2": "Les θ sauvegardés s'utilisent donc tels quels dans <code>estimatePrice</code>."
 		},
 		"loop": {

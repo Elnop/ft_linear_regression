@@ -21,7 +21,7 @@ The animation shows what the program of the subject does: a gradient descent on 
 1. The title is tagged, the spray can follows the outline of the letters.
 2. The interface fades in.
 3. The 24 points are painted one by one, in a random order (about 8 s), the spray can moving from point to point. No training at this stage: the distribution of the data is shown.
-4. The gradient descent is painted over the 24 points, with the default settings of `npm run train` (lr 0.5, 10,000 iterations). A spray can pass is painted at iterations 0, 1, 2, 4, 8, … (logarithmic scale) and at the last one.
+4. The gradient descent is painted over the 24 points, with the default settings of `npm run train` (lr 0.05, 10,000 iterations). A spray can pass is painted at iterations 0, 1, 2, 4, 8, … (logarithmic scale) and at the last one.
    - With θ0 = θ1 = 0, the estimated price is 0: the first lines are under the chart (which starts at 3,000) and enter it from the bottom. This is the initialization required by the subject.
    - The cost, θ0 and θ1 are updated at each pass. The chip at the top shows the current iteration.
 5. The old lines fade: as soon as a new line is painted, the previous one turns entirely gray, and the older a line is, the paler it is (opacity `0.22 + 0.78 × 0.8^age`, never under 22%). Only the last one keeps its color: it is the final regression. The gray fan shows the path traveled by the line.
@@ -29,8 +29,8 @@ The animation shows what the program of the subject does: a gradient descent on 
    - The intermediate passes are painted fast and with little paint, so few drips. The last one is slow and loaded.
    - *SKIP* button to go directly to the final state, during the intro as well as during a restarted training.
    - The lines go over the points. Once the descent is finished, the points are repainted over the final line to stay readable.
-6. The interface becomes interactive: prediction of a price from a mileage, and a *TAG* button that replays the same gradient descent with another learning rate (demonstration of divergence above 1.76).
-   - The passes of a diverging descent are painted in yellow, but θ explodes in the first iterations and the line leaves the screen almost immediately. At 1440 × 900, 3 yellow passes are visible at α = 1.77, only 1 at 1.8 and 1.9, and none from 2 on. The divergence is then read in the cost curve, the θ0, θ1 chips and the precision, and the slider warning.
+6. The interface becomes interactive: prediction of a price from a mileage, and a *TAG* button that replays the same gradient descent with another learning rate (demonstration of divergence above 2).
+   - The passes of a diverging descent are painted in yellow, but θ explodes in the first iterations and the line leaves the screen almost immediately. The divergence is then read in the cost curve, the θ0, θ1 chips and the precision, and the slider warning.
 
 ### Mileage input
 

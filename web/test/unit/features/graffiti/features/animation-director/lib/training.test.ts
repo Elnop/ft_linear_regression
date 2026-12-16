@@ -49,5 +49,29 @@ test('a training run keeps the same steps and history', () => {
 		{ learningRate: 0.05, iterations: 777 },
 		{ learningRate: 0.5, iterations: 0 },
 	].map((options) => runTraining(data, options));
-	expect(fingerprint(runs)).toBe('a4ccd2aa-8929fa4e');
+	expect(fingerprint(runs)).toBe('457d3dfd-d819685b');
+});
+
+test('one step at learning rate 1 reaches the least squares line on standardized km', () => {
+	const plan = runTraining(data, { learningRate: 1, iterations: 1 });
+	const meanKm = data.reduce((sum, sample) => sum + sample.km, 0) / data.length;
+	const meanPrice = data.reduce((sum, sample) => sum + sample.price, 0) / data.length;
+	const covariance = data.reduce(
+		(sum, sample) => sum + (sample.km - meanKm) * (sample.price - meanPrice),
+		0,
+	);
+	const variance = data.reduce((sum, sample) => sum + (sample.km - meanKm) ** 2, 0);
+	const last = plan.steps.at(-1);
+	expect(last?.theta1).toBeCloseTo(covariance / variance, 12);
+	expect(last?.theta0).toBeCloseTo(meanPrice - (covariance / variance) * meanKm, 6);
+});
+
+test('refuses to train when every mileage is identical', () => {
+	const identical = [
+		{ km: 5, price: 1, line: 2 },
+		{ km: 5, price: 2, line: 3 },
+	];
+	expect(() => runTraining(identical, { learningRate: 0.05, iterations: 10 })).toThrow(
+		'all mileages are identical',
+	);
 });

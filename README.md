@@ -27,7 +27,7 @@ npm run train
 
 ```
 Dataset: data.csv (24 samples)
-Training: lr=0.5, iterations=10000
+Training: lr=0.05, iterations=10000
 Done: theta0=8499.599649933207  theta1=-0.02144896359170222  cost=222822.62
 Saved to model.json
 ```
@@ -41,7 +41,7 @@ npm run train -- [dataset.csv] [--lr <rate>] [--iterations <n>]
 | Option | Default | Purpose |
 |---|---|---|
 | `dataset.csv` | `data.csv` | `km,price` dataset to use |
-| `--lr` | `0.5` | learning rate |
+| `--lr` | `0.05` | learning rate |
 | `--iterations` | `10000` | number of iterations |
 
 ### Predict a price

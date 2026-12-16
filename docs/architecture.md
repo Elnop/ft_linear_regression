@@ -8,10 +8,10 @@ ft_linear_regression/
 ├── package.json              # npm workspace, train / predict / web / build scripts
 ├── core/                     # pure computation, shared between CLI and web
 │   ├── types/CoreTypes.ts    # Sample, Thetas, TrainOptions, TrainStep
-│   ├── configs/TrainingConfig.ts # default settings (lr 0.5, 10,000 iterations), shared CLI / web
+│   ├── configs/TrainingConfig.ts # default settings (lr 0.05, 10,000 iterations), shared CLI / web
 │   ├── estimatePrice.ts      # the required hypothesis
 │   ├── gradientStep.ts       # one gradient descent step
-│   ├── normalize.ts          # min-max normalization and back to the original scale
+│   ├── normalize.ts          # z-score normalization and back to the original scale
 │   ├── metrics.ts            # mean, sum of squared errors, cost, RMSE, MAE, R²
 │   ├── hasFiniteThetas.ts    # shared by the training, the CLI and the web app
 │   ├── hasDiverged.ts        # non-finite θ or cost: stopping criterion of the training
