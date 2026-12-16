@@ -32,7 +32,7 @@ Les configs Oxlint et les plugins viennent de paquets npm publiés depuis [bruta
 | `web/` | `@brutalway/oxlint-config-testing` | les tests : un double d'un module de `src/` est typé contre sa source, un `vi.mock` vers `src/` prend un double, jamais un automock ni `importActual` |
 | `web/` | `@brutalway/check-tree` | binaire `check-tree` |
 
-Le `oxlint.config.ts` du web étend `typescriptConfig()`, le preset React et Vite, puis la config des tests, comme le template Vite de brutalway. Il garde le message de la règle des imports, qui cite les alias du projet, et coupe cette règle dans les `*.config.ts`, qui importent leurs voisins par chemin relatif. `npm run lint` couvre aussi `oxlint.config.ts`, `vite.config.ts`, `vitest.config.ts`, `vitest.setup.ts` et `playwright.config.ts`.
+Le `oxlint.config.ts` du web étend `typescriptConfig()`, le preset React et Vite, puis la config des tests, comme le template Vite de brutalway. Il garde le message de la règle des imports, qui cite les alias du projet, et coupe cette règle dans les `*.config.ts` et dans `web/plugins/**`, qui importent leurs voisins par chemin relatif : Vite charge sa config, donc le plugin qu'elle importe, sans les alias du projet. `npm run lint` couvre aussi `web/plugins/`, `oxlint.config.ts`, `vite.config.ts`, `vitest.config.ts`, `vitest.setup.ts` et `playwright.config.ts`.
 
 La largeur de ligne est une règle (`line-width`, 100 colonnes) et pas seulement un réglage de Prettier : une chaîne, une étiquette ARIA ou un chemin SVG trop long est coupé à la main (un tableau joint par `join(' ')`, ou une constante). Prettier ne coupe pas un texte JSX suivi de `{' '}` en bout de ligne, ce qui peut le faire dépasser : on déplace alors les mots. Une classe ne se type pas par un `XTypes.ts` qui l'importerait (voir [architecture.md](architecture.md#le-moteur)) : on décrit sa forme par un type de ce fichier et la classe l'implémente.
 
@@ -95,7 +95,7 @@ Les règles sur `interface` (base TypeScript) et sur les selectors (`@brutalway/
 
 ## Sens des dépendances
 
-dependency-cruiser vérifie le sens des dépendances. Les règles viennent de `@brutalway/dependency-cruiser-config`, et `web/.dependency-cruiser.cjs` n'ajoute que les options du parser (`swc`, parce que dependency-cruiser 18 ne lit pas TypeScript 7 : il le dit en avertissement à chaque lancement). Depuis `@brutalway/dependency-cruiser-config` 0.18, un `import type` compte comme une dépendance partout, et `tsPreCompilationDeps` n'est plus coupé :
+dependency-cruiser vérifie le sens des dépendances, dans `src/`, `test/` et `plugins/`. Les règles viennent de `@brutalway/dependency-cruiser-config`, et `web/.dependency-cruiser.cjs` n'ajoute que les options du parser (`swc`, parce que dependency-cruiser 18 ne lit pas TypeScript 7 : il le dit en avertissement à chaque lancement). Depuis `@brutalway/dependency-cruiser-config` 0.18, un `import type` compte comme une dépendance partout, et `tsPreCompilationDeps` n'est plus coupé :
 
 - une couche n'importe que les couches en dessous d'elle : `web/src/shared/` ne connaît ni les features ni `web/src/app/`, et une feature ne remonte jamais vers `web/src/app/` ;
 - une feature n'importe jamais une autre feature (`no-cross-feature`), et un concept partagé (`shared/features/<x>/`) n'importe pas un autre concept partagé (`no-cross-shared`) ;
@@ -134,7 +134,7 @@ knip (`web/knip.json`) lit les scripts npm et les configs de Vite, Vitest et Pla
 
 ## Tests
 
-Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` (ses alias `@/`, `@core/` et `@dataset`, et le plugin `annotatedCode`) et ajoute l'alias `@plugins/` vers `web/plugins/`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui crée une instance i18next (`I18N_OPTIONS`, en anglais) et la donne à react-i18next, puis efface après chaque test la taille de police posée sur `<html>`. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
+Les tests du web tournent avec Vitest (`web/vitest.config.ts`), qui reprend `web/vite.config.ts` et donc ses alias `@/`, `@core/` et `@dataset` et le plugin `annotatedCode`. Les deux projets (`unit` dans Node, `component` dans Chromium) lisent `test/unit/` et `test/integration/` (un test qui pilote une source avec ses dépendances directes), remettent les mocks à zéro avant chaque test (`mockReset: true`) et chargent `web/vitest.setup.ts`, qui crée une instance i18next (`I18N_OPTIONS`, en anglais) et la donne à react-i18next, puis efface après chaque test la taille de police posée sur `<html>`. Un test lit `data.csv` ou une source de `core/` par un import `?raw`, comme le code de prod.
 
 Chaque test unitaire du web est dans `web/test/unit/`, au chemin du fichier qu'il teste : le test de `src/…/Timeline.ts` est `test/unit/…/Timeline.test.ts`. Dans le web, `npm run test:unit` ne lance que ces tests. `npm run test:watch` relance les tests unitaires et de composant à chaque modification (il ouvre donc aussi Chromium). `npm run coverage` mesure la couverture, sans seuil.
 

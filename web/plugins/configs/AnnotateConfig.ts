@@ -7,3 +7,5 @@ export const THEME_NAME = 'css-variables';
 export const LANGUAGE = 'typescript';
 export const HEADER_END = '\r\n\r\n';
 export const LENGTH_HEADER = /Content-Length: (\d+)/iu;
+export const REQUEST_TIMEOUT_MS = 10_000;
+export const KEYWORD_VARIABLE = '--shiki-token-keyword';

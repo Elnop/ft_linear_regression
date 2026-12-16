@@ -10,7 +10,7 @@
 		"lint": "oxlint --type-aware src test plugins oxlint.config.ts vite.config.ts vitest.config.ts vitest.setup.ts playwright.config.ts i18next.config.ts",
 		"messages": "i18next-cli status && i18next-cli status --unused",
 		"prepare": "i18next-cli types --quiet",
-		"deps": "depcruise '{src,test}/**/*.{ts,tsx}' --output-type err-long",
+		"deps": "depcruise '{src,test,plugins}/**/*.{ts,tsx}' --output-type err-long",
 		"tree": "check-tree src",
 		"check": "brutal-check",
 		"test": "vitest run",

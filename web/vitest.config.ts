@@ -9,10 +9,6 @@ export default mergeConfig(
 		resolve: {
 			alias: [
 				{
-					find: /^@plugins\//u,
-					replacement: fileURLToPath(new URL('./plugins/', import.meta.url)),
-				},
-				{
 					find: /^@test-support\//u,
 					replacement: fileURLToPath(new URL('./test/support/', import.meta.url)),
 				},

@@ -1,13 +1,9 @@
 import type { AnnotatedLine } from '../../src/features/docs/DocsTypes.ts';
-import { ALIAS_PREFIX, CSS_VARIABLE, FOREGROUND_VARIABLE } from '../configs/AnnotateConfig.ts';
+import { ALIAS_PREFIX } from '../configs/AnnotateConfig.ts';
 import type { HighlightedToken } from '../types/PluginTypes.ts';
+import { colorName } from './colorName.ts';
 import { hoverKey } from './hoverKey.ts';
 import { splitIdentifiers } from './splitIdentifiers.ts';
-
-function colorName(color: string | undefined): string | undefined {
-	const name = color === undefined ? undefined : CSS_VARIABLE.exec(color)?.[1];
-	return name === FOREGROUND_VARIABLE ? undefined : name;
-}
 
 function cleanHover(text: string): string {
 	return text.startsWith(ALIAS_PREFIX) ? text.slice(ALIAS_PREFIX.length) : text;

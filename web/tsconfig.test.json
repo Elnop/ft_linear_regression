@@ -6,7 +6,6 @@
 			"@/*": ["./src/*"],
 			"@core/*": ["../core/*"],
 			"@dataset": ["../data.csv"],
-			"@plugins/*": ["./plugins/*"],
 			"@test-e2e/*": ["./test/e2e/*"],
 			"@test-support/*": ["./test/support/*"]
 		}
