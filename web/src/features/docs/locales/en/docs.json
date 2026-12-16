@@ -67,6 +67,44 @@
 				"p2": "Predicting a price, which can take infinitely many values, is a regression problem. Predicting a category would be a classification problem."
 			}
 		},
+		"maths": {
+			"notation": {
+				"title": "Notation",
+				"formula": "θ   theta    model parameter: θ0, θ1\nα   alpha    learning rate, the step size\nΣ   sigma    sum\n∂   partial  partial derivative\n∇   nabla    gradient\n\nx   feature  the mileage\ny   target   the actual price\nm   number of examples ({{sampleCount, number}})\ni   index of the example, from 1 to m\nf   the model, f(x) = predicted price\nJ   the cost function",
+				"p1": "Mathematics uses Greek letters to name certain quantities. They are only variable names, like <code>lr</code> or <code>theta0</code> in the code.",
+				"p2": "These notations are those of the video and of the subject. <code>θ</code> stands for what the machine learns, <code>α</code> for a setting chosen by hand before training."
+			},
+			"affine": {
+				"title": "The affine function",
+				"formula": "f(x) = a · x + b\n\na   slope: how much f changes when x moves forward by 1\nb   y-intercept: f(0)\n\nhere  a = θ1 ≈ −{{slope, number(minimumFractionDigits: 4; maximumFractionDigits: 4; useGrouping: false)}} €/km    b = θ0 ≈ {{intercept, number}} €\nf({{mileage, number}}) ≈ {{intercept, number}} − {{drop, number}} = {{estimate, number}} €",
+				"p1": "A line is written <code>a · x + b</code>. <code>b</code> is its height at <code>x = 0</code>, <code>a</code> its inclination: positive it rises, negative it falls.",
+				"p2": "Two numbers are enough to describe any line. Learning the model therefore comes down to finding these two numbers, written <code>θ0</code> and <code>θ1</code>."
+			},
+			"sigma": {
+				"title": "The Σ symbol",
+				"formula": "Σ u[i]   (i from 1 to m)   =   u[1] + u[2] + … + u[m]\n\nΣ i²     (i from 1 to 3)   =   1 + 4 + 9 = 14\n\nlet s = 0;\nfor (let i = 1; i <= m; i++) s += u[i];",
+				"p1": "The Greek letter <strong>sigma</strong> means \"the sum of\". The index <code>i</code> runs from the first to the last example and all the terms are added up.",
+				"p2": "In code, it is a simple <code>for</code> loop that accumulates. Dividing a sum by <code>m</code> gives an average."
+			},
+			"derivative": {
+				"title": "The derivative",
+				"formula": "f'(x) = slope of the tangent at x\n\nf(x) = c        f'(x) = 0\nf(x) = a · x    f'(x) = a\nf(x) = x²       f'(x) = 2x\n\nf' < 0   the curve goes down\nf' > 0   the curve goes up\nf' = 0   a trough (or a peak)",
+				"p1": "The derivative <code>f'(x)</code> measures the slope of the curve at the point <code>x</code>: by how much <code>f</code> changes if <code>x</code> moves by a tiny amount.",
+				"p2": "Its sign tells which way the curve goes, and it is zero at the bottom of a trough. A <strong>convex</strong> function, shaped like a bowl, has only one trough: its minimum."
+			},
+			"partial": {
+				"title": "Partial derivatives",
+				"formula": "g(θ0, θ1) = θ0² + 3 · θ0 · θ1\n\n∂g/∂θ0 = 2θ0 + 3θ1    θ1 treated as a constant\n∂g/∂θ1 = 3θ0          θ0 treated as a constant\n\ngradient   ∇g = ( ∂g/∂θ0 , ∂g/∂θ1 )",
+				"p1": "When a function depends on several variables, we differentiate it with respect to only one by freezing the others: this is a partial derivative, written <code>∂</code>.",
+				"p2": "The vector of all the partial derivatives is the <strong>gradient</strong>. It points toward the steepest ascent. Gradient descent goes in the opposite direction."
+			},
+			"composition": {
+				"title": "Composite functions",
+				"formula": "( g(h(x)) )' = g'(h(x)) · h'(x)\n\n( u² )' = 2u · u'\n\nu = θ0 + θ1 · x − y\n∂u/∂θ0 = 1          ∂u/∂θ1 = x\n∂(u²)/∂θ0 = 2u      ∂(u²)/∂θ1 = 2u · x",
+				"p1": "A composite function applies one function to the result of another, like the square of an error. Its derivative is the derivative of the outer function multiplied by that of the inner one: this is the <strong>chain rule</strong>.",
+				"p2": "It is what gives the formulas of the subject: the squared error is differentiated into <code>2 × error</code>, multiplied by <code>1</code> for <code>θ0</code> and by <code>x</code> for <code>θ1</code>."
+			}
+		},
 		"descent": {
 			"valley": {
 				"title": "Lost in the mountains",

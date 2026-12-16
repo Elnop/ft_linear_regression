@@ -67,6 +67,44 @@
 				"p2": "Prédire un prix, qui peut prendre une infinité de valeurs, est un problème de régression. Prédire une catégorie serait un problème de classification."
 			}
 		},
+		"maths": {
+			"notation": {
+				"title": "Les notations",
+				"formula": "θ   thêta    paramètre du modèle : θ0, θ1\nα   alpha    learning rate, la taille du pas\nΣ   sigma    somme\n∂   d rond   dérivée partielle\n∇   nabla    gradient\n\nx   feature  le kilométrage\ny   target   le prix réel\nm   nombre d'exemples ({{sampleCount, number}})\ni   numéro de l'exemple, de 1 à m\nf   le modèle, f(x) = prix prédit\nJ   la fonction coût",
+				"p1": "Les mathématiques utilisent des lettres grecques pour nommer certaines quantités. Ce ne sont que des noms de variables, comme <code>lr</code> ou <code>theta0</code> dans le code.",
+				"p2": "Ces notations sont celles de la vidéo et du sujet. <code>θ</code> désigne ce que la machine apprend, <code>α</code> un réglage choisi à la main avant l'entraînement."
+			},
+			"affine": {
+				"title": "La fonction affine",
+				"formula": "f(x) = a · x + b\n\na   pente : variation de f quand x avance de 1\nb   ordonnée à l'origine : f(0)\n\nici   a = θ1 ≈ −{{slope, number(minimumFractionDigits: 4; maximumFractionDigits: 4; useGrouping: false)}} €/km    b = θ0 ≈ {{intercept, number}} €\nf({{mileage, number}}) ≈ {{intercept, number}} − {{drop, number}} = {{estimate, number}} €",
+				"p1": "Une droite s'écrit <code>a · x + b</code>. <code>b</code> est sa hauteur en <code>x = 0</code>, <code>a</code> son inclinaison : positive elle monte, négative elle descend.",
+				"p2": "Deux nombres suffisent à décrire n'importe quelle droite. Apprendre le modèle revient donc à trouver ces deux nombres, notés <code>θ0</code> et <code>θ1</code>."
+			},
+			"sigma": {
+				"title": "Le symbole Σ",
+				"formula": "Σ u[i]   (i de 1 à m)   =   u[1] + u[2] + … + u[m]\n\nΣ i²     (i de 1 à 3)   =   1 + 4 + 9 = 14\n\nlet s = 0;\nfor (let i = 1; i <= m; i++) s += u[i];",
+				"p1": "La lettre grecque <strong>sigma</strong> veut dire « la somme de ». On fait varier l'indice <code>i</code> du premier au dernier exemple et on additionne tous les termes.",
+				"p2": "En code, c'est une simple boucle <code>for</code> qui accumule. Diviser une somme par <code>m</code> donne une moyenne."
+			},
+			"derivative": {
+				"title": "La dérivée",
+				"formula": "f'(x) = pente de la tangente en x\n\nf(x) = c        f'(x) = 0\nf(x) = a · x    f'(x) = a\nf(x) = x²       f'(x) = 2x\n\nf' < 0   la courbe descend\nf' > 0   la courbe monte\nf' = 0   un creux (ou un sommet)",
+				"p1": "La dérivée <code>f'(x)</code> mesure la pente de la courbe au point <code>x</code> : de combien <code>f</code> varie si on bouge <code>x</code> d'un tout petit peu.",
+				"p2": "Son signe dit dans quel sens la courbe va, et elle vaut zéro au fond d'un creux. Une fonction <strong>convexe</strong>, en forme de bol, n'a qu'un seul creux : son minimum."
+			},
+			"partial": {
+				"title": "Dérivées partielles",
+				"formula": "g(θ0, θ1) = θ0² + 3 · θ0 · θ1\n\n∂g/∂θ0 = 2θ0 + 3θ1    θ1 traité comme une constante\n∂g/∂θ1 = 3θ0          θ0 traité comme une constante\n\ngradient   ∇g = ( ∂g/∂θ0 , ∂g/∂θ1 )",
+				"p1": "Quand une fonction dépend de plusieurs variables, on la dérive par rapport à une seule en figeant les autres : c'est une dérivée partielle, notée <code>∂</code>.",
+				"p2": "Le vecteur de toutes les dérivées partielles est le <strong>gradient</strong>. Il pointe vers la montée la plus raide. La descente de gradient va dans le sens opposé."
+			},
+			"composition": {
+				"title": "Fonctions composées",
+				"formula": "( g(h(x)) )' = g'(h(x)) · h'(x)\n\n( u² )' = 2u · u'\n\nu = θ0 + θ1 · x − y\n∂u/∂θ0 = 1          ∂u/∂θ1 = x\n∂(u²)/∂θ0 = 2u      ∂(u²)/∂θ1 = 2u · x",
+				"p1": "Une fonction composée applique une fonction au résultat d'une autre, comme le carré d'une erreur. Sa dérivée est la dérivée de l'extérieur multipliée par celle de l'intérieur : c'est la <strong>règle de la chaîne</strong>.",
+				"p2": "C'est elle qui donne les formules du sujet : l'erreur au carré se dérive en <code>2 × erreur</code>, multiplié par <code>1</code> pour <code>θ0</code> et par <code>x</code> pour <code>θ1</code>."
+			}
+		},
 		"descent": {
 			"valley": {
 				"title": "Perdu dans la montagne",
