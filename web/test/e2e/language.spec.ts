@@ -18,7 +18,19 @@ const FRENCH_THETA0 = /^\d{1,3}( \d{3})*,\d{2}$/u;
 const ENGLISH_THETA0 = /^\d{1,3}(,\d{3})*\.\d{2}$/u;
 
 function languageButton(page: Page, label: 'EN' | 'FR') {
-	return page.getByRole('button', { name: label, exact: true });
+	return page.locator('.language-switch').first().getByRole('button', { name: label, exact: true });
+}
+
+function documentationLanguageButton(page: Page, label: 'EN' | 'FR') {
+	return page.locator('.documentation .language-switch').getByRole('button', {
+		name: label,
+		exact: true,
+	});
+}
+
+async function openDocumentation(page: Page): Promise<void> {
+	await page.getByRole('button', { name: 'DOC', exact: true }).click();
+	await expect(page.locator('.documentation')).toBeInViewport();
 }
 
 async function thetaZero(page: Page): Promise<string | null> {
@@ -33,6 +45,9 @@ test.describe('switching the language', () => {
 		{ tag: '@paintless' },
 		async ({ page }) => {
 			await openApp(page);
+			await page.evaluate(() => {
+				window.languageMark = 1;
+			});
 			await expect(page.getByRole('button', { name: ENGLISH_TRAIN_BUTTON })).toBeVisible();
 			await expect(languageButton(page, 'EN')).toHaveAttribute('aria-pressed', 'true');
 			await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -41,12 +56,31 @@ test.describe('switching the language', () => {
 			await languageButton(page, 'FR').click();
 			await expect(page.getByRole('button', { name: FRENCH_TRAIN_BUTTON })).toBeVisible();
 			await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-			await expect(page).toHaveTitle('ft_linear_regression');
+			expect(await page.evaluate(() => window.languageMark)).toBe(1);
 			await expect(page.getByRole('tab', { name: 'Théorie' })).toBeVisible();
 
 			await page.reload();
 			await expect(page.getByRole('button', { name: FRENCH_TRAIN_BUTTON })).toBeVisible();
 			await expect(languageButton(page, 'FR')).toHaveAttribute('aria-pressed', 'true');
+			await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+		},
+	);
+});
+
+test.describe('switching from the documentation', () => {
+	test.use({ locale: 'en-US' });
+
+	test(
+		'the switch of the documentation drives the one of the dashboard',
+		{ tag: '@paintless' },
+		async ({ page }) => {
+			await openApp(page);
+			await openDocumentation(page);
+
+			await documentationLanguageButton(page, 'FR').click();
+			await expect(documentationLanguageButton(page, 'FR')).toHaveAttribute('aria-pressed', 'true');
+			await expect(languageButton(page, 'FR')).toHaveAttribute('aria-pressed', 'true');
+			await expect(languageButton(page, 'EN')).toHaveAttribute('aria-pressed', 'false');
 			await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 		},
 	);
@@ -85,6 +119,7 @@ test.describe('choosing the first language', () => {
 		test('opens in english', { tag: '@paintless' }, async ({ page }) => {
 			await openApp(page);
 			await expect(languageButton(page, 'EN')).toHaveAttribute('aria-pressed', 'true');
+			await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 		});
 	});
 
@@ -112,7 +147,7 @@ test.describe('switching during the animation', () => {
 	test.use({ locale: 'en-US' });
 
 	test(
-		'the switch neither reloads the page nor restarts the animation and keeps the doc anchor',
+		'the switch neither reloads the page nor restarts the animation and keeps the doc step',
 		{ tag: '@painting' },
 		async ({ page }) => {
 			test.setTimeout(120_000);
@@ -135,21 +170,24 @@ test.describe('switching during the animation', () => {
 				null,
 				{ timeout: 60_000 },
 			);
-			await page.evaluate(() => {
-				location.hash = 'documentation-theory-3';
-			});
-			await expect(page.locator('#documentation-theory-3')).toHaveCount(1);
-			await languageButton(page, 'EN').dispatchEvent('click');
-			await expect(page.getByRole('button', { name: ENGLISH_TRAIN_BUTTON })).toBeVisible();
+			await openDocumentation(page);
+			await page.locator('.table-of-contents a[href="#documentation-theory-3"]').click();
+			await expect(page.locator('#documentation-theory-3')).toBeInViewport();
+			const hashBefore = new URL(page.url()).hash;
+			expect(hashBefore).toBe('#documentation-theory-3');
+
+			await documentationLanguageButton(page, 'EN').click();
+			await expect(documentationLanguageButton(page, 'EN')).toHaveAttribute('aria-pressed', 'true');
 
 			expect(await page.evaluate(() => window.languageMark)).toBe(1);
+			await page.waitForTimeout(2000);
 			await expect(skip).toHaveCount(0);
 			await expect(page.getByRole('tab', { name: 'Theory' })).toHaveAttribute(
 				'aria-selected',
 				'true',
 			);
 			await expect(page.locator('#documentation-theory-3')).toHaveCount(1);
-			expect(new URL(page.url()).hash).toBe('#documentation-theory-3');
+			expect(new URL(page.url()).hash).toBe(hashBefore);
 		},
 	);
 });

@@ -49,6 +49,12 @@
 	gap: var(--space-12);
 	max-width: 56.25rem;
 }
+.documentation-header-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-12);
+}
 .documentation .documentation-title {
 	font-family: var(--marker);
 	font-size: var(--text-display);

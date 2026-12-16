@@ -9,7 +9,7 @@ export function App() {
 		<MotionConfig reducedMotion="user">
 			<GraffitiLayout />
 			<DashboardLayout
-				documentation={<DocumentationPage />}
+				documentation={<DocumentationPage languageSwitch={<LanguageSwitchContainer />} />}
 				languageSwitch={<LanguageSwitchContainer />}
 			/>
 		</MotionConfig>

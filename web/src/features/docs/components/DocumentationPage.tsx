@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { DocumentationHeader } from '@/features/docs/components/presenters/DocumentationHeader.tsx';
 import { DocumentationTabs } from '@/features/docs/components/presenters/DocumentationTabs.tsx';
 import { ProjectCards } from '@/features/docs/components/presenters/ProjectCards.tsx';
@@ -18,7 +19,11 @@ const PANELS = {
 	code: { steps: CODE, sections: groupSections(CODE), footer: <ProjectCards /> },
 };
 
-export function DocumentationPage() {
+type DocumentationPageProps = {
+	languageSwitch: ReactNode;
+};
+
+export function DocumentationPage({ languageSwitch }: DocumentationPageProps) {
 	const { tab, selectTab, tabRefs, onTabKeyDown } = useDocumentationTabs();
 
 	return (
@@ -30,7 +35,7 @@ export function DocumentationPage() {
 		>
 			<span className="tape documentation-tape-left" />
 			<span className="tape documentation-tape-right" />
-			<DocumentationHeader sampleCount={FIGURES.sampleCount} />
+			<DocumentationHeader sampleCount={FIGURES.sampleCount} languageSwitch={languageSwitch} />
 			<DocumentationTabs
 				tab={tab}
 				tabRefs={tabRefs}
