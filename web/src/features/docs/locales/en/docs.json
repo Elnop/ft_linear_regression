@@ -173,6 +173,20 @@
 				"p1": "What remains is computing the derivatives. <code>J</code> is a composite function: the square comes down and cancels with the <code>½</code>, then we multiply by the derivative of the inside, <code>1</code> for <code>θ0</code> and <code>x[i]</code> for <code>θ1</code>.",
 				"p2": "We find exactly the formulas from the subject. Both are computed with the same θ, the ones from before the iteration: this is the <strong>simultaneous update</strong>."
 			}
+		},
+		"project": {
+			"normalize": {
+				"title": "Normalizing the mileage",
+				"formula": "x_norm = (x − min) / (max − min)      ∈ [0, 1]\n\nafter training:\nθ0 = θ0n − θ1n · min / (max − min)\nθ1 = θ1n / (max − min)",
+				"p1": "The mileage runs from {{kmMin, number}} to {{kmMax, number}}. The cost is then billions of times more curved along <code>θ1</code> than along <code>θ0</code> (the mean of <code>x²</code> is {{mantissa, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} × 10{{exponent}}): no single α suits both.",
+				"p2": "So we bring the mileage into <code>[0, 1]</code> for training, then convert the learned θ back to raw km. The prediction then applies the formula from the subject as is."
+			},
+			"verify": {
+				"title": "Checking the result",
+				"formula": "                  θ0             θ1\nleast squares     {{leastSquaresTheta0, number(minimumFractionDigits: 9; maximumFractionDigits: 9; useGrouping: false)}}  −{{leastSquaresTheta1, number(minimumFractionDigits: 12; maximumFractionDigits: 12; useGrouping: false)}}\ndescent           {{descentTheta0, number(minimumFractionDigits: 9; maximumFractionDigits: 9; useGrouping: false)}}  −{{descentTheta1, number(minimumFractionDigits: 12; maximumFractionDigits: 12; useGrouping: false)}}\n\nR² = {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}",
+				"p1": "The exact least squares solution is not used by the program, but it serves as a reference: after {{iterations, number}} iterations at <code>α = {{learningRate, number}}</code>, gradient descent lands right on it.",
+				"p2": "The R² says the line explains 73% of the variance in prices. The rest depends on what the model ignores: age, brand, condition."
+			}
 		}
 	}
 }

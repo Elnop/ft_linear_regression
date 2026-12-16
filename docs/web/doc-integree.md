@@ -25,7 +25,7 @@ Aucun chiffre lié au dataset ou à l'entraînement n'est écrit à la main. `do
 - R², RMSE, MAE et le prix prédit à 100 000 km ;
 - l'itération à laquelle l'entraînement diverge avec α = 3.
 
-Les pages de théorie, la page de code, l'en-tête et la transcription de la CLI lisent ces valeurs. La transcription est donc identique à ce qu'affiche vraiment `npm run train`, `predict` et `precision`. `scientific` écrit les grands nombres à la française (`1,3 × 10¹⁰`).
+Les pages de théorie, la page de code, l'en-tête et la transcription de la CLI lisent ces valeurs. La transcription est donc identique à ce qu'affiche vraiment `npm run train`, `predict` et `precision`. `scientificParts` découpe les grands nombres en mantisse et exposant (`1,3 × 10¹⁰` en français, `1.3 × 10¹⁰` en anglais), que le message assemble.
 
 Si `data.csv` ou les réglages par défaut changent, la doc suit d'elle-même. `web/test/unit/features/docs/lib/docFigures.test.ts` fige les valeurs actuelles et vérifie que la descente retombe sur la solution des moindres carrés.
 

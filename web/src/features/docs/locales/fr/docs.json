@@ -173,6 +173,20 @@
 				"p1": "Il reste à calculer les dérivées. <code>J</code> est une fonction composée : le carré descend et s'annule avec le <code>½</code>, puis on multiplie par la dérivée de l'intérieur, <code>1</code> pour <code>θ0</code> et <code>x[i]</code> pour <code>θ1</code>.",
 				"p2": "On retrouve exactement les formules du sujet. Les deux sont calculées avec les mêmes θ, ceux d'avant l'itération : c'est la <strong>mise à jour simultanée</strong>."
 			}
+		},
+		"project": {
+			"normalize": {
+				"title": "Normaliser le kilométrage",
+				"formula": "x_norm = (x − min) / (max − min)      ∈ [0, 1]\n\naprès l'entraînement :\nθ0 = θ0n − θ1n · min / (max − min)\nθ1 = θ1n / (max − min)",
+				"p1": "Les km vont de {{kmMin, number}} à {{kmMax, number}}. Le coût est alors des milliards de fois plus courbé selon <code>θ1</code> que selon <code>θ0</code> (la moyenne de <code>x²</code> vaut {{mantissa, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} × 10{{exponent}}) : aucun α ne convient aux deux.",
+				"p2": "On ramène donc les km dans <code>[0, 1]</code> pour l'entraînement, puis on convertit les θ appris vers les km bruts. La prédiction applique ensuite la formule du sujet telle quelle."
+			},
+			"verify": {
+				"title": "Vérifier le résultat",
+				"formula": "                  θ0             θ1\nmoindres carrés   {{leastSquaresTheta0, number(minimumFractionDigits: 9; maximumFractionDigits: 9; useGrouping: false)}}  −{{leastSquaresTheta1, number(minimumFractionDigits: 12; maximumFractionDigits: 12; useGrouping: false)}}\ndescente          {{descentTheta0, number(minimumFractionDigits: 9; maximumFractionDigits: 9; useGrouping: false)}}  −{{descentTheta1, number(minimumFractionDigits: 12; maximumFractionDigits: 12; useGrouping: false)}}\n\nR² = {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}",
+				"p1": "La solution exacte des moindres carrés n'est pas utilisée par le programme, mais elle sert de témoin : après {{iterations, number}} itérations à <code>α = {{learningRate, number}}</code>, la descente tombe dessus.",
+				"p2": "Le R² indique que la droite explique 73 % de la variance des prix. Le reste dépend de ce que le modèle ignore : âge, marque, état."
+			}
 		}
 	}
 }

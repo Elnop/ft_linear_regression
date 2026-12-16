@@ -1,41 +1,41 @@
+import { Trans } from 'react-i18next';
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { fixed } from '@/features/docs/lib/fixed.ts';
-import { thousands } from '@/features/docs/lib/thousands.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
-import { scientific } from '@/features/docs/lib/scientific.ts';
+import { scientificParts } from '@/features/docs/lib/scientificParts.ts';
 
 const FIGURES = figures();
 
 const { descent, leastSquares } = FIGURES;
 
-const LEAST_SQUARES_SLOPE = fixed(leastSquares.theta1, 12).replace('-', '−');
-const DESCENT_SLOPE = fixed(descent.theta1, 12).replace('-', '−');
+const COMPONENTS = { code: <code /> };
 
 export const PROJECT: DocStep[] = [
 	{
 		id: 'project-normalize',
 		sectionId: 'project',
-		title: 'Normaliser le kilométrage',
+		title: <Trans i18nKey="theory.project.normalize.title" ns="docs" />,
 		aside: (
-			<Formula>{`x_norm = (x − min) / (max − min)      ∈ [0, 1]
-
-après l'entraînement :
-θ0 = θ0n − θ1n · min / (max − min)
-θ1 = θ1n / (max − min)`}</Formula>
+			<Formula>
+				<Trans i18nKey="theory.project.normalize.formula" ns="docs" />
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					Les km vont de {thousands(FIGURES.kmMin)} à {thousands(FIGURES.kmMax)}. Le coût est alors
-					des milliards de fois plus courbé selon <code>θ1</code>
-					que selon <code>θ0</code> (la moyenne de <code>x²</code> vaut{' '}
-					{scientific(FIGURES.meanSquaredKm)}) : aucun α ne convient aux deux.
+					<Trans
+						i18nKey="theory.project.normalize.p1"
+						ns="docs"
+						values={{
+							kmMin: FIGURES.kmMin,
+							kmMax: FIGURES.kmMax,
+							...scientificParts(FIGURES.meanSquaredKm),
+						}}
+						components={COMPONENTS}
+					/>
 				</p>
 				<p>
-					On ramène donc les km dans <code>[0, 1]</code> pour l'entraînement, puis on convertit les
-					θ appris vers les km bruts. La prédiction applique ensuite la formule du sujet telle
-					quelle.
+					<Trans i18nKey="theory.project.normalize.p2" ns="docs" components={COMPONENTS} />
 				</p>
 			</>
 		),
@@ -43,24 +43,34 @@ après l'entraînement :
 	{
 		id: 'project-verify',
 		sectionId: 'project',
-		title: 'Vérifier le résultat',
+		title: <Trans i18nKey="theory.project.verify.title" ns="docs" />,
 		aside: (
-			<Formula>{`                  θ0             θ1
-moindres carrés   ${fixed(leastSquares.theta0, 9)}  ${LEAST_SQUARES_SLOPE}
-descente          ${fixed(descent.theta0, 9)}  ${DESCENT_SLOPE}
-
-R² = ${fixed(FIGURES.r2, 3)}`}</Formula>
+			<Formula>
+				<Trans
+					i18nKey="theory.project.verify.formula"
+					ns="docs"
+					values={{
+						leastSquaresTheta0: leastSquares.theta0,
+						leastSquaresTheta1: Math.abs(leastSquares.theta1),
+						descentTheta0: descent.theta0,
+						descentTheta1: Math.abs(descent.theta1),
+						r2: FIGURES.r2,
+					}}
+				/>
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					La solution exacte des moindres carrés n'est pas utilisée par le programme, mais elle sert
-					de témoin : après {thousands(FIGURES.iterations)} itérations à{' '}
-					<code>α = {FIGURES.learningRate}</code>, la descente tombe dessus.
+					<Trans
+						i18nKey="theory.project.verify.p1"
+						ns="docs"
+						values={{ iterations: FIGURES.iterations, learningRate: FIGURES.learningRate }}
+						components={COMPONENTS}
+					/>
 				</p>
 				<p>
-					Le R² indique que la droite explique 73 % de la variance des prix. Le reste dépend de ce
-					que le modèle ignore : âge, marque, état.
+					<Trans i18nKey="theory.project.verify.p2" ns="docs" />
 				</p>
 			</>
 		),
