@@ -1,32 +1,40 @@
+import { Trans } from 'react-i18next';
 import { Formula } from '@/features/docs/components/presenters/Formula.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
-import { thousands } from '@/features/docs/lib/thousands.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 
 const FIGURES = figures();
 
 const [FIRST, SECOND] = FIGURES.firstSamples;
 
+const ERROR_EXAMPLE = {
+	realPrice: 6000,
+	lowPrice: 5000,
+	highPrice: 7000,
+	errorSize: 1000,
+	squaredError: 1_000_000,
+};
+
+const COMPONENTS = { strong: <strong />, code: <code /> };
+
 export const REGRESSION: DocStep[] = [
 	{
 		id: 'regression-steps',
 		sectionId: 'regression',
-		label: 'Apprentissage supervisé',
-		title: 'Les 4 étapes',
+		label: <Trans i18nKey="theory.regression.steps.label" ns="docs" />,
+		title: <Trans i18nKey="theory.regression.steps.title" ns="docs" />,
 		aside: (
-			<Formula>{`1. un dataset    (x, y)
-2. un modèle     f(x), avec des paramètres θ
-3. une fonction coût   J(θ)
-4. un algorithme qui minimise J`}</Formula>
+			<Formula>
+				<Trans i18nKey="theory.regression.steps.formula" ns="docs" />
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					Tout problème d'apprentissage supervisé se résout avec les quatre mêmes briques. La vidéo
-					conseille de les écrire sur papier avant de coder, avec les dimensions du dataset.
+					<Trans i18nKey="theory.regression.steps.p1" ns="docs" components={COMPONENTS} />
 				</p>
 				<p>
-					Ici : le prix d'une voiture à partir de son kilométrage. La suite les prend dans l'ordre.
+					<Trans i18nKey="theory.regression.steps.p2" ns="docs" components={COMPONENTS} />
 				</p>
 			</>
 		),
@@ -34,25 +42,35 @@ export const REGRESSION: DocStep[] = [
 	{
 		id: 'regression-dataset',
 		sectionId: 'regression',
-		label: 'Étape 1',
-		title: 'Le dataset',
+		label: <Trans i18nKey="theory.regression.dataset.label" ns="docs" />,
+		title: <Trans i18nKey="theory.regression.dataset.title" ns="docs" />,
 		aside: (
-			<Formula>{`m = ${FIGURES.sampleCount}   exemples (lignes)
-n = 1    feature  (le km)
-
-x[1] = ${thousands(FIRST.km)} km   y[1] = ${thousands(FIRST.price)} €
-x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
-…`}</Formula>
+			<Formula>
+				<Trans
+					i18nKey="theory.regression.dataset.formula"
+					ns="docs"
+					values={{
+						sampleCount: FIGURES.sampleCount,
+						firstKm: FIRST.km,
+						firstPrice: FIRST.price,
+						secondKm: SECOND.km,
+						secondPrice: SECOND.price,
+					}}
+				/>
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					<code>data.csv</code> contient {FIGURES.sampleCount} voitures. Chaque ligne est un exemple
-					: une feature <code>x</code> (le kilométrage) et une target <code>y</code> (le prix).
+					<Trans
+						i18nKey="theory.regression.dataset.p1"
+						ns="docs"
+						values={{ sampleCount: FIGURES.sampleCount }}
+						components={COMPONENTS}
+					/>
 				</p>
 				<p>
-					On note <code>m</code> le nombre d'exemples, <code>n</code> le nombre de features, et{' '}
-					<code>x[i]</code>, <code>y[i]</code> le i-ème exemple.
+					<Trans i18nKey="theory.regression.dataset.p2" ns="docs" components={COMPONENTS} />
 				</p>
 			</>
 		),
@@ -60,18 +78,20 @@ x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 	{
 		id: 'regression-model',
 		sectionId: 'regression',
-		label: 'Étape 2',
-		title: 'Le modèle',
-		aside: <Formula>f(x) = θ0 + θ1 · x</Formula>,
+		label: <Trans i18nKey="theory.regression.model.label" ns="docs" />,
+		title: <Trans i18nKey="theory.regression.model.title" ns="docs" />,
+		aside: (
+			<Formula>
+				<Trans i18nKey="theory.regression.model.formula" ns="docs" />
+			</Formula>
+		),
 		children: (
 			<>
 				<p>
-					On impose à la machine la forme du modèle : une droite. <code>θ0</code> est le prix à 0
-					km, <code>θ1</code> la variation du prix par km.
+					<Trans i18nKey="theory.regression.model.p1" ns="docs" components={COMPONENTS} />
 				</p>
 				<p>
-					La machine ne connaît pas ces paramètres : c'est à elle de les trouver. Elle part de{' '}
-					<code>θ0 = θ1 = 0</code>, une droite plate à 0 €, très loin des points.
+					<Trans i18nKey="theory.regression.model.p2" ns="docs" components={COMPONENTS} />
 				</p>
 			</>
 		),
@@ -79,43 +99,41 @@ x[2] = ${thousands(SECOND.km)} km   y[2] = ${thousands(SECOND.price)} €
 	{
 		id: 'regression-error',
 		sectionId: 'regression',
-		label: 'Étape 3',
-		title: "Mesurer l'erreur",
+		label: <Trans i18nKey="theory.regression.error.label" ns="docs" />,
+		title: <Trans i18nKey="theory.regression.error.title" ns="docs" />,
 		aside: (
-			<Formula>{`erreur[i] = f(x[i]) − y[i]
-
-prix réel   6 000 €
-prédit      5 000 €   → erreur −1 000
-prédit      7 000 €   → erreur +1 000
-au carré               → 1 000 000 dans les deux cas`}</Formula>
+			<Formula>
+				<Trans i18nKey="theory.regression.error.formula" ns="docs" values={ERROR_EXAMPLE} />
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					Pour chaque voiture, l'erreur est l'écart entre le prix prédit et le prix réel. Elle peut
-					être négative : on la met <strong>au carré</strong> pour que seule sa taille compte.
+					<Trans i18nKey="theory.regression.error.p1" ns="docs" components={COMPONENTS} />
 				</p>
-				<p>Le carré pénalise aussi davantage les grosses erreurs que les petites.</p>
+				<p>
+					<Trans i18nKey="theory.regression.error.p2" ns="docs" components={COMPONENTS} />
+				</p>
 			</>
 		),
 	},
 	{
 		id: 'regression-cost',
 		sectionId: 'regression',
-		label: 'Étape 3',
-		title: 'La fonction coût',
-		aside: <Formula>J(θ0, θ1) = 1/(2m) · Σ ( f(x[i]) − y[i] )²</Formula>,
+		label: <Trans i18nKey="theory.regression.cost.label" ns="docs" />,
+		title: <Trans i18nKey="theory.regression.cost.title" ns="docs" />,
+		aside: (
+			<Formula>
+				<Trans i18nKey="theory.regression.cost.formula" ns="docs" />
+			</Formula>
+		),
 		children: (
 			<>
 				<p>
-					On résume toutes ces erreurs en un seul nombre : la moyenne des erreurs au carré, l'
-					<strong>erreur quadratique moyenne</strong> (MSE). Le <code>½</code> sert seulement à
-					simplifier la dérivée.
+					<Trans i18nKey="theory.regression.cost.p1" ns="docs" components={COMPONENTS} />
 				</p>
 				<p>
-					<code>J</code> ne dépend que de <code>θ0</code> et <code>θ1</code> : le dataset, lui, ne
-					change pas. Trouver la meilleure droite revient à trouver les θ qui minimisent{' '}
-					<code>J</code>.
+					<Trans i18nKey="theory.regression.cost.p2" ns="docs" components={COMPONENTS} />
 				</p>
 			</>
 		),
@@ -123,22 +141,20 @@ au carré               → 1 000 000 dans les deux cas`}</Formula>
 	{
 		id: 'regression-minimize',
 		sectionId: 'regression',
-		label: 'Étape 4',
-		title: 'Minimiser le coût',
+		label: <Trans i18nKey="theory.regression.minimize.label" ns="docs" />,
+		title: <Trans i18nKey="theory.regression.minimize.title" ns="docs" />,
 		aside: (
-			<Formula>{`moindres carrés    J'(θ) = 0, résolu d'un coup
-descente de gradient   petits pas, répétés`}</Formula>
+			<Formula>
+				<Trans i18nKey="theory.regression.minimize.formula" ns="docs" />
+			</Formula>
 		),
 		children: (
 			<>
 				<p>
-					<code>J</code> est une somme de carrés : sa courbe est un bol (une fonction convexe), avec
-					un seul minimum.
+					<Trans i18nKey="theory.regression.minimize.p1" ns="docs" components={COMPONENTS} />
 				</p>
 				<p>
-					On peut le trouver directement avec les moindres carrés (là où la dérivée s'annule), mais
-					ça demande d'inverser une matrice, beaucoup trop coûteux avec des millions d'exemples. En
-					machine learning on utilise la descente de gradient, et le sujet l'impose.
+					<Trans i18nKey="theory.regression.minimize.p2" ns="docs" components={COMPONENTS} />
 				</p>
 			</>
 		),

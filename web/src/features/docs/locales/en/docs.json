@@ -105,6 +105,50 @@
 				"p2": "It is what gives the formulas of the subject: the squared error is differentiated into <code>2 × error</code>, multiplied by <code>1</code> for <code>θ0</code> and by <code>x</code> for <code>θ1</code>."
 			}
 		},
+		"regression": {
+			"steps": {
+				"label": "Supervised learning",
+				"title": "The 4 steps",
+				"formula": "1. a dataset    (x, y)\n2. a model      f(x), with parameters θ\n3. a cost function   J(θ)\n4. an algorithm that minimizes J",
+				"p1": "Every supervised learning problem is solved with the same four building blocks. The video recommends writing them down on paper before coding, along with the dimensions of the dataset.",
+				"p2": "Here: the price of a car from its mileage. What follows takes them in order."
+			},
+			"dataset": {
+				"label": "Step 1",
+				"title": "The dataset",
+				"formula": "m = {{sampleCount, number}}   examples (rows)\nn = 1    feature  (the km)\n\nx[1] = {{firstKm, number}} km   y[1] = {{firstPrice, number}} €\nx[2] = {{secondKm, number}} km   y[2] = {{secondPrice, number}} €\n…",
+				"p1": "<code>data.csv</code> contains {{sampleCount, number}} cars. Each row is an example: a feature <code>x</code> (the mileage) and a target <code>y</code> (the price).",
+				"p2": "We write <code>m</code> for the number of examples, <code>n</code> for the number of features, and <code>x[i]</code>, <code>y[i]</code> for the i-th example."
+			},
+			"model": {
+				"label": "Step 2",
+				"title": "The model",
+				"formula": "f(x) = θ0 + θ1 · x",
+				"p1": "We impose the shape of the model on the machine: a line. <code>θ0</code> is the price at 0 km, <code>θ1</code> the change in price per km.",
+				"p2": "The machine does not know these parameters: it has to find them itself. It starts from <code>θ0 = θ1 = 0</code>, a flat line at 0 €, very far from the points."
+			},
+			"error": {
+				"label": "Step 3",
+				"title": "Measuring the error",
+				"formula": "error[i] = f(x[i]) − y[i]\n\nreal price   {{realPrice, number}} €\npredicted    {{lowPrice, number}} €   → error −{{errorSize, number}}\npredicted    {{highPrice, number}} €   → error +{{errorSize, number}}\nsquared                → {{squaredError, number}} in both cases",
+				"p1": "For each car, the error is the gap between the predicted price and the real price. It can be negative: we <strong>square</strong> it so that only its size matters.",
+				"p2": "Squaring also penalizes large errors more than small ones."
+			},
+			"cost": {
+				"label": "Step 3",
+				"title": "The cost function",
+				"formula": "J(θ0, θ1) = 1/(2m) · Σ ( f(x[i]) − y[i] )²",
+				"p1": "We sum up all these errors in a single number: the mean of the squared errors, the <strong>mean squared error</strong> (MSE). The <code>½</code> is only there to simplify the derivative.",
+				"p2": "<code>J</code> only depends on <code>θ0</code> and <code>θ1</code>: the dataset does not change. Finding the best line comes down to finding the θ that minimize <code>J</code>."
+			},
+			"minimize": {
+				"label": "Step 4",
+				"title": "Minimizing the cost",
+				"formula": "least squares      J'(θ) = 0, solved in one go\ngradient descent   small steps, repeated",
+				"p1": "<code>J</code> is a sum of squares: its curve is a bowl (a convex function), with a single minimum.",
+				"p2": "We could find it directly with least squares (where the derivative vanishes), but that requires inverting a matrix, far too costly with millions of examples. In machine learning we use gradient descent, and the subject requires it."
+			}
+		},
 		"descent": {
 			"valley": {
 				"title": "Lost in the mountains",
