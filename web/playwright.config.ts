@@ -12,6 +12,7 @@ export default defineConfig({
 	use: {
 		baseURL: URL,
 		viewport: { width: 1400, height: 900 },
+		locale: 'fr-FR',
 		reducedMotion: 'no-preference',
 		actionTimeout: 20_000,
 		trace: 'retain-on-failure',

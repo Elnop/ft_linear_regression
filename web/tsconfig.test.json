@@ -14,11 +14,13 @@
 		"src",
 		"test",
 		"../core",
+		"node_modules/.cache/i18next",
 		"vite.config.ts",
 		"vitest.config.ts",
 		"vitest.setup.ts",
 		"oxlint.config.ts",
-		"playwright.config.ts"
+		"playwright.config.ts",
+		"i18next.config.ts"
 	],
 	"exclude": []
 }

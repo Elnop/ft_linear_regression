@@ -7,5 +7,5 @@
 			"@dataset": ["../data.csv"]
 		}
 	},
-	"include": ["src", "../core"]
+	"include": ["src", "../core", "node_modules/.cache/i18next"]
 }
