@@ -8,7 +8,7 @@ import { codeBlocks } from '@/features/docs/lib/codeBlocks.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 import { theoryHref } from '@/features/docs/lib/theoryHref.ts';
 
-const NORMALIZE_SPLIT = 16;
+export const NORMALIZE_SPLIT = 16;
 const METRICS_SPLIT = 19;
 
 const FIGURES = figures();

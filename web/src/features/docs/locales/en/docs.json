@@ -274,6 +274,17 @@
 				"costBody": "The sum is divided by <code>2m</code>, so the cost is J = MSE / 2, half the mean squared error. The <code>½</code> simplifies the derivative. It is {{initialCost, number}} at θ = 0 and {{finalCost, number}} after the training. See <link>the cost function</link>."
 			}
 		},
+		"denormalize": {
+			"title": "Back to kilometres",
+			"blocks": {
+				"head": "<strong>In short:</strong> <code>denormalizeThetas</code> turns the θ learned on normalized mileages into the θ for real mileages. The subject imposes its formulas on the <code>mileage</code>, but we train on the normalized mileage: this function is what reconciles the two.",
+				"returnOpen": "The return is going to show that the conversion is exact, not approximate.",
+				"theta0Formula": "price = θ0n + θ1n · (x − mean) / std\n      = (θ0n − θ1n · mean / std) + (θ1n / std) · x",
+				"theta0": "A line on the normalized mileage is still a line on the real one: expanding it shows that the intercept is <code>θ0n − θ1n · mean / std</code>, this line of code. Here θ0n = {{n0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, θ1n = {{n1, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, mean = {{mean, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} and std = {{std, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} give θ0 = {{d0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}.",
+				"theta1": "The slope is <code>θ1n / std</code>, the coefficient of <code>x</code> in the same expansion: θ1 = {{d1, number(minimumFractionDigits: 6; maximumFractionDigits: 6)}}. The price is the same for every mileage, only written in other units, so the errors, the cost J and its minimum are the same: the minimum found on the normalized mileages is also the minimum on the real ones.",
+				"close": "<code>trainSteps</code> calls this function at each iteration: the normalized θ never leave <code>core/</code>, and <code>estimatePrice</code> is used as is on the real mileage, as the subject asks. See <link>checking the result</link>."
+			}
+		},
 		"gradientStep": {
 			"title": "One descent step",
 			"blocks": {

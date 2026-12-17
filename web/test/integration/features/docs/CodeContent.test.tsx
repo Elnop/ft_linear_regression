@@ -72,6 +72,7 @@ test('the code steps are listed in section order', () => {
 		'code-has-diverged',
 		'code-has-finite-thetas',
 		'code-max-stable-rate',
+		'code-denormalize',
 	]);
 });
 
