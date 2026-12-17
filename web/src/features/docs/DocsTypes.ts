@@ -12,7 +12,7 @@ export type DocStep = {
 	title: ReactNode;
 	aside: ReactNode;
 	children: ReactNode;
-	blocks?: CodeBlock[];
+	card?: CodeCard;
 };
 
 export type TabId = (typeof TABS)[number];
@@ -26,11 +26,7 @@ type AnnotatedToken = { text: string; color?: string; hover?: string };
 
 export type AnnotatedLine = AnnotatedToken[];
 
-export type CodeBlockPart = { lines: number; explanation: ReactNode };
-
-export type CodeBlock = { file: string; lines: AnnotatedLine[]; explanation: ReactNode };
-
-export type LineRange = { from?: number; to?: number };
+export type CodeCard = { file: string; lines: AnnotatedLine[]; explanation: ReactNode };
 
 export type CodeCell = { key: string; text: string; style?: CSSProperties; hover?: string };
 

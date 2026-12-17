@@ -1,5 +1,7 @@
-import { mae, r2, rmse } from '@core/metrics.ts';
-import { trainSteps } from '@core/trainSteps.ts';
+import { mae } from '@core/metrics/mae.ts';
+import { r2 } from '@core/metrics/r2.ts';
+import { rmse } from '@core/metrics/rmse.ts';
+import { trainSteps } from '@core/training/trainSteps.ts';
 import type { Sample, TrainOptions } from '@core/types/CoreTypes.ts';
 import { TrainingRecorder } from '@/features/graffiti/features/animation-director/lib/TrainingRecorder.ts';
 import type { Training } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';

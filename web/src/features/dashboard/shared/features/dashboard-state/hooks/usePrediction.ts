@@ -1,4 +1,4 @@
-import { parseMileage } from '@core/parseMileage.ts';
+import { parseMileage } from '@core/dataset/parseMileage.ts';
 import { useMemo } from 'react';
 import { displayableEstimate } from '@/features/dashboard/shared/features/dashboard-state/lib/displayableEstimate.ts';
 import { normalizeMileage } from '@/features/dashboard/shared/features/dashboard-state/lib/normalizeMileage.ts';

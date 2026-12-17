@@ -16,22 +16,64 @@ const CORE_FILES = Object.entries(CORE_SOURCES).map(([key, source]) => ({
 	source: source,
 }));
 
-const CODE_BLOCKS = CODE.flatMap((step) => step.blocks ?? []);
+const CARDS = CODE.flatMap((step) => (step.card ? [step.card] : []));
 
 test('core/ has files to show', () => {
 	expect(CORE_FILES.length).toBeGreaterThan(0);
 });
 
-test.each(CORE_FILES)('$file is shown whole, in order, by the code steps', ({ file, source }) => {
-	const blocks = CODE_BLOCKS.filter((block) => block.file === file);
-	expect(blocks.length).toBeGreaterThan(0);
-	expect(textOfLines(blocks.flatMap((block) => block.lines))).toBe(source);
+test.each(CORE_FILES)('$file has exactly one card showing it whole', ({ file, source }) => {
+	const cards = CARDS.filter((card) => card.file === file);
+	expect(cards).toHaveLength(1);
+	expect(textOfLines(cards[0].lines)).toBe(source);
 });
 
-test('every block names a file of core/', () => {
+test('every card names a file of core/', () => {
 	const files = CORE_FILES.map((entry) => entry.file);
-	for (const block of CODE_BLOCKS) {
-		expect(files).toContain(block.file);
+	for (const card of CARDS) {
+		expect(files).toContain(card.file);
+	}
+});
+
+test('the cards follow the sections, one per file of core/', () => {
+	expect(CARDS.map((card) => card.file)).toStrictEqual([
+		'dataset/parseDataset.ts',
+		'dataset/parseMileage.ts',
+		'types/CoreTypes.ts',
+		'model/estimatePrice.ts',
+		'scaling/computeScale.ts',
+		'scaling/normalizeSamples.ts',
+		'metrics/errors/errors.ts',
+		'metrics/errors/sumOfSquaredErrors.ts',
+		'metrics/mean.ts',
+		'metrics/cost.ts',
+		'training/gradientStep.ts',
+		'training/trainSteps.ts',
+		'configs/TrainingConfig.ts',
+		'guards/hasFiniteThetas.ts',
+		'guards/hasDiverged.ts',
+		'guards/maxStableLearningRate.ts',
+		'scaling/denormalizeThetas.ts',
+		'metrics/rmse.ts',
+		'metrics/mae.ts',
+		'metrics/r2.ts',
+	]);
+});
+
+function follows(node: Node | null, other: Node | null) {
+	return Boolean(
+		node && other && node.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING,
+	);
+}
+
+test('every card shows its code before its text', async () => {
+	const aside = await render(<>{CODE.map((step) => step.aside)}</>);
+	const cards = [...aside.container.querySelectorAll('.documentation-function-card')];
+	expect(cards).toHaveLength(CARDS.length);
+	for (const card of cards) {
+		const code = card.querySelector('pre');
+		const text = card.querySelector('.documentation-function-text');
+		expect(follows(code, text)).toBe(true);
 	}
 });
 
@@ -58,18 +100,24 @@ test('the code steps are listed in section order', () => {
 		'code-cli',
 		'code-parse-dataset',
 		'code-parse-mileage',
-		'code-estimate',
 		'code-types',
-		'code-scale',
+		'code-estimate',
+		'code-compute-scale',
+		'code-normalize-samples',
+		'code-errors',
+		'code-sum-of-squared-errors',
+		'code-mean',
 		'code-cost',
 		'code-gradient',
 		'code-train',
 		'code-defaults',
-		'code-has-diverged',
 		'code-has-finite-thetas',
+		'code-has-diverged',
 		'code-max-stable-rate',
 		'code-denormalize',
-		'code-evaluate',
+		'code-rmse',
+		'code-mae',
+		'code-r2',
 	]);
 });
 
@@ -94,13 +142,13 @@ test('every function opening gets one in-short sentence', async () => {
 		['fr', 'En bref :'],
 	]) {
 		await getI18n().changeLanguage(language);
-		for (const step of CODE.filter((candidate) => candidate.blocks)) {
-			const blocks = step.blocks ?? [];
-			const functions = blocks
-				.flatMap((block) => block.lines)
-				.filter((line) => openings.test(textOfLines([line]))).length;
-			const explanations = await render(<>{blocks.map((block) => block.explanation)}</>);
-			const sentences = (explanations.container.textContent ?? '').split(marker).length - 1;
+		for (const step of CODE.filter((candidate) => candidate.card)) {
+			const card = step.card;
+			const functions = (card?.lines ?? []).filter((line) =>
+				openings.test(textOfLines([line])),
+			).length;
+			const explanation = await render(<>{card?.explanation}</>);
+			const sentences = (explanation.container.textContent ?? '').split(marker).length - 1;
 			expect(sentences, `${step.id} in ${language}`).toBe(functions);
 		}
 	}
@@ -111,7 +159,7 @@ test.each(['en', 'fr'])(
 	async (language) => {
 		await getI18n().changeLanguage(language);
 		const aside = await render(<>{CODE.map((step) => step.aside)}</>);
-		const links = [...aside.container.querySelectorAll('.documentation-block-text a')];
+		const links = [...aside.container.querySelectorAll('.documentation-function-text a')];
 		expect(links.length).toBeGreaterThan(0);
 		expect(aside.container.textContent).not.toContain('<theory');
 		for (const link of links) {

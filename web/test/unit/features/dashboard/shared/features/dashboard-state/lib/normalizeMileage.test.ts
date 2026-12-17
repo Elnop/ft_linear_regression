@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { parseMileage } from '@core/parseMileage.ts';
+import { parseMileage } from '@core/dataset/parseMileage.ts';
 import { normalizeMileage } from '@/features/dashboard/shared/features/dashboard-state/lib/normalizeMileage.ts';
 
 test('reads mileages typed the french way', () => {

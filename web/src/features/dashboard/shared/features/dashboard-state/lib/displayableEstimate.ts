@@ -1,4 +1,4 @@
-import { estimatePrice } from '@core/estimatePrice.ts';
+import { estimatePrice } from '@core/model/estimatePrice.ts';
 import type { Thetas } from '@core/types/CoreTypes.ts';
 
 const DISPLAYABLE_LIMIT = 1e7;

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { parseDataset } from '@core/parseDataset.ts';
+import { parseDataset } from '@core/dataset/parseDataset.ts';
 import { DATA } from '@/shared/features/regression/configs/DatasetConfig.ts';
 
 test('two identical rows get two distinct line identifiers', () => {

@@ -1,7 +1,10 @@
 import { DEFAULT_TRAIN } from '@core/configs/TrainingConfig.ts';
-import { estimatePrice } from '@core/estimatePrice.ts';
-import { mae, mean, r2, rmse } from '@core/metrics.ts';
-import { trainSteps } from '@core/trainSteps.ts';
+import { estimatePrice } from '@core/model/estimatePrice.ts';
+import { mae } from '@core/metrics/mae.ts';
+import { mean } from '@core/metrics/mean.ts';
+import { r2 } from '@core/metrics/r2.ts';
+import { rmse } from '@core/metrics/rmse.ts';
+import { trainSteps } from '@core/training/trainSteps.ts';
 import type { Sample, Thetas, TrainOptions, TrainStep } from '@core/types/CoreTypes.ts';
 import { normalizedFigures } from '@/features/docs/lib/normalizedFigures.ts';
 import type { DocFigures } from '@/features/docs/DocsTypes.ts';

@@ -1,6 +1,6 @@
 import { createInterface } from 'node:readline';
-import { estimatePrice } from '../core/estimatePrice.ts';
-import { parseMileage } from '../core/parseMileage.ts';
+import { estimatePrice } from '../core/model/estimatePrice.ts';
+import { parseMileage } from '../core/dataset/parseMileage.ts';
 import { readModel } from './model.ts';
 import { fail } from './process.ts';
 

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { parseDataset } from '../core/parseDataset.ts';
+import { parseDataset } from '../core/dataset/parseDataset.ts';
 import type { DatasetSample } from '../core/types/CoreTypes.ts';
 import { errorCode, errorMessage, fail } from './process.ts';
 

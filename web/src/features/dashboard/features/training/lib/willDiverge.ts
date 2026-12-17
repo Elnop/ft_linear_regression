@@ -1,4 +1,4 @@
-import { maxStableLearningRate } from '@core/maxStableLearningRate.ts';
+import { maxStableLearningRate } from '@core/guards/maxStableLearningRate.ts';
 import { DATA } from '@/shared/features/regression/configs/DatasetConfig.ts';
 
 const DIVERGENCE_LEARNING_RATE = maxStableLearningRate(DATA);

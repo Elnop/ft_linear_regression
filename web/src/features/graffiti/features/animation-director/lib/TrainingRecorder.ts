@@ -1,5 +1,5 @@
 import type { CostPoint, TrainStep } from '@core/types/CoreTypes.ts';
-import { hasDiverged } from '@core/hasDiverged.ts';
+import { hasDiverged } from '@core/guards/hasDiverged.ts';
 import type { Training } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
 
 const DENSE_HISTORY_UNTIL = 64;

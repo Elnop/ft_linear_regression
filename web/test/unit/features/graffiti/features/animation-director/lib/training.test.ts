@@ -1,6 +1,6 @@
 import raw from '@dataset?raw';
 import { expect, test } from 'vitest';
-import { parseDataset } from '@core/parseDataset.ts';
+import { parseDataset } from '@core/dataset/parseDataset.ts';
 import { fingerprint } from '@test-support/fingerprint.ts';
 import {
 	isFinalPass,

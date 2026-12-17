@@ -8,7 +8,7 @@ test(
 	async ({ page }) => {
 		await openApp(page);
 		await page.getByRole('tab', { name: 'Code' }).click();
-		const link = page.locator('.documentation-block-text a').first();
+		const link = page.locator('.documentation-function-text a').first();
 		const target = (await link.getAttribute('href'))?.slice(1) ?? '';
 		await link.click();
 		await expect(page.getByRole('tab', { name: 'Théorie' })).toHaveAttribute(
@@ -29,10 +29,10 @@ test.describe('on a narrow screen', () => {
 		async ({ page }) => {
 			await openApp(page);
 			await page.getByRole('tab', { name: 'Code' }).click();
-			const row = page.locator('.documentation-block-row').first();
+			const row = page.locator('.documentation-function-card').first();
 			await row.scrollIntoViewIfNeeded();
 			const code = await row.locator('.documentation-code').first().boundingBox();
-			const text = await row.locator('.documentation-block-text').boundingBox();
+			const text = await row.locator('.documentation-function-text').boundingBox();
 			expect(code).not.toBeNull();
 			expect(text).not.toBeNull();
 			expect(code!.y + code!.height).toBeLessThanOrEqual(text!.y);

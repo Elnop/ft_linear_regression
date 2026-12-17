@@ -61,7 +61,7 @@ Estimated price: 6354.70
 Equivalent without npm: `node cli/predict.ts`.
 
 - If `model.json` does not exist (no training yet), `θ0 = θ1 = 0` and the estimated price is `0.00`, as the subject requires.
-- The mileage must be a positive decimal number written plainly: `42`, `42.5`. The notations `1e5` or `0x10` are deliberately rejected. The rule is written only once, in `parseMileage` ([`core/parseMileage.ts`](../core/parseMileage.ts)), and the web app uses the same one for its prediction field.
+- The mileage must be a positive decimal number written plainly: `42`, `42.5`. The notations `1e5` or `0x10` are deliberately rejected. The rule is written only once, in `parseMileage` ([`core/dataset/parseMileage.ts`](../core/dataset/parseMileage.ts)), and the web app uses the same one for its prediction field.
 
 ## `precision` (bonus)
 

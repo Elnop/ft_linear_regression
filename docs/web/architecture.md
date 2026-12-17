@@ -114,7 +114,7 @@ Each level puts its files in the same folders:
 
 A category folder that contains only one file disappears and the file moves up one level. `check-tree` checks it, and also rejects two CSS files in the same folder without `styles/`, and a CSS file placed next to a `styles/` folder.
 
-- A file that exports only one thing carries its name (`hexToRgb.ts`, `PaintEngine.ts`, `splitBlocks.ts`).
+- A file that exports only one thing carries its name (`hexToRgb.ts`, `PaintEngine.ts`, `theoryHref.ts`).
 - A family of functions of the same trade shares a lowercase file named after that trade (`nozzle.ts`, `training.ts`, `animationPlaybackSelectors.ts`). Two different trades go in two files.
 - A store has the same shape everywhere: `xStore.ts` exports the store and its actions (`xActions`), and a `useX.ts` hook reads it.
 - The props of a component `X` have a type named `XProps`, never an object written in the signature.

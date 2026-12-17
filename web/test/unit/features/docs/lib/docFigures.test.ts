@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import raw from '@dataset?raw';
-import { parseDataset } from '@core/parseDataset.ts';
+import { parseDataset } from '@core/dataset/parseDataset.ts';
 import { docFigures } from '@/features/docs/lib/docFigures.ts';
 
 const figures = docFigures(parseDataset(raw));

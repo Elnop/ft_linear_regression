@@ -255,21 +255,41 @@
 				"variance": "La variance est la moyenne des carrés des écarts à la moyenne, divisée par <code>m</code> et non <code>m − 1</code> : c'est la variance de la population.",
 				"stdLine": "L'écart-type est la racine carrée de la variance : {{std, number}} km ici.",
 				"stdGuard": "Si tous les kilométrages sont égaux, l'écart-type vaut 0 et la division qui suit serait une division par zéro : une erreur claire est levée à la place.",
-				"scaleReturn": "Elle renvoie le couple <code>{ mean, std }</code>, fin de la fonction.",
+				"scaleReturn": "Elle renvoie le couple <code>{ mean, std }</code>, fin de la fonction."
+			}
+		},
+		"normalizeSamples": {
+			"title": "Normaliser les échantillons",
+			"blocks": {
 				"normalizeHead": "<strong>En bref :</strong> <code>normalizeSamples</code> transforme chaque kilométrage en z-score et laisse les prix intacts.",
 				"normalizeBody": "Chaque kilométrage devient <code>(km − mean) / std</code> : ensuite les kilométrages ont une moyenne de 0 et un écart-type de 1. Le premier devient {{firstNormalizedKm, number}}. Seuls les <code>km</code> changent, le <code>price</code> reste tel quel."
+			}
+		},
+		"errors": {
+			"title": "L'erreur de chaque échantillon",
+			"blocks": {
+				"errorsHead": "<strong>En bref :</strong> <code>errors</code> donne l'erreur de chaque échantillon. Elle n'est pas exportée : c'est une aide interne.",
+				"errorsBody": "Pour chaque échantillon, le prix prédit moins le prix réel : c'est l'<theory>erreur</theory>, négative quand la droite est trop basse."
+			}
+		},
+		"sumOfSquaredErrors": {
+			"title": "La somme des erreurs au carré",
+			"blocks": {
+				"sumHead": "<strong>En bref :</strong> <code>sumOfSquaredErrors</code> additionne les carrés de toutes les erreurs.",
+				"sumBody": "Chaque erreur est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation."
+			}
+		},
+		"mean": {
+			"title": "La moyenne",
+			"blocks": {
+				"imports": "Le fichier réutilise <code>estimatePrice</code> pour calculer la prédiction de chaque échantillon.",
+				"meanHead": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres.",
+				"meanBody": "La somme des valeurs divisée par leur nombre."
 			}
 		},
 		"cost": {
 			"title": "Mesurer l'erreur",
 			"blocks": {
-				"imports": "Le fichier réutilise <code>estimatePrice</code> pour calculer la prédiction de chaque échantillon.",
-				"meanHead": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres.",
-				"meanBody": "La somme des valeurs divisée par leur nombre.",
-				"errorsHead": "<strong>En bref :</strong> <code>errors</code> donne l'erreur de chaque échantillon. Elle n'est pas exportée : c'est une aide interne.",
-				"errorsBody": "Pour chaque échantillon, le prix prédit moins le prix réel : c'est l'<theory>erreur</theory>, négative quand la droite est trop basse.",
-				"sumHead": "<strong>En bref :</strong> <code>sumOfSquaredErrors</code> additionne les carrés de toutes les erreurs.",
-				"sumBody": "Chaque erreur est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation.",
 				"costHead": "<strong>En bref :</strong> <code>cost</code> est le nombre que la descente minimise.",
 				"costBody": "La somme est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> simplifie la dérivée. Il vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <theory>la fonction coût</theory>."
 			}
@@ -285,13 +305,23 @@
 				"close": "<code>trainSteps</code> appelle cette fonction à chaque itération : les θ normalisés ne sortent jamais de <code>core/</code>, et <code>estimatePrice</code> s'utilise tel quel sur le kilométrage réel, comme le demande le sujet. Voir <theory>vérifier le résultat</theory>."
 			}
 		},
-		"evaluate": {
-			"title": "Évaluer la droite",
+		"rmse": {
+			"title": "L'erreur typique",
 			"blocks": {
 				"rmseHead": "<strong>En bref :</strong> <code>rmse</code> donne l'erreur typique de la droite, en euros.",
-				"rmseBody": "La racine de la moyenne des erreurs au carré. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
+				"rmseBody": "La racine de la moyenne des erreurs au carré. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
+			}
+		},
+		"mae": {
+			"title": "L'erreur moyenne",
+			"blocks": {
 				"maeHead": "<strong>En bref :</strong> <code>mae</code> donne l'erreur moyenne de la droite, en euros.",
-				"maeBody": "La moyenne des erreurs en valeur absolue : chaque erreur compte pour sa taille, quel que soit son signe. Après l'entraînement, elle vaut {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. Elle n'est jamais au-dessus de <code>rmse</code>.",
+				"maeBody": "La moyenne des erreurs en valeur absolue : chaque erreur compte pour sa taille, quel que soit son signe. Après l'entraînement, elle vaut {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. Elle n'est jamais au-dessus de <code>rmse</code>."
+			}
+		},
+		"r2": {
+			"title": "La part de variance expliquée",
+			"blocks": {
 				"r2Head": "<strong>En bref :</strong> <code>r2</code> donne la part de la variance des prix que la droite explique.",
 				"r2Prices": "On prend les prix et leur moyenne. Le modèle le plus simple qui soit prédirait toujours cette moyenne, quel que soit le kilométrage : ici {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
 				"r2Total": "La somme totale des carrés est l'erreur de ce modèle naïf : l'écart des prix à leur moyenne.",

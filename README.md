@@ -79,7 +79,7 @@ npm run web
 ## Structure
 
 ```
-core/    pure algorithm (hypothesis, gradient, normalization, metrics), no dependencies
+core/    pure algorithm, one function per file by domain (dataset, model, scaling, training, guards, metrics), no dependencies
 cli/     train, predict and precision programs
 web/     React app (bonus)
 docs/    detailed documentation

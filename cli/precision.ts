@@ -1,4 +1,7 @@
-import { mae, mean, r2, rmse } from '../core/metrics.ts';
+import { mae } from '../core/metrics/mae.ts';
+import { mean } from '../core/metrics/mean.ts';
+import { r2 } from '../core/metrics/r2.ts';
+import { rmse } from '../core/metrics/rmse.ts';
 import { parseCli } from './parseCli.ts';
 import { loadDataset } from './loadDataset.ts';
 import { readModel } from './model.ts';

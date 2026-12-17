@@ -255,21 +255,41 @@
 				"variance": "The variance is the mean of the squared distances to the mean, divided by <code>m</code> and not <code>m − 1</code>: it is the variance of the population.",
 				"stdLine": "The standard deviation is the square root of the variance: {{std, number}} km here.",
 				"stdGuard": "If all the mileages are equal, the standard deviation is 0 and the later division would be by zero: a clear error is thrown instead.",
-				"scaleReturn": "It returns the <code>{ mean, std }</code> pair, the end of the function.",
+				"scaleReturn": "It returns the <code>{ mean, std }</code> pair, the end of the function."
+			}
+		},
+		"normalizeSamples": {
+			"title": "Normalizing the samples",
+			"blocks": {
 				"normalizeHead": "<strong>In short:</strong> <code>normalizeSamples</code> turns every mileage into a z-score and leaves the prices untouched.",
 				"normalizeBody": "Each mileage becomes <code>(km − mean) / std</code>: afterwards the mileages have a mean of 0 and a standard deviation of 1. The first one becomes {{firstNormalizedKm, number}}. Only the <code>km</code> change, the <code>price</code> stays as it is."
+			}
+		},
+		"errors": {
+			"title": "The error of each sample",
+			"blocks": {
+				"errorsHead": "<strong>In short:</strong> <code>errors</code> gives the error of each sample. It is not exported: it is an internal helper.",
+				"errorsBody": "For each sample, the predicted price minus the real price: that is the <theory>error</theory>, negative when the line is too low."
+			}
+		},
+		"sumOfSquaredErrors": {
+			"title": "The sum of squared errors",
+			"blocks": {
+				"sumHead": "<strong>In short:</strong> <code>sumOfSquaredErrors</code> adds up the squares of all the errors.",
+				"sumBody": "Each error is squared before the sum, so the sign disappears and an overshoot counts like an undershoot."
+			}
+		},
+		"mean": {
+			"title": "The mean",
+			"blocks": {
+				"imports": "The file reuses <code>estimatePrice</code> to compute the prediction of each sample.",
+				"meanHead": "<strong>In short:</strong> <code>mean</code> computes the average of a list of numbers.",
+				"meanBody": "The sum of the values divided by their count."
 			}
 		},
 		"cost": {
 			"title": "Measuring the error",
 			"blocks": {
-				"imports": "The file reuses <code>estimatePrice</code> to compute the prediction of each sample.",
-				"meanHead": "<strong>In short:</strong> <code>mean</code> computes the average of a list of numbers.",
-				"meanBody": "The sum of the values divided by their count.",
-				"errorsHead": "<strong>In short:</strong> <code>errors</code> gives the error of each sample. It is not exported: it is an internal helper.",
-				"errorsBody": "For each sample, the predicted price minus the real price: that is the <theory>error</theory>, negative when the line is too low.",
-				"sumHead": "<strong>In short:</strong> <code>sumOfSquaredErrors</code> adds up the squares of all the errors.",
-				"sumBody": "Each error is squared before the sum, so the sign disappears and an overshoot counts like an undershoot.",
 				"costHead": "<strong>In short:</strong> <code>cost</code> is the number that the descent minimizes.",
 				"costBody": "The sum is divided by <code>2m</code>, so the cost is J = MSE / 2, half the mean squared error. The <code>½</code> simplifies the derivative. It is {{initialCost, number}} at θ = 0 and {{finalCost, number}} after the training. See <theory>the cost function</theory>."
 			}
@@ -285,13 +305,23 @@
 				"close": "<code>trainSteps</code> calls this function at each iteration: the normalized θ never leave <code>core/</code>, and <code>estimatePrice</code> is used as is on the real mileage, as the subject asks. See <theory>checking the result</theory>."
 			}
 		},
-		"evaluate": {
-			"title": "Evaluating the line",
+		"rmse": {
+			"title": "The typical error",
 			"blocks": {
 				"rmseHead": "<strong>In short:</strong> <code>rmse</code> gives the typical error of the line, in euros.",
-				"rmseBody": "The square root of the mean of the squared errors. It is in the same unit as the price, and squaring makes large errors weigh more than small ones. After the training, it is {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
+				"rmseBody": "The square root of the mean of the squared errors. It is in the same unit as the price, and squaring makes large errors weigh more than small ones. After the training, it is {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
+			}
+		},
+		"mae": {
+			"title": "The mean error",
+			"blocks": {
 				"maeHead": "<strong>In short:</strong> <code>mae</code> gives the mean error of the line, in euros.",
-				"maeBody": "The mean of the errors in absolute value: every error counts for its size, whatever its sign. After the training, it is {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. It is never above <code>rmse</code>.",
+				"maeBody": "The mean of the errors in absolute value: every error counts for its size, whatever its sign. After the training, it is {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. It is never above <code>rmse</code>."
+			}
+		},
+		"r2": {
+			"title": "The share of variance explained",
+			"blocks": {
 				"r2Head": "<strong>In short:</strong> <code>r2</code> gives the share of the variance of the prices that the line explains.",
 				"r2Prices": "We take the prices and their mean. The simplest model there is would always predict this mean, whatever the mileage: here {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
 				"r2Total": "The total sum of squares is the error of that naive model: how far the prices are from their mean.",

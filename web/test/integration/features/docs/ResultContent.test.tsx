@@ -25,8 +25,8 @@ test.each(['fr', 'en'] as const)(
 	async (language) => {
 		const { scale, descent, normalizedDescent } = figures();
 		await getI18n().changeLanguage(language);
-		const blocks = RESULT.find((step) => step.id === 'code-denormalize')?.blocks ?? [];
-		const explanations = await render(<>{blocks.map((block) => block.explanation)}</>);
+		const card = RESULT.find((step) => step.id === 'code-denormalize')?.card;
+		const explanations = await render(<>{card?.explanation}</>);
 		const text = explanations.container.textContent ?? '';
 		expect(text).toContain(formatter(language, 2).format(scale.std));
 		expect(text).toContain(formatter(language, 2).format(scale.mean));
@@ -43,8 +43,8 @@ test.each(['fr', 'en'] as const)(
 	async (language) => {
 		const { rmse, mae, meanPrice, r2 } = figures();
 		await getI18n().changeLanguage(language);
-		const blocks = RESULT.find((step) => step.id === 'code-evaluate')?.blocks ?? [];
-		const explanations = await render(<>{blocks.map((block) => block.explanation)}</>);
+		const cards = RESULT.filter((step) => step.sectionId === 'codeEvaluate');
+		const explanations = await render(<>{cards.map((step) => step.card?.explanation)}</>);
 		const text = explanations.container.textContent ?? '';
 		expect(text).toContain(formatter(language, 2).format(rmse));
 		expect(text).toContain(formatter(language, 2).format(mae));

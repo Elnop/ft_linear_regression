@@ -1,5 +1,5 @@
-import { estimatePrice } from '@core/estimatePrice.ts';
-import { hasFiniteThetas } from '@core/hasFiniteThetas.ts';
+import { estimatePrice } from '@core/model/estimatePrice.ts';
+import { hasFiniteThetas } from '@core/guards/hasFiniteThetas.ts';
 import type { Thetas } from '@core/types/CoreTypes.ts';
 
 import type { Rectangle, Vec2 } from '@/shared/features/scene/types/GeometryTypes.ts';

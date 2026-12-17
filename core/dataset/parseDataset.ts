@@ -1,4 +1,4 @@
-import type { DatasetSample } from './types/CoreTypes.ts';
+import type { DatasetSample } from '../types/CoreTypes.ts';
 
 function parseField(field: string, name: string, line: number): number {
 	const trimmed = field.trim();

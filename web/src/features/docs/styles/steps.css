@@ -12,7 +12,7 @@
 	border-top: 1px solid var(--glass-line);
 	scroll-margin-top: var(--space-24);
 }
-.documentation-step-blocks {
+.documentation-step-card {
 	grid-template-columns: minmax(0, 1fr);
 }
 .documentation .documentation-text h3 {
@@ -28,6 +28,7 @@
 	font-size: var(--text-sm);
 	letter-spacing: 0.02em;
 	color: var(--ink-dimmed);
+	overflow-wrap: anywhere;
 }
 .documentation-step-label span {
 	font-family: var(--marker);

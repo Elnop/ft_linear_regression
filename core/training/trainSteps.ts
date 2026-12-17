@@ -1,8 +1,10 @@
+import { hasDiverged } from '../guards/hasDiverged.ts';
+import { cost } from '../metrics/cost.ts';
+import { computeScale } from '../scaling/computeScale.ts';
+import { denormalizeThetas } from '../scaling/denormalizeThetas.ts';
+import { normalizeSamples } from '../scaling/normalizeSamples.ts';
 import { gradientStep } from './gradientStep.ts';
-import { cost } from './metrics.ts';
-import { computeScale, denormalizeThetas, normalizeSamples } from './normalize.ts';
-import { hasDiverged } from './hasDiverged.ts';
-import type { Sample, Thetas, TrainOptions, TrainStep } from './types/CoreTypes.ts';
+import type { Sample, Thetas, TrainOptions, TrainStep } from '../types/CoreTypes.ts';
 
 export function* trainSteps(data: Sample[], options: TrainOptions): Generator<TrainStep> {
 	const { learningRate, iterations } = options;

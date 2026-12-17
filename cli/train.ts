@@ -1,6 +1,6 @@
 import { DEFAULT_TRAIN } from '../core/configs/TrainingConfig.ts';
-import { hasDiverged } from '../core/hasDiverged.ts';
-import { trainSteps } from '../core/trainSteps.ts';
+import { hasDiverged } from '../core/guards/hasDiverged.ts';
+import { trainSteps } from '../core/training/trainSteps.ts';
 import type { TrainStep } from '../core/types/CoreTypes.ts';
 import { parseCli } from './parseCli.ts';
 import { loadDataset } from './loadDataset.ts';

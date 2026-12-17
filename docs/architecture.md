@@ -9,16 +9,12 @@ ft_linear_regression/
 ├── core/                     # pure computation, shared between CLI and web
 │   ├── types/CoreTypes.ts    # Sample, Thetas, TrainOptions, TrainStep
 │   ├── configs/TrainingConfig.ts # default settings (lr 0.05, 10,000 iterations), shared CLI / web
-│   ├── estimatePrice.ts      # the required hypothesis
-│   ├── gradientStep.ts       # one gradient descent step
-│   ├── normalize.ts          # z-score normalization and back to the original scale
-│   ├── metrics.ts            # mean, sum of squared errors, cost, RMSE, MAE, R²
-│   ├── hasFiniteThetas.ts    # shared by the training, the CLI and the web app
-│   ├── hasDiverged.ts        # non-finite θ or cost: stopping criterion of the training
-│   ├── maxStableLearningRate.ts # largest learning rate that converges on a dataset
-│   ├── parseMileage.ts       # mileage input, shared CLI / web
-│   ├── parseDataset.ts       # dataset parsing and validation
-│   └── trainSteps.ts         # training generator
+│   ├── dataset/              # parseDataset.ts (dataset parsing and validation), parseMileage.ts (mileage input, shared CLI / web)
+│   ├── model/estimatePrice.ts # the required hypothesis
+│   ├── scaling/              # computeScale.ts, normalizeSamples.ts, denormalizeThetas.ts (z-score and back to the original scale)
+│   ├── training/             # gradientStep.ts (one descent step), trainSteps.ts (training generator)
+│   ├── guards/               # hasFiniteThetas.ts, hasDiverged.ts (stopping criterion), maxStableLearningRate.ts
+│   └── metrics/              # mean.ts, cost.ts, rmse.ts, mae.ts, r2.ts, errors/errors.ts and errors/sumOfSquaredErrors.ts
 ├── cli/                      # mandatory part
 │   ├── process.ts            # fail(), errorCode()
 │   ├── parseCli.ts           # arguments, --help, usage errors
@@ -37,7 +33,7 @@ ft_linear_regression/
 
 ### `core/` depends on nothing
 
-`core/` only contains pure functions: no Node API (`fs`, `process`, `readline`), no npm dependency. This is what allows it to be used both:
+Each file of `core/` holds one exported function and is named after it; the files are grouped by domain in folders (`dataset/`, `model/`, `scaling/`, `training/`, `guards/`, `metrics/`). `core/` only contains pure functions: no Node API (`fs`, `process`, `readline`), no npm dependency. This is what allows it to be used both:
 
 - in the CLI, under Node;
 - in the browser, via Vite.
@@ -46,7 +42,7 @@ Input and output stay outside. For example, `parseDataset` receives the CSV text
 
 ### A single implementation of the algorithm
 
-The required hypothesis and training formula exist in a single place: `core/estimatePrice.ts` and `core/gradientStep.ts`. The CLI and the web app call these same functions. The evaluator only has two small files to read to check compliance with the subject.
+The required hypothesis and training formula exist in a single place: `core/model/estimatePrice.ts` and `core/training/gradientStep.ts`. The CLI and the web app call these same functions. The evaluator only has two small files to read to check compliance with the subject.
 
 ### No library does the computation
 

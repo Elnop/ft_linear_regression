@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { hasFiniteThetas } from '../core/hasFiniteThetas.ts';
+import { hasFiniteThetas } from '../core/guards/hasFiniteThetas.ts';
 import type { Thetas } from '../core/types/CoreTypes.ts';
 import { errorCode, fail } from './process.ts';
 

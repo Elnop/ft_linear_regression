@@ -1,8 +1,9 @@
 import { DEFAULT_TRAIN } from '@core/configs/TrainingConfig.ts';
-import { gradientStep } from '@core/gradientStep.ts';
-import { maxStableLearningRate } from '@core/maxStableLearningRate.ts';
-import { cost } from '@core/metrics.ts';
-import { computeScale, normalizeSamples } from '@core/normalize.ts';
+import { gradientStep } from '@core/training/gradientStep.ts';
+import { maxStableLearningRate } from '@core/guards/maxStableLearningRate.ts';
+import { cost } from '@core/metrics/cost.ts';
+import { computeScale } from '@core/scaling/computeScale.ts';
+import { normalizeSamples } from '@core/scaling/normalizeSamples.ts';
 import type { Sample, Scale, Thetas } from '@core/types/CoreTypes.ts';
 import type { DocFigures } from '@/features/docs/DocsTypes.ts';
 

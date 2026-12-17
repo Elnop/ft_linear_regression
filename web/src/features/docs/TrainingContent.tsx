@@ -1,14 +1,13 @@
-import gradientSource from '@core/gradientStep.ts?annotated';
-import trainSource from '@core/trainSteps.ts?annotated';
+import gradientSource from '@core/training/gradientStep.ts?annotated';
+import trainSource from '@core/training/trainSteps.ts?annotated';
 import defaultsSource from '@core/configs/TrainingConfig.ts?annotated';
-import divergedSource from '@core/hasDiverged.ts?annotated';
-import finiteSource from '@core/hasFiniteThetas.ts?annotated';
-import stableSource from '@core/maxStableLearningRate.ts?annotated';
+import divergedSource from '@core/guards/hasDiverged.ts?annotated';
+import finiteSource from '@core/guards/hasFiniteThetas.ts?annotated';
+import stableSource from '@core/guards/maxStableLearningRate.ts?annotated';
 import { Trans } from 'react-i18next';
-import { CodeBlocksContainer } from '@/features/docs/components/orchestrators/CodeBlocksContainer.tsx';
+import { CodeFunctionContainer } from '@/features/docs/components/orchestrators/CodeFunctionContainer.tsx';
 import { THEORY } from '@/features/docs/TheoryContent.ts';
-import type { CodeBlockPart, DocStep } from '@/features/docs/DocsTypes.ts';
-import { codeBlocks } from '@/features/docs/lib/codeBlocks.ts';
+import type { CodeCard, DocStep } from '@/features/docs/DocsTypes.ts';
 import { figures } from '@/features/docs/lib/figures.ts';
 import { theoryHref } from '@/features/docs/lib/theoryHref.ts';
 
@@ -23,321 +22,250 @@ function linkTo(id: string) {
 	};
 }
 
-const GRADIENT_PARTS: CodeBlockPart[] = [
-	{
-		lines: 3,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.imports" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.head" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 4,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.init" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 2,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.loopHead" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 4,
-		explanation: (
-			<Trans
-				i18nKey="code.gradientStep.blocks.accumulate"
-				ns="docs"
-				components={linkTo('descent-gradient')}
-			/>
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans
-				i18nKey="code.gradientStep.blocks.tmp0"
-				ns="docs"
-				components={linkTo('descent-formula')}
-			/>
-		),
-	},
-	{
-		lines: 2,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.tmp1" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 2,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.returnOpen" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.returnTheta1" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans i18nKey="code.gradientStep.blocks.close" ns="docs" components={COMPONENTS} />
-		),
-	},
-];
+const GRADIENT_CARD: CodeCard = {
+	file: 'training/gradientStep.ts',
+	lines: gradientSource,
+	explanation: (
+		<>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.imports" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.head" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.init" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.loopHead" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.gradientStep.blocks.accumulate"
+					ns="docs"
+					components={linkTo('descent-gradient')}
+				/>
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.gradientStep.blocks.tmp0"
+					ns="docs"
+					components={linkTo('descent-formula')}
+				/>
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.tmp1" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.returnOpen" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.returnTheta1" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.gradientStep.blocks.close" ns="docs" components={COMPONENTS} />
+			</p>
+		</>
+	),
+};
 
-const TRAIN_PARTS: CodeBlockPart[] = [
-	{
-		lines: 6,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.imports" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: <Trans i18nKey="code.trainSteps.blocks.head" ns="docs" components={COMPONENTS} />,
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.options" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.emptyGuard" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.rateGuard" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 4,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.iterGuard" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans
-				i18nKey="code.trainSteps.blocks.normalize"
-				ns="docs"
-				components={linkTo('project-normalize')}
-			/>
-		),
-	},
-	{
-		lines: 2,
-		explanation: (
-			<Trans
-				i18nKey="code.trainSteps.blocks.init"
-				ns="docs"
-				values={{ initialCost: FIGURES.initialCost }}
-				components={COMPONENTS}
-			/>
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.gradient" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.denormalize" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: <Trans i18nKey="code.trainSteps.blocks.cost" ns="docs" components={COMPONENTS} />,
-	},
-	{
-		lines: 2,
-		explanation: (
-			<Trans i18nKey="code.trainSteps.blocks.yieldStop" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 3,
-		explanation: <Trans i18nKey="code.trainSteps.blocks.close" ns="docs" components={COMPONENTS} />,
-	},
-];
+const TRAIN_CARD: CodeCard = {
+	file: 'training/trainSteps.ts',
+	lines: trainSource,
+	explanation: (
+		<>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.imports" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.head" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.options" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.emptyGuard" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.rateGuard" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.iterGuard" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.trainSteps.blocks.normalize"
+					ns="docs"
+					components={linkTo('project-normalize')}
+				/>
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.trainSteps.blocks.init"
+					ns="docs"
+					values={{ initialCost: FIGURES.initialCost }}
+					components={COMPONENTS}
+				/>
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.gradient" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.denormalize" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.cost" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.yieldStop" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.trainSteps.blocks.close" ns="docs" components={COMPONENTS} />
+			</p>
+		</>
+	),
+};
 
-const DEFAULTS_PARTS: CodeBlockPart[] = [
-	{
-		lines: 2,
-		explanation: <Trans i18nKey="code.defaults.blocks.imports" ns="docs" components={COMPONENTS} />,
-	},
-	{
-		lines: 2,
-		explanation: (
-			<Trans
-				i18nKey="code.defaults.blocks.constant"
-				ns="docs"
-				values={{
-					learningRate: FIGURES.learningRate,
-					iterations: FIGURES.iterations,
-					cost: FIGURES.descent.cost,
-				}}
-				components={COMPONENTS}
-			/>
-		),
-	},
-];
+const DEFAULTS_CARD: CodeCard = {
+	file: 'configs/TrainingConfig.ts',
+	lines: defaultsSource,
+	explanation: (
+		<>
+			<p>
+				<Trans i18nKey="code.defaults.blocks.imports" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.defaults.blocks.constant"
+					ns="docs"
+					values={{
+						learningRate: FIGURES.learningRate,
+						iterations: FIGURES.iterations,
+						cost: FIGURES.descent.cost,
+					}}
+					components={COMPONENTS}
+				/>
+			</p>
+		</>
+	),
+};
 
-const DIVERGED_PARTS: CodeBlockPart[] = [
-	{
-		lines: 3,
-		explanation: (
-			<Trans i18nKey="code.hasDiverged.blocks.imports" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: <Trans i18nKey="code.hasDiverged.blocks.head" ns="docs" components={COMPONENTS} />,
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans
-				i18nKey="code.hasDiverged.blocks.body"
-				ns="docs"
-				values={{
-					divergentLearningRate: FIGURES.divergentLearningRate,
-					divergenceIteration: FIGURES.divergenceIteration,
-				}}
-				components={linkTo('descent-learning-rate')}
-			/>
-		),
-	},
-];
+const FINITE_CARD: CodeCard = {
+	file: 'guards/hasFiniteThetas.ts',
+	lines: finiteSource,
+	explanation: (
+		<>
+			<p>
+				<Trans i18nKey="code.hasFiniteThetas.blocks.imports" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.hasFiniteThetas.blocks.head" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.hasFiniteThetas.blocks.body" ns="docs" components={COMPONENTS} />
+			</p>
+		</>
+	),
+};
 
-const FINITE_PARTS: CodeBlockPart[] = [
-	{
-		lines: 2,
-		explanation: (
-			<Trans i18nKey="code.hasFiniteThetas.blocks.imports" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.hasFiniteThetas.blocks.head" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans i18nKey="code.hasFiniteThetas.blocks.body" ns="docs" components={COMPONENTS} />
-		),
-	},
-];
+const DIVERGED_CARD: CodeCard = {
+	file: 'guards/hasDiverged.ts',
+	lines: divergedSource,
+	explanation: (
+		<>
+			<p>
+				<Trans i18nKey="code.hasDiverged.blocks.imports" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.hasDiverged.blocks.head" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.hasDiverged.blocks.body"
+					ns="docs"
+					values={{
+						divergentLearningRate: FIGURES.divergentLearningRate,
+						divergenceIteration: FIGURES.divergenceIteration,
+					}}
+					components={linkTo('descent-learning-rate')}
+				/>
+			</p>
+		</>
+	),
+};
 
-const STABLE_PARTS: CodeBlockPart[] = [
-	{
-		lines: 4,
-		explanation: (
-			<Trans
-				i18nKey="code.maxStableLearningRate.blocks.imports"
-				ns="docs"
-				components={COMPONENTS}
-			/>
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.maxStableLearningRate.blocks.head" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans i18nKey="code.maxStableLearningRate.blocks.kms" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans i18nKey="code.maxStableLearningRate.blocks.meanKm" ns="docs" components={COMPONENTS} />
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans
-				i18nKey="code.maxStableLearningRate.blocks.meanSquaredKm"
-				ns="docs"
-				components={COMPONENTS}
-			/>
-		),
-	},
-	{
-		lines: 1,
-		explanation: (
-			<Trans
-				i18nKey="code.maxStableLearningRate.blocks.curvature"
-				ns="docs"
-				components={COMPONENTS}
-			/>
-		),
-	},
-	{
-		lines: 3,
-		explanation: (
-			<Trans
-				i18nKey="code.maxStableLearningRate.blocks.return"
-				ns="docs"
-				values={{
-					stableLearningRate: FIGURES.stableLearningRate,
-					divergentLearningRate: FIGURES.divergentLearningRate,
-					learningRate: FIGURES.learningRate,
-				}}
-				components={COMPONENTS}
-			/>
-		),
-	},
-];
-
-const GRADIENT_BLOCKS = codeBlocks('gradientStep.ts', gradientSource, GRADIENT_PARTS);
-const TRAIN_BLOCKS = codeBlocks('trainSteps.ts', trainSource, TRAIN_PARTS);
-const DEFAULTS_BLOCKS = codeBlocks('configs/TrainingConfig.ts', defaultsSource, DEFAULTS_PARTS);
-const DIVERGED_BLOCKS = codeBlocks('hasDiverged.ts', divergedSource, DIVERGED_PARTS);
-const FINITE_BLOCKS = codeBlocks('hasFiniteThetas.ts', finiteSource, FINITE_PARTS);
-const STABLE_BLOCKS = codeBlocks('maxStableLearningRate.ts', stableSource, STABLE_PARTS);
+const STABLE_CARD: CodeCard = {
+	file: 'guards/maxStableLearningRate.ts',
+	lines: stableSource,
+	explanation: (
+		<>
+			<p>
+				<Trans
+					i18nKey="code.maxStableLearningRate.blocks.imports"
+					ns="docs"
+					components={COMPONENTS}
+				/>
+			</p>
+			<p>
+				<Trans i18nKey="code.maxStableLearningRate.blocks.head" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.maxStableLearningRate.blocks.kms" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.maxStableLearningRate.blocks.meanKm"
+					ns="docs"
+					components={COMPONENTS}
+				/>
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.maxStableLearningRate.blocks.meanSquaredKm"
+					ns="docs"
+					components={COMPONENTS}
+				/>
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.maxStableLearningRate.blocks.curvature"
+					ns="docs"
+					components={COMPONENTS}
+				/>
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.maxStableLearningRate.blocks.return"
+					ns="docs"
+					values={{
+						stableLearningRate: FIGURES.stableLearningRate,
+						divergentLearningRate: FIGURES.divergentLearningRate,
+						learningRate: FIGURES.learningRate,
+					}}
+					components={COMPONENTS}
+				/>
+			</p>
+		</>
+	),
+};
 
 export const TRAINING: DocStep[] = [
 	{
 		id: 'code-gradient',
 		sectionId: 'codeStep',
-		label: 'core/gradientStep.ts',
+		label: 'core/training/gradientStep.ts',
 		title: <Trans i18nKey="code.gradientStep.title" ns="docs" />,
-		blocks: GRADIENT_BLOCKS,
-		aside: <CodeBlocksContainer blocks={GRADIENT_BLOCKS} />,
+		card: GRADIENT_CARD,
+		aside: <CodeFunctionContainer card={GRADIENT_CARD} />,
 		children: null,
 	},
 	{
 		id: 'code-train',
 		sectionId: 'codeLoop',
-		label: 'core/trainSteps.ts',
+		label: 'core/training/trainSteps.ts',
 		title: <Trans i18nKey="code.trainSteps.title" ns="docs" />,
-		blocks: TRAIN_BLOCKS,
-		aside: <CodeBlocksContainer blocks={TRAIN_BLOCKS} />,
+		card: TRAIN_CARD,
+		aside: <CodeFunctionContainer card={TRAIN_CARD} />,
 		children: null,
 	},
 	{
@@ -345,35 +273,35 @@ export const TRAINING: DocStep[] = [
 		sectionId: 'codeLoop',
 		label: 'core/configs/TrainingConfig.ts',
 		title: <Trans i18nKey="code.defaults.title" ns="docs" />,
-		blocks: DEFAULTS_BLOCKS,
-		aside: <CodeBlocksContainer blocks={DEFAULTS_BLOCKS} />,
-		children: null,
-	},
-	{
-		id: 'code-has-diverged',
-		sectionId: 'codeGuards',
-		label: 'core/hasDiverged.ts',
-		title: <Trans i18nKey="code.hasDiverged.title" ns="docs" />,
-		blocks: DIVERGED_BLOCKS,
-		aside: <CodeBlocksContainer blocks={DIVERGED_BLOCKS} />,
+		card: DEFAULTS_CARD,
+		aside: <CodeFunctionContainer card={DEFAULTS_CARD} />,
 		children: null,
 	},
 	{
 		id: 'code-has-finite-thetas',
 		sectionId: 'codeGuards',
-		label: 'core/hasFiniteThetas.ts',
+		label: 'core/guards/hasFiniteThetas.ts',
 		title: <Trans i18nKey="code.hasFiniteThetas.title" ns="docs" />,
-		blocks: FINITE_BLOCKS,
-		aside: <CodeBlocksContainer blocks={FINITE_BLOCKS} />,
+		card: FINITE_CARD,
+		aside: <CodeFunctionContainer card={FINITE_CARD} />,
+		children: null,
+	},
+	{
+		id: 'code-has-diverged',
+		sectionId: 'codeGuards',
+		label: 'core/guards/hasDiverged.ts',
+		title: <Trans i18nKey="code.hasDiverged.title" ns="docs" />,
+		card: DIVERGED_CARD,
+		aside: <CodeFunctionContainer card={DIVERGED_CARD} />,
 		children: null,
 	},
 	{
 		id: 'code-max-stable-rate',
 		sectionId: 'codeGuards',
-		label: 'core/maxStableLearningRate.ts',
+		label: 'core/guards/maxStableLearningRate.ts',
 		title: <Trans i18nKey="code.maxStableLearningRate.title" ns="docs" />,
-		blocks: STABLE_BLOCKS,
-		aside: <CodeBlocksContainer blocks={STABLE_BLOCKS} />,
+		card: STABLE_CARD,
+		aside: <CodeFunctionContainer card={STABLE_CARD} />,
 		children: null,
 	},
 ];

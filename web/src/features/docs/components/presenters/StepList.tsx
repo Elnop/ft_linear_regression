@@ -9,7 +9,7 @@ type StepListProps = {
 };
 
 function stepClassName(step: DocStep) {
-	return step.blocks ? 'documentation-step documentation-step-blocks' : 'documentation-step';
+	return step.card ? 'documentation-step documentation-step-card' : 'documentation-step';
 }
 
 export function StepList({ steps, prefix }: StepListProps) {
