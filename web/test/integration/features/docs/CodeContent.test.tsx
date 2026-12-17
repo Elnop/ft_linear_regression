@@ -69,6 +69,9 @@ test('the code steps are listed in section order', () => {
 		'code-gradient',
 		'code-train',
 		'code-defaults',
+		'code-has-diverged',
+		'code-has-finite-thetas',
+		'code-max-stable-rate',
 	]);
 });
 

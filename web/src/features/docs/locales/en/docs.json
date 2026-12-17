@@ -313,6 +313,34 @@
 				"imports": "The only import is the <code>TrainOptions</code> type, the two settings of the training.",
 				"constant": "<code>DEFAULT_TRAIN</code> sets α to {{learningRate, number}} and the number of iterations to {{iterations, number}}. α is small enough to stay under the stability limit, see the safeguards. The cost after this training is {{cost, number}}."
 			}
+		},
+		"hasDiverged": {
+			"title": "Detecting a divergence",
+			"blocks": {
+				"imports": "It reuses <code>hasFiniteThetas</code>, described in the next step, and the <code>TrainStep</code> type: the state yielded at each iteration.",
+				"head": "<strong>In short:</strong> <code>hasDiverged</code> tells whether a step has run off to infinity.",
+				"body": "A step has diverged if a θ or the cost is no longer finite. With a learning rate that is too large (see <link>the learning rate</link>), the values grow at every iteration until they overflow: JavaScript then gives <code>Infinity</code> and throws no exception, so it has to be tested. For α = {{divergentLearningRate, number}}, the training stops at iteration {{divergenceIteration, number}}."
+			}
+		},
+		"hasFiniteThetas": {
+			"title": "Finite parameters",
+			"blocks": {
+				"imports": "The only import is the <code>Thetas</code> type, the two parameters of the model.",
+				"head": "<strong>In short:</strong> <code>hasFiniteThetas</code> tells whether the two θ are finite numbers.",
+				"body": "<code>Number.isFinite</code> is true only for a number that is neither <code>NaN</code> nor <code>Infinity</code> nor <code>-Infinity</code>. θ0 and θ1 must both pass."
+			}
+		},
+		"maxStableLearningRate": {
+			"title": "The largest stable learning rate",
+			"blocks": {
+				"imports": "It reuses <code>mean</code>, the scale and the normalization seen earlier, and the <code>Sample</code> type.",
+				"head": "<strong>In short:</strong> <code>maxStableLearningRate</code> gives the limit of the learning rate: below it, the descent converges on this data. It is a formula, no training is needed.",
+				"kms": "The mileages are normalized exactly as in the training, and only the km are kept: the prices do not change the curvature of <code>J</code>.",
+				"meanKm": "The second derivatives of <code>J</code>, averaged over the data, form the matrix [[1, <code>meanKm</code>], [<code>meanKm</code>, <code>meanSquaredKm</code>]]. This is the mean of the normalized km, its off-diagonal term.",
+				"meanSquaredKm": "The mean of the squared normalized km: the bottom-right term of the matrix, the second derivative along θ1. The 1 at the top left is the one along θ0, which multiplies 1.",
+				"curvature": "The largest eigenvalue of this matrix is the curvature of <code>J</code> along its sharpest direction: (1 + <code>meanSquaredKm</code> + √((1 − <code>meanSquaredKm</code>)² + 4 · <code>meanKm</code>²)) / 2. <code>Math.hypot(a, b)</code> computes √(a² + b²).",
+				"return": "<code>2 / largestCurvature</code>: on a quadratic function, the descent converges from any starting point if and only if α < 2 / curvature. With the z-score the mean is 0 and the mean of the squares is 1, so the curvature is 1 and the limit is about {{stableLearningRate, number}}: α = {{divergentLearningRate, number}} is above it and diverges, α = {{learningRate, number}} is far below."
+			}
 		}
 	}
 }

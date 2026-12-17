@@ -313,6 +313,34 @@
 				"imports": "Le seul import est le type <code>TrainOptions</code>, les deux réglages de l'entraînement.",
 				"constant": "<code>DEFAULT_TRAIN</code> fixe α à {{learningRate, number}} et le nombre d'itérations à {{iterations, number}}. α est assez petit pour rester sous la limite de stabilité, voir les garde-fous. Le coût après cet entraînement vaut {{cost, number}}."
 			}
+		},
+		"hasDiverged": {
+			"title": "Détecter une divergence",
+			"blocks": {
+				"imports": "Elle réutilise <code>hasFiniteThetas</code>, décrite à l'étape suivante, et le type <code>TrainStep</code> : l'état émis à chaque itération.",
+				"head": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini.",
+				"body": "Un pas a divergé si un θ ou le coût n'est plus fini. Avec un taux d'apprentissage trop grand (voir <link>le learning rate</link>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, il faut donc le tester. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
+			}
+		},
+		"hasFiniteThetas": {
+			"title": "Paramètres finis",
+			"blocks": {
+				"imports": "Le seul import est le type <code>Thetas</code>, les deux paramètres du modèle.",
+				"head": "<strong>En bref :</strong> <code>hasFiniteThetas</code> dit si les deux θ sont des nombres finis.",
+				"body": "<code>Number.isFinite</code> n'est vrai que pour un nombre qui n'est ni <code>NaN</code> ni <code>Infinity</code> ni <code>-Infinity</code>. θ0 et θ1 doivent tous deux le vérifier."
+			}
+		},
+		"maxStableLearningRate": {
+			"title": "Le plus grand taux stable",
+			"blocks": {
+				"imports": "Elle réutilise <code>mean</code>, l'échelle et la normalisation vues plus haut, et le type <code>Sample</code>.",
+				"head": "<strong>En bref :</strong> <code>maxStableLearningRate</code> donne la limite du taux d'apprentissage : en dessous, la descente converge sur ces données. C'est une formule, aucun entraînement n'est nécessaire.",
+				"kms": "Les kilométrages sont normalisés exactement comme à l'entraînement, et seuls les km sont gardés : les prix ne changent pas la courbure de <code>J</code>.",
+				"meanKm": "Les dérivées secondes de <code>J</code>, moyennées sur les données, forment la matrice [[1, <code>meanKm</code>], [<code>meanKm</code>, <code>meanSquaredKm</code>]]. Voici la moyenne des km normalisés, son terme hors diagonale.",
+				"meanSquaredKm": "La moyenne des km normalisés au carré : le terme en bas à droite de la matrice, la dérivée seconde selon θ1. Le 1 en haut à gauche est celle selon θ0, qui multiplie 1.",
+				"curvature": "La plus grande valeur propre de cette matrice est la courbure de <code>J</code> dans sa direction la plus raide : (1 + <code>meanSquaredKm</code> + √((1 − <code>meanSquaredKm</code>)² + 4 · <code>meanKm</code>²)) / 2. <code>Math.hypot(a, b)</code> calcule √(a² + b²).",
+				"return": "<code>2 / largestCurvature</code> : sur une fonction quadratique, la descente converge depuis n'importe quel point de départ si et seulement si α < 2 / courbure. Avec le z-score la moyenne vaut 0 et la moyenne des carrés vaut 1, donc la courbure est 1 et la limite vaut environ {{stableLearningRate, number}} : α = {{divergentLearningRate, number}} est au-dessus et diverge, α = {{learningRate, number}} est très en dessous."
+			}
 		}
 	}
 }
