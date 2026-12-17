@@ -16,14 +16,6 @@ const CORE_FILES = Object.entries(CORE_SOURCES).map(([key, source]) => ({
 	source: source,
 }));
 
-const COST_FILE = 'web/src/shared/features/cost/cost.ts';
-
-const COST_SOURCES = import.meta.glob('@/shared/features/cost/cost.ts', {
-	query: '?raw',
-	import: 'default',
-	eager: true,
-});
-
 const CARDS = CODE.flatMap((step) => (step.card ? [step.card] : []));
 
 test('core/ has files to show', () => {
@@ -36,35 +28,30 @@ test.each(CORE_FILES)('$file has exactly one card showing it whole', ({ file, so
 	expect(textOfLines(cards[0].lines)).toBe(source);
 });
 
-test('the cost card shows the file of web/ that computes the cost', () => {
-	const cards = CARDS.filter((card) => card.file === COST_FILE);
-	expect(cards).toHaveLength(1);
-	expect(textOfLines(cards[0].lines)).toBe(Object.values(COST_SOURCES)[0]);
-});
-
-test('every card names a file of core/ or the cost file of web/', () => {
-	const files = [...CORE_FILES.map((entry) => entry.file), COST_FILE];
+test('every card names a file of core/', () => {
+	const files = CORE_FILES.map((entry) => entry.file);
 	for (const card of CARDS) {
 		expect(files).toContain(card.file);
 	}
 });
 
-test('the cards follow the sections, one per file of core/ plus the cost file', () => {
+test('the cards follow the chapters, one per file of core/', () => {
 	expect(CARDS.map((card) => card.file)).toStrictEqual([
 		'types/CoreTypes.ts',
 		'dataset/parseDataset.ts',
 		'dataset/parseMileage.ts',
 		'model/estimatePrice.ts',
+		'cost/errors/errors.ts',
+		'cost/errors/sumOfSquaredErrors.ts',
+		'cost/cost.ts',
 		'training/trainSteps.ts',
 		'configs/TrainingConfig.ts',
 		'scaling/computeScale.ts',
 		'scaling/normalizeSamples.ts',
 		'training/gradientStep.ts',
 		'scaling/denormalizeThetas.ts',
+		'guards/hasDiverged.ts',
 		'guards/hasFiniteThetas.ts',
-		'precision/errors/errors.ts',
-		'precision/errors/sumOfSquaredErrors.ts',
-		COST_FILE,
 		'precision/mean.ts',
 		'precision/rmse.ts',
 		'precision/r2.ts',
@@ -113,27 +100,29 @@ test('the code steps are listed in section order', () => {
 		'code-parse-dataset',
 		'code-parse-mileage',
 		'code-estimate',
+		'code-errors',
+		'code-sum-of-squared-errors',
+		'code-cost',
 		'code-train',
 		'code-defaults',
 		'code-compute-scale',
 		'code-normalize-samples',
 		'code-gradient',
 		'code-denormalize',
+		'code-has-diverged',
 		'code-has-finite-thetas',
-		'code-errors',
-		'code-sum-of-squared-errors',
-		'code-cost',
 		'code-mean',
 		'code-rmse',
 		'code-r2',
 	]);
 });
 
-test('the five chapters follow the subject and no card is titled like its chapter', async () => {
+test('the six chapters follow the subject and no card is titled like its chapter', async () => {
 	expect([...new Set(CODE.map((step) => step.sectionId))]).toStrictEqual([
 		'codeProject',
 		'codeRead',
 		'codeModel',
+		'codeCost',
 		'codeTraining',
 		'codeBonus',
 	]);

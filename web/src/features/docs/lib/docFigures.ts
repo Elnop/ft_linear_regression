@@ -7,7 +7,7 @@ import { trainSteps } from '@core/training/trainSteps.ts';
 import type { Sample, Thetas, TrainOptions, TrainStep } from '@core/types/CoreTypes.ts';
 import { normalizedFigures } from '@/features/docs/lib/normalizedFigures.ts';
 import type { DocFigures } from '@/features/docs/DocsTypes.ts';
-import { cost } from '@/shared/features/cost/cost.ts';
+import { cost } from '@core/cost/cost.ts';
 
 const EXAMPLE_MILEAGE = 100_000;
 const DIVERGENT_LEARNING_RATE = 3;

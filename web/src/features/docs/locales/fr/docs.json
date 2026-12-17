@@ -23,8 +23,9 @@
 		"codeProject": "Utiliser le projet",
 		"codeRead": "Lire le dataset",
 		"codeModel": "Le modèle",
+		"codeCost": "La fonction coût",
 		"codeTraining": "L'entraînement : descente de gradient",
-		"codeBonus": "Bonus : le coût et la précision"
+		"codeBonus": "Bonus : la précision"
 	},
 	"sources": {
 		"title": "Sources",
@@ -285,11 +286,11 @@
 		},
 		"trainSteps": {
 			"title": "La boucle d'entraînement",
-			"inShort": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur : après chaque itération, il émet l'état, c'est-à-dire le numéro d'itération, θ pour les km réels.",
-			"p1": "Le fichier assemble les pièces de l'entraînement : <code>gradientStep</code>, les fonctions d'échelle et <code>hasFiniteThetas</code>. La fonction lit α et le nombre d'itérations dans les options, puis les vérifie. Sans données, il n'y a rien sur quoi s'entraîner : c'est une erreur. α doit être un nombre fini, strictement positif : écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison d'ordre (<, >, <=, >=) est fausse. Le nombre d'itérations doit être un entier, au moins égal à 0.",
+			"inShort": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur : après chaque itération, il émet l'état, c'est-à-dire le numéro d'itération et θ pour les km réels.",
+			"p1": "Le fichier assemble les pièces de l'entraînement : <code>gradientStep</code>, les fonctions d'échelle et <code>hasDiverged</code>, avec <code>cost</code> pour l'alimenter. La fonction lit α et le nombre d'itérations dans les options, puis les vérifie. Sans données, il n'y a rien sur quoi s'entraîner : c'est une erreur. α doit être un nombre fini, strictement positif : écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison d'ordre (<, >, <=, >=) est fausse. Le nombre d'itérations doit être un entier, au moins égal à 0.",
 			"p2": "L'échelle est calculée une seule fois et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <theory>normaliser le kilométrage</theory>. θ part de 0 et la boucle va de 0 à <code>iterations</code> inclus : l'itération 0 est l'état initial, avant tout pas.",
 			"p3": "Après l'état initial, chaque itération applique un pas de descente à θ sur les données normalisées. θ est ensuite reconverti en km réels (voir <code>denormalizeThetas</code>), pour que chaque état émis décrive une droite sur les données réelles.",
-			"p4": "<code>yield</code> remet l'état à l'appelant. Si l'entraînement a divergé (un θ n'est plus fini, ce que vérifie <code>hasFiniteThetas</code>), le générateur s'arrête : c'est à l'appelant de décider quoi faire. La page et la CLI consomment ce même générateur."
+			"p4": "<code>yield</code> remet l'état à l'appelant. Si l'entraînement a divergé (un θ ou le coût n'est plus fini, ce que vérifie <code>hasDiverged</code> ; le coût n'est calculé que pour cette vérification et n'est pas émis), le générateur s'arrête : c'est à l'appelant de décider quoi faire. La page et la CLI consomment ce même générateur."
 		},
 		"defaults": {
 			"title": "Les réglages par défaut",
@@ -299,6 +300,11 @@
 			"title": "Paramètres finis",
 			"inShort": "<strong>En bref :</strong> <code>hasFiniteThetas</code> dit si les deux θ sont des nombres finis.",
 			"p1": "Le seul import est le type <code>Thetas</code>. <code>Number.isFinite</code> n'est vrai que pour un nombre qui n'est ni <code>NaN</code> ni <code>Infinity</code> ni <code>-Infinity</code>, et θ0 et θ1 doivent tous deux le vérifier."
+		},
+		"hasDiverged": {
+			"title": "Détecter une divergence",
+			"inShort": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini.",
+			"p1": "Elle réutilise <code>hasFiniteThetas</code> et prend le θ d'un pas et son coût. Un pas a divergé si un θ ou le coût n'est plus fini. Avec un learning rate trop grand (voir <theory>le learning rate</theory>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. <code>Number.isFinite</code> rejette les deux, on vérifie donc avec elle les deux θ et le coût. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
 		}
 	}
 }

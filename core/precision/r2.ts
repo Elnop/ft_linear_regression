@@ -1,5 +1,5 @@
 import type { Sample, Thetas } from '../types/CoreTypes.ts';
-import { sumOfSquaredErrors } from './errors/sumOfSquaredErrors.ts';
+import { sumOfSquaredErrors } from '../cost/errors/sumOfSquaredErrors.ts';
 import { mean } from './mean.ts';
 
 export function r2(data: Sample[], thetas: Thetas): number {

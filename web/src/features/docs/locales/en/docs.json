@@ -23,8 +23,9 @@
 		"codeProject": "Using the project",
 		"codeRead": "Reading the dataset",
 		"codeModel": "The model",
+		"codeCost": "The cost function",
 		"codeTraining": "Training: gradient descent",
-		"codeBonus": "Bonus: cost and precision"
+		"codeBonus": "Bonus: precision"
 	},
 	"sources": {
 		"title": "Sources",
@@ -285,11 +286,11 @@
 		},
 		"trainSteps": {
 			"title": "The training loop",
-			"inShort": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is the iteration number, θ for the real km.",
-			"p1": "The file assembles the pieces of the training: <code>gradientStep</code>, the scaling functions and <code>hasFiniteThetas</code>. The function reads α and the number of iterations from the options, then checks them. Without data there is nothing to train on: it is an error. α must be a finite number, strictly positive: writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every order comparison (<, >, <=, >=) is false. The number of iterations must be an integer, at least 0.",
+			"inShort": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is the iteration number and θ for the real km.",
+			"p1": "The file assembles the pieces of the training: <code>gradientStep</code>, the scaling functions and <code>hasDiverged</code>, with <code>cost</code> to feed it. The function reads α and the number of iterations from the options, then checks them. Without data there is nothing to train on: it is an error. α must be a finite number, strictly positive: writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every order comparison (<, >, <=, >=) is false. The number of iterations must be an integer, at least 0.",
 			"p2": "The scale is computed once and the training runs on the normalized mileages, so that a single α suits both θ. See <theory>normalizing the mileage</theory>. θ starts at 0 and the loop runs from 0 to <code>iterations</code> included: iteration 0 is the initial state, before any step.",
 			"p3": "After the initial state, each iteration applies one descent step to θ on the normalized data. θ is then converted back to real km (see <code>denormalizeThetas</code>), so that every yielded state describes a line on the real data.",
-			"p4": "<code>yield</code> hands the state to the caller. If the training diverged (a θ is no longer finite, which <code>hasFiniteThetas</code> checks), the generator stops: the caller decides what to do. The page and the CLI consume this same generator."
+			"p4": "<code>yield</code> hands the state to the caller. If the training diverged (a θ or the cost is no longer finite, which <code>hasDiverged</code> checks; the cost is only computed for that check and is not yielded), the generator stops: the caller decides what to do. The page and the CLI consume this same generator."
 		},
 		"defaults": {
 			"title": "The default settings",
@@ -299,6 +300,11 @@
 			"title": "Finite parameters",
 			"inShort": "<strong>In short:</strong> <code>hasFiniteThetas</code> tells whether the two θ are finite numbers.",
 			"p1": "The only import is the <code>Thetas</code> type. <code>Number.isFinite</code> is true only for a number that is neither <code>NaN</code> nor <code>Infinity</code> nor <code>-Infinity</code>, and θ0 and θ1 must both pass."
+		},
+		"hasDiverged": {
+			"title": "Detecting a divergence",
+			"inShort": "<strong>In short:</strong> <code>hasDiverged</code> tells whether a step has run off to infinity.",
+			"p1": "It reuses <code>hasFiniteThetas</code> and takes the θ of a step and its cost. A step has diverged if a θ or the cost is no longer finite. With a learning rate that is too large (see <theory>the learning rate</theory>), the values grow at every iteration until they overflow: JavaScript then gives <code>Infinity</code> and throws no exception, and <code>Infinity − Infinity</code> gives <code>NaN</code>. <code>Number.isFinite</code> rejects both, so the two θ and the cost must be checked with it. For α = {{divergentLearningRate, number}}, the training stops at iteration {{divergenceIteration, number}}."
 		}
 	}
 }

@@ -29,7 +29,7 @@ J(θ0, θ1) = 1/(2m) * Σ (estimatePrice(mileage[i]) - price[i])²
 
 Training means looking for the `θ` that minimize `J`. The `1/2` is a convention: it simplifies the derivative and does not change the minimum.
 
-Code: `cost` in [`web/src/shared/features/cost/cost.ts`](../web/src/shared/features/cost/cost.ts). The cost is not needed to train: only the site computes it, for its curve.
+Code: `cost` in [`core/cost/cost.ts`](../core/cost/cost.ts). Training does not yield the cost: `trainSteps` only computes it to detect a divergence, and the web app computes it for each state, for its curve.
 
 ## 3. Gradient descent
 
@@ -103,11 +103,11 @@ These `θ` (on real km) are the ones that are saved. `predict` therefore applies
 [`core/training/trainSteps.ts`](../core/training/trainSteps.ts) exposes the training as a generator. At each iteration, it yields:
 
 ```ts
-{ iteration, theta0, theta1 }   // θ already brought back to real km
+{ iteration, theta0, theta1 }   // θ already brought back to real km, no cost
 ```
 
 - Iteration `0` is the initial state (`θ0 = θ1 = 0`).
-- If a `θ` becomes non-finite (`Infinity` or `NaN`), the generator yields that step then stops: this is the divergence signal, checked with [`core/guards/hasFiniteThetas.ts`](../core/guards/hasFiniteThetas.ts). At `--lr 2.1`, the `θ` become non-finite at iteration 7253.
+- If a `θ` or the cost computed on the raw data becomes non-finite (`Infinity` or `NaN`), the generator yields that step then stops: this is the divergence signal, checked with [`core/guards/hasDiverged.ts`](../core/guards/hasDiverged.ts). The cost overflows before the `θ`: at `--lr 2.1`, the cost is `Infinity` from iteration 3615 while the `θ` are still finite.
 
 The same generator serves two uses:
 - the CLI runs through it to the end and keeps the last step;

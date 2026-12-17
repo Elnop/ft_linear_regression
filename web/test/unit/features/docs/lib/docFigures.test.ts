@@ -10,7 +10,7 @@ test('the figures of data.csv', () => {
 	expect(figures.firstSamples[0]).toStrictEqual({ km: 240000, price: 3650, line: 2 });
 	expect(figures.kmMin).toBe(22899);
 	expect(figures.kmMax).toBe(240000);
-	expect(figures.divergenceIteration).toBe(998);
+	expect(figures.divergenceIteration).toBe(498);
 	expect(figures.r2.toFixed(4)).toBe('0.7330');
 	expect(figures.rmse.toFixed(2)).toBe('667.57');
 	expect(figures.examplePrice.toFixed(2)).toBe('6354.70');

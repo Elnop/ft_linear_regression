@@ -1,9 +1,6 @@
-import errorsSource from '@core/precision/errors/errors.ts?annotated';
-import sumSource from '@core/precision/errors/sumOfSquaredErrors.ts?annotated';
 import meanSource from '@core/precision/mean.ts?annotated';
 import rmseSource from '@core/precision/rmse.ts?annotated';
 import r2Source from '@core/precision/r2.ts?annotated';
-import costSource from '@/shared/features/cost/cost.ts?annotated';
 import { Trans } from 'react-i18next';
 import { CodeFunctionContainer } from '@/features/docs/components/orchestrators/CodeFunctionContainer.tsx';
 import { THEORY } from '@/features/docs/TheoryContent.ts';
@@ -23,56 +20,6 @@ function linkTo(id: string) {
 }
 
 const VERIFY_COMPONENTS = linkTo('project-verify');
-
-const ERRORS_CARD: CodeCard = {
-	file: 'precision/errors/errors.ts',
-	lines: errorsSource,
-	explanation: (
-		<>
-			<p>
-				<Trans i18nKey="code.errors.inShort" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.errors.p1" ns="docs" components={linkTo('regression-error')} />
-			</p>
-		</>
-	),
-};
-
-const SUM_OF_SQUARED_ERRORS_CARD: CodeCard = {
-	file: 'precision/errors/sumOfSquaredErrors.ts',
-	lines: sumSource,
-	explanation: (
-		<>
-			<p>
-				<Trans i18nKey="code.sumOfSquaredErrors.inShort" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.sumOfSquaredErrors.p1" ns="docs" components={COMPONENTS} />
-			</p>
-		</>
-	),
-};
-
-const COST_CARD: CodeCard = {
-	file: 'web/src/shared/features/cost/cost.ts',
-	lines: costSource,
-	explanation: (
-		<>
-			<p>
-				<Trans i18nKey="code.cost.inShort" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans
-					i18nKey="code.cost.p1"
-					ns="docs"
-					values={{ initialCost: FIGURES.initialCost, finalCost: FIGURES.descent.cost }}
-					components={linkTo('regression-cost')}
-				/>
-			</p>
-		</>
-	),
-};
 
 const MEAN_CARD: CodeCard = {
 	file: 'precision/mean.ts',
@@ -140,34 +87,7 @@ const R2_CARD: CodeCard = {
 	),
 };
 
-export const BONUS: DocStep[] = [
-	{
-		id: 'code-errors',
-		sectionId: 'codeBonus',
-		label: 'core/precision/errors/errors.ts',
-		title: <Trans i18nKey="code.errors.title" ns="docs" />,
-		card: ERRORS_CARD,
-		aside: <CodeFunctionContainer card={ERRORS_CARD} />,
-		children: null,
-	},
-	{
-		id: 'code-sum-of-squared-errors',
-		sectionId: 'codeBonus',
-		label: 'core/precision/errors/sumOfSquaredErrors.ts',
-		title: <Trans i18nKey="code.sumOfSquaredErrors.title" ns="docs" />,
-		card: SUM_OF_SQUARED_ERRORS_CARD,
-		aside: <CodeFunctionContainer card={SUM_OF_SQUARED_ERRORS_CARD} />,
-		children: null,
-	},
-	{
-		id: 'code-cost',
-		sectionId: 'codeBonus',
-		label: 'web/src/shared/features/cost/cost.ts',
-		title: <Trans i18nKey="code.cost.title" ns="docs" />,
-		card: COST_CARD,
-		aside: <CodeFunctionContainer card={COST_CARD} />,
-		children: null,
-	},
+export const PRECISION: DocStep[] = [
 	{
 		id: 'code-mean',
 		sectionId: 'codeBonus',

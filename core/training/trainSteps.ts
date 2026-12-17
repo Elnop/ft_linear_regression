@@ -1,4 +1,5 @@
-import { hasFiniteThetas } from '../guards/hasFiniteThetas.ts';
+import { cost } from '../cost/cost.ts';
+import { hasDiverged } from '../guards/hasDiverged.ts';
 import { computeScale } from '../scaling/computeScale.ts';
 import { denormalizeThetas } from '../scaling/denormalizeThetas.ts';
 import { normalizeSamples } from '../scaling/normalizeSamples.ts';
@@ -21,8 +22,8 @@ export function* trainSteps(data: Sample[], options: TrainOptions): Generator<Tr
 	let thetas: Thetas = { theta0: 0, theta1: 0 };
 	for (let iteration = 0; iteration <= iterations; iteration++) {
 		if (iteration > 0) thetas = gradientStep(trainingData, thetas, learningRate);
-		const step = { iteration, ...denormalizeThetas(thetas, scale) };
-		yield step;
-		if (!hasFiniteThetas(step)) return;
+		const raw = denormalizeThetas(thetas, scale);
+		yield { iteration, ...raw };
+		if (hasDiverged(raw, cost(data, raw))) return;
 	}
 }

@@ -7,6 +7,7 @@ export const SECTIONS = [
 	'codeProject',
 	'codeRead',
 	'codeModel',
+	'codeCost',
 	'codeTraining',
 	'codeBonus',
 ] as const;

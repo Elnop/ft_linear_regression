@@ -10,7 +10,7 @@ It consists of:
 - a precision program (bonus): `precision` prints the R² and RMSE of the trained model;
 - a web app (bonus, work in progress) that animates the training and shows the model's precision: <https://elnop.github.io/ft_linear_regression/>
 
-All of it is written in TypeScript. The core of the algorithm (`core/`) is shared between the CLI and the web app: it holds what `train` and `predict` need (the mandatory part) and the precision measures (the bonus the subject asks for). What only the web app needs, such as the cost curve, lives in `web/`.
+All of it is written in TypeScript. The core of the algorithm (`core/`) is shared between the CLI and the web app: it holds what `train` and `predict` need (the mandatory part), the cost and the precision measures (the bonus the subject asks for). The cost function (`core/cost/`) is used by the web app's cost curve and to detect a divergence.
 
 ## Requirements
 
@@ -78,9 +78,9 @@ npm run web
 ## Structure
 
 ```
-core/    pure algorithm, one function per file by domain (dataset, model, scaling, training, guards, metrics), no dependencies
-cli/     train, predict and precision programs
-web/     React app (bonus)
+core/    pure algorithm, one function per file by domain, no dependencies: dataset, model, scaling, training, guards (mandatory, for train and predict), cost (the cost function and its errors), precision (bonus of the subject)
+cli/     train and predict (mandatory), precision (bonus)
+web/     React app (bonus), it animates the training
 docs/    detailed documentation
 ```
 

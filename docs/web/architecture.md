@@ -36,7 +36,6 @@ web/src/
 └── shared/
     └── features/                       one folder per concept, used by several features
         ├── regression/                 dataset, θ, metrics, cost history, divergence, learning rate
-        ├── cost/                       the cost J of a line on the dataset (`cost`)
         ├── animation-playback/         where the animation stands: phase, visible points, training in progress, actions
         ├── scene/                      the scene: layout, chart frame, title, root size
         ├── type-scale/                 the fluid text levels
@@ -57,7 +56,7 @@ The root of a feature assembles its sub-features, and `App.tsx` only uses these 
 - `web/src/features/graffiti/GraffitiLayout.tsx` places the canvas, the stickers and the spray can, and starts the animation (`useAnimationDirector`);
 - `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` places all the dashboard panels and receives the documentation as a prop (`documentation={<DocumentationPage />}`), which spares it from importing the docs feature.
 
-The result type shared with the CLI (`Metrics`) is in `core/types/CoreTypes.ts`. What only the site needs is in `web/`: `cost` (`web/src/shared/features/cost/cost.ts`), which the animation director and the docs use to compute the cost of each state, and the `CostPoint` type (`web/src/shared/features/regression/RegressionTypes.ts`).
+The result type shared with the CLI (`Metrics`) is in `core/types/CoreTypes.ts`. The cost (`core/cost/cost.ts`) comes from `core/`: the animation director computes the cost of each state with it, and the docs too. The `CostPoint` type is in `web/src/shared/features/regression/RegressionTypes.ts`.
 
 ## Texts and language
 
@@ -142,4 +141,4 @@ Components read the states with `useAnimationPlayback`, `useRegression` and `use
 
 The dashboard reads `selectCanSkip` to show *SKIP* during the intro and during a restarted training. `useView` does not always return the chosen view: when the director announces that it is not painting (`painted: false`, set by `PaintlessDirector`), the "wall" view is replaced by the chart (`shownView`).
 
-The divergence warning of the slider is lit by `regressionStore` (`diverged`): the director sets it when a training ends on a diverged run, which `TrainingRecorder` detects when a θ or the cost of a step is no longer finite, or when the last cost is above the first.
+The divergence warning of the slider is lit by `regressionStore` (`diverged`): the director sets it when a training ends on a diverged run, which `TrainingRecorder` detects with `hasDiverged` (a θ or the cost of a step is no longer finite), or when the last cost is above the first.

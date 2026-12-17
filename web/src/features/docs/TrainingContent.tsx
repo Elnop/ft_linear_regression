@@ -1,6 +1,7 @@
 import gradientSource from '@core/training/gradientStep.ts?annotated';
 import trainSource from '@core/training/trainSteps.ts?annotated';
 import defaultsSource from '@core/configs/TrainingConfig.ts?annotated';
+import divergedSource from '@core/guards/hasDiverged.ts?annotated';
 import finiteSource from '@core/guards/hasFiniteThetas.ts?annotated';
 import computeScaleSource from '@core/scaling/computeScale.ts?annotated';
 import normalizeSamplesSource from '@core/scaling/normalizeSamples.ts?annotated';
@@ -191,6 +192,29 @@ const DENORMALIZE_CARD: CodeCard = {
 	),
 };
 
+const DIVERGED_CARD: CodeCard = {
+	file: 'guards/hasDiverged.ts',
+	lines: divergedSource,
+	explanation: (
+		<>
+			<p>
+				<Trans i18nKey="code.hasDiverged.inShort" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="code.hasDiverged.p1"
+					ns="docs"
+					values={{
+						divergentLearningRate: FIGURES.divergentLearningRate,
+						divergenceIteration: FIGURES.divergenceIteration,
+					}}
+					components={linkTo('descent-learning-rate')}
+				/>
+			</p>
+		</>
+	),
+};
+
 const FINITE_CARD: CodeCard = {
 	file: 'guards/hasFiniteThetas.ts',
 	lines: finiteSource,
@@ -259,6 +283,15 @@ export const TRAINING: DocStep[] = [
 		title: <Trans i18nKey="code.denormalize.title" ns="docs" />,
 		card: DENORMALIZE_CARD,
 		aside: <CodeFunctionContainer card={DENORMALIZE_CARD} />,
+		children: null,
+	},
+	{
+		id: 'code-has-diverged',
+		sectionId: 'codeTraining',
+		label: 'core/guards/hasDiverged.ts',
+		title: <Trans i18nKey="code.hasDiverged.title" ns="docs" />,
+		card: DIVERGED_CARD,
+		aside: <CodeFunctionContainer card={DIVERGED_CARD} />,
 		children: null,
 	},
 	{

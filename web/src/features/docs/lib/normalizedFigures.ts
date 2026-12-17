@@ -4,7 +4,7 @@ import { computeScale } from '@core/scaling/computeScale.ts';
 import { normalizeSamples } from '@core/scaling/normalizeSamples.ts';
 import type { Sample, Scale, Thetas } from '@core/types/CoreTypes.ts';
 import type { DocFigures } from '@/features/docs/DocsTypes.ts';
-import { cost } from '@/shared/features/cost/cost.ts';
+import { cost } from '@core/cost/cost.ts';
 
 function normalizedDescent(samples: Sample[], scale: Scale): Thetas {
 	const normalized = normalizeSamples(samples, scale);

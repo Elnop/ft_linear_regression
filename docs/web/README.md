@@ -12,7 +12,7 @@ Cover the three bonuses of the subject visually:
 - draw the regression line on that same chart;
 - display the precision of the algorithm (R², RMSE).
 
-The app trains the model itself in the browser with the functions of `core/`, the same ones as the CLI. It consumes the `trainSteps` generator frame by frame, which makes it possible to animate the line while it converges. You can also change the learning rate to watch the training diverge (above about 1.76).
+The app trains the model itself in the browser with the functions of `core/`, the same ones as the CLI. It consumes the `trainSteps` generator frame by frame, which makes it possible to animate the line while it converges. You can also change the learning rate to watch the training diverge (above 2).
 
 ## Bonus compliance
 

@@ -37,7 +37,7 @@ Learning rate too large:
 $ npm run train -- --lr 3
 Dataset: data.csv (24 samples)
 Training: lr=3, iterations=10000
-Error: training diverged at iteration 998, model not saved (try a smaller --lr)
+Error: training diverged at iteration 498, model not saved (try a smaller --lr)
 ```
 
 ### Dataset format

@@ -1,7 +1,7 @@
-import { hasFiniteThetas } from '@core/guards/hasFiniteThetas.ts';
+import { hasDiverged } from '@core/guards/hasDiverged.ts';
 import type { Sample, TrainStep } from '@core/types/CoreTypes.ts';
 import type { Training } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
-import { cost } from '@/shared/features/cost/cost.ts';
+import { cost } from '@core/cost/cost.ts';
 import type { CostPoint } from '@/shared/features/regression/RegressionTypes.ts';
 
 const DENSE_HISTORY_UNTIL = 64;
@@ -30,7 +30,7 @@ export class TrainingRecorder {
 
 	record(step: TrainStep): boolean {
 		const stepCost = cost(this.data, step);
-		if (!hasFiniteThetas(step) || !Number.isFinite(stepCost)) {
+		if (hasDiverged(step, stepCost)) {
 			this.nonFinite = true;
 			return false;
 		}

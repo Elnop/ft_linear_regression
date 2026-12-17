@@ -1,7 +1,8 @@
 import { Trans } from 'react-i18next';
-import { BONUS } from '@/features/docs/BonusContent.tsx';
+import { COST } from '@/features/docs/CostContent.tsx';
 import { CLI } from '@/features/docs/CliContent.ts';
 import { READ_MODEL } from '@/features/docs/ReadModelContent.tsx';
+import { PRECISION } from '@/features/docs/PrecisionContent.tsx';
 import { REPOSITORY } from '@/features/docs/SourcesContent.ts';
 import { TRAINING } from '@/features/docs/TrainingContent.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
@@ -55,6 +56,7 @@ export const CODE: DocStep[] = [
 		),
 	},
 	...READ_MODEL,
+	...COST,
 	...TRAINING,
-	...BONUS,
+	...PRECISION,
 ];
