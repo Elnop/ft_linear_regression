@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatLearningRate } from '@/features/dashboard/features/training/lib/formatLearningRate.ts';
+import { formatLearningRate } from '@/features/dashboard/features/training/formatLearningRate.ts';
 
 test('writes two decimals with the separator of the language', () => {
 	expect(formatLearningRate(0.1, 'fr')).toBe('0,10');

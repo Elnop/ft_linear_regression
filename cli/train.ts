@@ -1,5 +1,5 @@
 import { DEFAULT_TRAIN } from '../core/configs/TrainingConfig.ts';
-import { hasDiverged } from '../core/guards/hasDiverged.ts';
+import { hasFiniteThetas } from '../core/guards/hasFiniteThetas.ts';
 import { trainSteps } from '../core/training/trainSteps.ts';
 import type { TrainStep } from '../core/types/CoreTypes.ts';
 import { parseCli } from './parseCli.ts';
@@ -47,13 +47,13 @@ try {
 	fail(errorMessage(error));
 }
 
-if (!last || hasDiverged(last)) {
+if (!last || !hasFiniteThetas(last)) {
 	fail(
 		`training diverged at iteration ${last?.iteration ?? 0}, model not saved (try a smaller --lr)`,
 	);
 }
 
-console.log(`Done: theta0=${last.theta0}  theta1=${last.theta1}  cost=${last.cost.toFixed(2)}`);
+console.log(`Done: theta0=${last.theta0}  theta1=${last.theta1}`);
 
 writeModel(last);
 console.log('Saved to model.json');

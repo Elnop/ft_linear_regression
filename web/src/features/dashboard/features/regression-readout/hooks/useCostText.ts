@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/features/dashboard/shared/features/formatting/formatNumber.ts';
-import type { CostPoint } from '@core/types/CoreTypes.ts';
+import type { CostPoint } from '@/shared/features/regression/RegressionTypes.ts';
 
 export function useCostText(history: CostPoint[]): {
 	cost: string;

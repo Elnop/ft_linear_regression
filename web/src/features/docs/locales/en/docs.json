@@ -21,15 +21,10 @@
 		"descent": "Gradient descent",
 		"project": "The project",
 		"codeProject": "Using the project",
-		"codeRead": "Reading the data",
+		"codeRead": "Reading the dataset",
 		"codeModel": "The model",
-		"codeScale": "Scaling",
-		"codeError": "Measuring the error",
-		"codeStep": "One descent step",
-		"codeLoop": "The training loop",
-		"codeGuards": "The safeguards",
-		"codeDenormalize": "Back to kilometres",
-		"codeEvaluate": "Evaluating"
+		"codeTraining": "Training: gradient descent",
+		"codeBonus": "Bonus: cost and precision"
 	},
 	"sources": {
 		"title": "Sources",
@@ -162,7 +157,7 @@
 				"title": "The learning rate",
 				"formula": "α too large  →  jumps over the minimum, diverges\nα too small  →  converges, but very slowly\n\non this dataset (normalized km):\nα = {{learningRate, number}}  →  converges\nα = {{divergentLearningRate, number}}     →  diverges at iteration {{divergenceIteration, number}}",
 				"p1": "<code>α</code> sets the size of the step. Too large, and we bounce from one side of the valley to the other, higher and higher. Too small, and the number of iterations needed is huge.",
-				"p2": "The good α cannot be computed in advance, so we try several values; only its upper limit, the one beyond which it diverges, can be computed (see the safeguards section). The slider on the wall is for that."
+				"p2": "The good α cannot be computed in advance, so we try several values. The slider on the wall is for that."
 			},
 			"gradient": {
 				"title": "Computing the gradient",
@@ -218,8 +213,8 @@
 		"types": {
 			"title": "The shared types",
 			"p1": "This file only holds types. <code>Sample</code> is a car: its mileage <code>km</code> and its <code>price</code>. <code>DatasetSample</code> adds its <code>line</code> in the file, used by the error messages. <code>Thetas</code> are the two parameters of the model, θ0 and θ1.",
-			"p2": "<code>TrainOptions</code> holds the learning rate α and the number of iterations. <code>TrainStep</code> is what the training generator emits at each step: θ, the iteration number and the cost. <code>Scale</code> is the mean and the standard deviation of the z-score.",
-			"p3": "<code>Metrics</code> groups R², RMSE and MAE, the three ways to measure the quality of the model. <code>CostPoint</code> is an iteration and its cost, one point of the cost curve."
+			"p2": "<code>TrainOptions</code> holds the learning rate α and the number of iterations. <code>TrainStep</code> is what the training generator emits at each step: θ and the iteration number. <code>Scale</code> is the mean and the standard deviation of the z-score.",
+			"p3": "<code>Metrics</code> groups R² and RMSE, the two ways to measure the quality of the model."
 		},
 		"estimatePrice": {
 			"title": "Estimating a price",
@@ -241,7 +236,7 @@
 		"errors": {
 			"title": "The error of each sample",
 			"inShort": "<strong>In short:</strong> <code>errors</code> gives the error of each sample: the predicted price minus the real price.",
-			"p1": "For each sample the function computes <code>estimatePrice(thetas, km) − price</code>: that is the <theory>error</theory>, negative when the line is too low. <code>sumOfSquaredErrors</code> and <code>mae</code> build on it."
+			"p1": "For each sample the function computes <code>estimatePrice(thetas, km) − price</code>: that is the <theory>error</theory>, negative when the line is too low. <code>sumOfSquaredErrors</code> builds on it."
 		},
 		"sumOfSquaredErrors": {
 			"title": "The sum of squared errors",
@@ -265,18 +260,13 @@
 			"formula": "price = θ0n + θ1n · (x − mean) / std\n      = (θ0n − θ1n · mean / std) + (θ1n / std) · x",
 			"p2": "Expanding the line shows that the intercept is <code>θ0n − θ1n · mean / std</code>, the first field of the returned object. Here θ0n = {{n0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, θ1n = {{n1, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, mean = {{mean, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} and std = {{std, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} give θ0 = {{d0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}.",
 			"p3": "The slope is <code>θ1n / std</code>, the coefficient of <code>x</code> in the same expansion: θ1 = {{d1, number(minimumFractionDigits: 6; maximumFractionDigits: 6)}}. For every mileage the two lines give the same price, only the axis is shifted and rescaled, so each normalized line has a real-km twin with the same errors and the same J.",
-			"p4": "The correspondence also goes both ways, because std ≠ 0 (the error thrown by <code>computeScale</code> guarantees it) makes the map a bijection: any real-km line is also a normalized line (θ1n = θ1 · std, θ0n = θ0 + θ1 · mean), so none can do better. The minimum of one is the image of the minimum of the other, and the point the descent reaches has the same J in both frames (<code>trainSteps</code> computes the cost directly in real km).",
+			"p4": "The correspondence also goes both ways, because std ≠ 0 (the error thrown by <code>computeScale</code> guarantees it) makes the map a bijection: any real-km line is also a normalized line (θ1n = θ1 · std, θ0n = θ0 + θ1 · mean), so none can do better. The minimum of one is the image of the minimum of the other, and the point the descent reaches has the same J in both frames.",
 			"p5": "<code>trainSteps</code> calls this function at each iteration: the normalized θ never leave <code>core/</code>, and <code>estimatePrice</code> is used as is on the real mileage, as the subject asks. See <theory>checking the result</theory>."
 		},
 		"rmse": {
 			"title": "The typical error",
 			"inShort": "<strong>In short:</strong> <code>rmse</code> gives the typical error of the line, in euros.",
 			"p1": "It is the square root of the mean of the squared errors. It is in the same unit as the price, and squaring makes large errors weigh more than small ones. After the training, it is {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
-		},
-		"mae": {
-			"title": "The mean error",
-			"inShort": "<strong>In short:</strong> <code>mae</code> gives the mean error of the line, in euros.",
-			"p1": "It is the mean of the errors in absolute value: every error counts for its size, whatever its sign. After the training, it is {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. It is never above <code>rmse</code>."
 		},
 		"r2": {
 			"title": "The share of variance explained",
@@ -290,38 +280,25 @@
 			"inShort": "<strong>In short:</strong> <code>gradientStep</code> makes one descent step: from the current θ, the data (normalized by the training) and α, it returns the new θ.",
 			"p1": "It is a single step; the loop is in <code>trainSteps</code>. The file reuses <code>estimatePrice</code> for the prediction of each sample. <code>m</code> is the number of samples, and the two accumulators start at 0: they will hold the sum of the errors and the sum of the errors multiplied by the mileage. For each sample, the error is the predicted price minus the real price, the same computation as in <code>errors</code>.",
 			"p2": "Both sums accumulate: <code>error</code> for θ0, and <code>error * km</code> for θ1. The factor <code>km</code> comes from the derivative of the inside of J with respect to θ1 (it is 1 for θ0). See <theory>computing the gradient</theory>.",
-			"p3": "<code>tmpTheta0</code> is <code>α · (1/m) · Σ error</code>: the formula of the subject for tmpθ0. <code>tmpTheta1</code> is the same with <code>Σ error × km</code>, the tmpθ1 of the subject. Here <code>km</code> is the normalized km, standing in for the subject's <code>mileage</code>; see the section \"Back to kilometres\". See <theory>the formula</theory>.",
+			"p3": "<code>tmpTheta0</code> is <code>α · (1/m) · Σ error</code>: the formula of the subject for tmpθ0. <code>tmpTheta1</code> is the same with <code>Σ error × km</code>, the tmpθ1 of the subject. Here <code>km</code> is the normalized km, standing in for the subject's <code>mileage</code>; see <code>denormalizeThetas</code>. See <theory>the formula</theory>.",
 			"p4": "The function returns the new θ: each parameter is its old value minus its <code>tmp</code>. This is the <strong>simultaneous update</strong>: both sums were computed with the old θ, before either parameter changed. A new object is returned and the <code>thetas</code> passed in is never modified."
 		},
 		"trainSteps": {
 			"title": "The training loop",
-			"inShort": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is the iteration number, θ for the real km and the cost.",
-			"p1": "The file assembles the pieces of the training: <code>gradientStep</code>, <code>cost</code>, the scaling functions (the way back to kilometres is explained later) and <code>hasDiverged</code> (detailed with the safeguards). The function reads α and the number of iterations from the options, then checks them. Without data there is nothing to train on: it is an error. α must be a finite number, strictly positive: writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every order comparison (<, >, <=, >=) is false. The number of iterations must be an integer, at least 0.",
-			"p2": "The scale is computed once and the training runs on the normalized mileages, so that a single α suits both θ. See <theory>normalizing the mileage</theory>. θ starts at 0 and the loop runs from 0 to <code>iterations</code> included: iteration 0 is the initial state, before any step, with a cost of {{initialCost, number}}.",
-			"p3": "After the initial state, each iteration applies one descent step to θ on the normalized data. θ is then converted back to real km (see the section \"Back to kilometres\"), so that every yielded state describes a line on the real data. The cost is computed on the real data with the real θ: it is the same number that <code>cost</code> gives for the real line, comparable whatever the scaling used for the training.",
-			"p4": "<code>yield</code> hands the state to the caller. If the training diverged (a θ or the cost is no longer finite), the generator stops: the caller decides what to do. The page and the CLI consume this same generator."
+			"inShort": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is the iteration number, θ for the real km.",
+			"p1": "The file assembles the pieces of the training: <code>gradientStep</code>, the scaling functions and <code>hasFiniteThetas</code>. The function reads α and the number of iterations from the options, then checks them. Without data there is nothing to train on: it is an error. α must be a finite number, strictly positive: writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every order comparison (<, >, <=, >=) is false. The number of iterations must be an integer, at least 0.",
+			"p2": "The scale is computed once and the training runs on the normalized mileages, so that a single α suits both θ. See <theory>normalizing the mileage</theory>. θ starts at 0 and the loop runs from 0 to <code>iterations</code> included: iteration 0 is the initial state, before any step.",
+			"p3": "After the initial state, each iteration applies one descent step to θ on the normalized data. θ is then converted back to real km (see <code>denormalizeThetas</code>), so that every yielded state describes a line on the real data.",
+			"p4": "<code>yield</code> hands the state to the caller. If the training diverged (a θ is no longer finite, which <code>hasFiniteThetas</code> checks), the generator stops: the caller decides what to do. The page and the CLI consume this same generator."
 		},
 		"defaults": {
 			"title": "The default settings",
-			"p1": "The only import is the <code>TrainOptions</code> type, the two settings of the training. <code>DEFAULT_TRAIN</code> sets α to {{learningRate, number}} and the number of iterations to {{iterations, number}}. α is small enough to stay under the stability limit, see the safeguards. The cost after this training is {{cost, number}}."
+			"p1": "The only import is the <code>TrainOptions</code> type, the two settings of the training. <code>DEFAULT_TRAIN</code> sets α to {{learningRate, number}} and the number of iterations to {{iterations, number}}."
 		},
 		"hasFiniteThetas": {
 			"title": "Finite parameters",
 			"inShort": "<strong>In short:</strong> <code>hasFiniteThetas</code> tells whether the two θ are finite numbers.",
 			"p1": "The only import is the <code>Thetas</code> type. <code>Number.isFinite</code> is true only for a number that is neither <code>NaN</code> nor <code>Infinity</code> nor <code>-Infinity</code>, and θ0 and θ1 must both pass."
-		},
-		"hasDiverged": {
-			"title": "Detecting a divergence",
-			"inShort": "<strong>In short:</strong> <code>hasDiverged</code> tells whether a step has run off to infinity.",
-			"p1": "It reuses <code>hasFiniteThetas</code> and the <code>TrainStep</code> type, the state yielded at each iteration. A step has diverged if a θ or the cost is no longer finite. With a learning rate that is too large (see <theory>the learning rate</theory>), the values grow at every iteration until they overflow: JavaScript then gives <code>Infinity</code> and throws no exception, and <code>Infinity − Infinity</code> gives <code>NaN</code>. <code>Number.isFinite</code> rejects both, so the two θ and the cost must be checked with it. For α = {{divergentLearningRate, number}}, the training stops at iteration {{divergenceIteration, number}}."
-		},
-		"maxStableLearningRate": {
-			"title": "The largest stable learning rate",
-			"inShort": "<strong>In short:</strong> <code>maxStableLearningRate</code> computes from the data alone the limit of the learning rate, the largest α that does not diverge, while the good α below it is still found by trying.",
-			"p1": "The file reuses <code>mean</code>, the scale and the normalization seen earlier. The mileages are normalized exactly as in the training, and only the km are kept: the prices do not change the curvature of <code>J</code> in the normalized θ.",
-			"p2": "The second derivatives of <code>J</code>, averaged over the data, form the matrix [[1, <code>meanKm</code>], [<code>meanKm</code>, <code>meanSquaredKm</code>]]. <code>meanKm</code> is the mean of the normalized km, the off-diagonal term. <code>meanSquaredKm</code> is the mean of the squared normalized km: the bottom-right term, the second derivative along θ1. The 1 at the top left is the one along θ0: θ0 is multiplied by the constant 1, whose square averages to 1.",
-			"p3": "The largest eigenvalue of this matrix is the curvature of <code>J</code> in the normalized θ, along the direction where J curves the most: (1 + <code>meanSquaredKm</code> + √((1 − <code>meanSquaredKm</code>)² + 4 · <code>meanKm</code>²)) / 2. <code>Math.hypot(a, b)</code> computes √(a² + b²).",
-			"p4": "The function returns <code>2 / largestCurvature</code>: on a quadratic function, the descent converges from any starting point if and only if α < 2 / curvature. With the z-score the mean is 0 and the mean of the squares is 1, so the curvature is 1 and the limit is about {{stableLearningRate, number}}: α = {{divergentLearningRate, number}} is above it and diverges, α = {{learningRate, number}} is far below."
 		}
 	}
 }

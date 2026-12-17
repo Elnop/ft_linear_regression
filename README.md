@@ -7,10 +7,10 @@ This project predicts the price of a used car from its mileage. The model is a l
 It consists of:
 
 - two command-line programs (mandatory part): `train` learns θ0 and θ1, `predict` estimates a price;
-- a precision program (bonus): `precision` prints the R², RMSE and MAE of the trained model;
+- a precision program (bonus): `precision` prints the R² and RMSE of the trained model;
 - a web app (bonus, work in progress) that animates the training and shows the model's precision: <https://elnop.github.io/ft_linear_regression/>
 
-All of it is written in TypeScript. The core of the algorithm (`core/`) is shared between the CLI and the web app.
+All of it is written in TypeScript. The core of the algorithm (`core/`) is shared between the CLI and the web app: it holds what `train` and `predict` need (the mandatory part) and the precision measures (the bonus the subject asks for). What only the web app needs, such as the cost curve, lives in `web/`.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ npm run train
 ```
 Dataset: data.csv (24 samples)
 Training: lr=0.05, iterations=10000
-Done: theta0=8499.599649933207  theta1=-0.02144896359170222  cost=222822.62
+Done: theta0=8499.599649933207  theta1=-0.02144896359170222
 Saved to model.json
 ```
 
@@ -66,7 +66,6 @@ npm run precision
 ```
 R²:   0.7330
 RMSE: 667.57
-MAE:  557.84  (8.8% of the mean price)
 ```
 
 ### Web app

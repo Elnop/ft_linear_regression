@@ -36,6 +36,7 @@ web/src/
 └── shared/
     └── features/                       one folder per concept, used by several features
         ├── regression/                 dataset, θ, metrics, cost history, divergence, learning rate
+        ├── cost/                       the cost J of a line on the dataset (`cost`)
         ├── animation-playback/         where the animation stands: phase, visible points, training in progress, actions
         ├── scene/                      the scene: layout, chart frame, title, root size
         ├── type-scale/                 the fluid text levels
@@ -56,7 +57,7 @@ The root of a feature assembles its sub-features, and `App.tsx` only uses these 
 - `web/src/features/graffiti/GraffitiLayout.tsx` places the canvas, the stickers and the spray can, and starts the animation (`useAnimationDirector`);
 - `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` places all the dashboard panels and receives the documentation as a prop (`documentation={<DocumentationPage />}`), which spares it from importing the docs feature.
 
-The result types shared with the CLI (`Metrics`, `CostPoint`) are in `core/types/CoreTypes.ts`.
+The result type shared with the CLI (`Metrics`) is in `core/types/CoreTypes.ts`. What only the site needs is in `web/`: `cost` (`web/src/shared/features/cost/cost.ts`), which the animation director and the docs use to compute the cost of each state, and the `CostPoint` type (`web/src/shared/features/regression/RegressionTypes.ts`).
 
 ## Texts and language
 
@@ -133,7 +134,7 @@ The shared state lives in Zustand stores, one per domain, each with a single wri
 | `web/src/shared/features/scene/sceneStore.ts` | the scene computed for the window size | the `resize` listener and the `<html>` observer |
 | `web/src/shared/features/animation-playback/animationPlaybackStore.ts` | phase, visible points, training in progress, painted wall or not, actions | the active director |
 | `web/src/shared/features/regression/regressionStore.ts` | dataset, θ, iteration, metrics, cost history, divergence | the active director, through the `regressionActions` it receives |
-| `web/src/features/dashboard/features/training/trainingOptionsStore.ts` | learning rate and divergence warning | the dashboard slider (`setLearningRate`) |
+| `web/src/features/dashboard/features/training/trainingOptionsStore.ts` | learning rate | the dashboard slider (`setLearningRate`) |
 | `web/src/features/dashboard/shared/features/dashboard-state/stores/predictionStore.ts` | entered mileage | the prediction field (`predictionActions`) |
 | `web/src/features/dashboard/shared/features/dashboard-state/stores/viewStore.ts` | displayed view (wall, chart, data) | the CHART and DATA buttons (`viewActions`) |
 
@@ -141,4 +142,4 @@ Components read the states with `useAnimationPlayback`, `useRegression` and `use
 
 The dashboard reads `selectCanSkip` to show *SKIP* during the intro and during a restarted training. `useView` does not always return the chosen view: when the director announces that it is not painting (`painted: false`, set by `PaintlessDirector`), the "wall" view is replaced by the chart (`shownView`).
 
-The divergence warning of the slider does not rely on a hand-written threshold: `willDiverge` compares the learning rate to `maxStableLearningRate(DATA)` (`core/`), the 2/λmax bound computed on the normalized km, that is 2 for `data.csv` (the standardized km have a mean of 0 and a variance of 1).
+The divergence warning of the slider is lit by `regressionStore` (`diverged`): the director sets it when a training ends on a diverged run, which `TrainingRecorder` detects when a θ or the cost of a step is no longer finite, or when the last cost is above the first.

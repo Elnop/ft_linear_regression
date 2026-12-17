@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { CostFooter } from '@/features/dashboard/features/regression-readout/components/presenters/CostFooter.tsx';
 import { CostChart } from '@/features/dashboard/features/regression-readout/components/presenters/CostChart.tsx';
 import { costSparkline } from '@/features/dashboard/features/regression-readout/costSparkline.ts';
-import type { CostPoint } from '@core/types/CoreTypes.ts';
+import type { CostPoint } from '@/shared/features/regression/RegressionTypes.ts';
 import '@/features/dashboard/shared/features/panels/panels.css';
 import '@/features/dashboard/features/regression-readout/regression-readout.css';
 

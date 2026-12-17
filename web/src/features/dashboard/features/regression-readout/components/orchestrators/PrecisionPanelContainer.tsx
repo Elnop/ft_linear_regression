@@ -10,7 +10,6 @@ export function PrecisionPanelContainer() {
 		<PrecisionPanel
 			r2={formatNumber(metrics?.r2, i18n.language, 3)}
 			rmse={formatNumber(metrics?.rmse, i18n.language)}
-			mae={formatNumber(metrics?.mae, i18n.language)}
 		/>
 	);
 }

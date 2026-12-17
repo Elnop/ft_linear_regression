@@ -27,7 +27,7 @@ With `npm run`, the `--` is needed to pass the options to the program rather tha
 $ npm run train
 Dataset: data.csv (24 samples)
 Training: lr=0.05, iterations=10000
-Done: theta0=8499.599649933207  theta1=-0.02144896359170222  cost=222822.62
+Done: theta0=8499.599649933207  theta1=-0.02144896359170222
 Saved to model.json
 ```
 
@@ -37,7 +37,7 @@ Learning rate too large:
 $ npm run train -- --lr 3
 Dataset: data.csv (24 samples)
 Training: lr=3, iterations=10000
-Error: training diverged at iteration 498, model not saved (try a smaller --lr)
+Error: training diverged at iteration 998, model not saved (try a smaller --lr)
 ```
 
 ### Dataset format
@@ -73,7 +73,6 @@ Model: theta0=8499.599649933207  theta1=-0.02144896359170222
 Dataset: data.csv (24 samples)
 R²:   0.7330  (share of the price variance explained by the mileage)
 RMSE: 667.57  (typical error, large errors weigh more)
-MAE:  557.84  (mean absolute error, 8.8% of the mean price)
 ```
 
 Equivalent without npm: `node cli/precision.ts [dataset.csv]` (`data.csv` by default).

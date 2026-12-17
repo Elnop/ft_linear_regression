@@ -10,7 +10,7 @@ Cover the three bonuses of the subject visually:
 
 - display the data on a chart;
 - draw the regression line on that same chart;
-- display the precision of the algorithm (R², RMSE, MAE).
+- display the precision of the algorithm (R², RMSE).
 
 The app trains the model itself in the browser with the functions of `core/`, the same ones as the CLI. It consumes the `trainSteps` generator frame by frame, which makes it possible to animate the line while it converges. You can also change the learning rate to watch the training diverge (above about 1.76).
 
@@ -18,7 +18,7 @@ The app trains the model itself in the browser with the functions of `core/`, th
 
 - Data on a chart: the 24 points are painted at their exact coordinates. The axes (ticks in km and in price, titles) stay readable over the wall, and the CHART button shows the same chart on a plain background.
 - Regression line on the same chart: the last line, alone in color, is the regression on the whole dataset. The web uses the same default settings as `npm run train` (`core/configs/TrainingConfig.ts`), so the θ0 and θ1 shown are those of `model.json`.
-- Precision program: `npm run precision` on the command line, and R², RMSE, MAE shown in the interface.
+- Precision program: `npm run precision` on the command line, and R², RMSE shown in the interface.
 
 ## Contents
 

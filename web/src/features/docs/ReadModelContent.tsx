@@ -111,6 +111,15 @@ const ESTIMATE_CARD: CodeCard = {
 
 export const READ_MODEL: DocStep[] = [
 	{
+		id: 'code-types',
+		sectionId: 'codeRead',
+		label: 'core/types/CoreTypes.ts',
+		title: <Trans i18nKey="code.types.title" ns="docs" />,
+		card: TYPES_CARD,
+		aside: <CodeFunctionContainer card={TYPES_CARD} />,
+		children: null,
+	},
+	{
 		id: 'code-parse-dataset',
 		sectionId: 'codeRead',
 		label: 'core/dataset/parseDataset.ts',
@@ -126,15 +135,6 @@ export const READ_MODEL: DocStep[] = [
 		title: <Trans i18nKey="code.parseMileage.title" ns="docs" />,
 		card: MILEAGE_CARD,
 		aside: <CodeFunctionContainer card={MILEAGE_CARD} />,
-		children: null,
-	},
-	{
-		id: 'code-types',
-		sectionId: 'codeRead',
-		label: 'core/types/CoreTypes.ts',
-		title: <Trans i18nKey="code.types.title" ns="docs" />,
-		card: TYPES_CARD,
-		aside: <CodeFunctionContainer card={TYPES_CARD} />,
 		children: null,
 	},
 	{

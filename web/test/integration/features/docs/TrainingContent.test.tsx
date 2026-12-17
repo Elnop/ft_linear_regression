@@ -1,7 +1,7 @@
 import { getI18n } from 'react-i18next';
 import { afterEach, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { RESULT } from '@/features/docs/ResultContent.tsx';
+import { TRAINING } from '@/features/docs/TrainingContent.tsx';
 import { figures } from '@/features/docs/lib/figures.ts';
 
 const DERIVATION = {
@@ -25,7 +25,7 @@ test.each(['fr', 'en'] as const)(
 	async (language) => {
 		const { scale, descent, normalizedDescent } = figures();
 		await getI18n().changeLanguage(language);
-		const card = RESULT.find((step) => step.id === 'code-denormalize')?.card;
+		const card = TRAINING.find((step) => step.id === 'code-denormalize')?.card;
 		const explanations = await render(<>{card?.explanation}</>);
 		const text = explanations.container.textContent ?? '';
 		expect(text).toContain(formatter(language, 2).format(scale.std));
@@ -35,20 +35,5 @@ test.each(['fr', 'en'] as const)(
 		expect(text).toContain(formatter(language, 2).format(normalizedDescent.theta0));
 		expect(text).toContain(formatter(language, 2).format(normalizedDescent.theta1));
 		expect(text).toContain(DERIVATION[language]);
-	},
-);
-
-test.each(['fr', 'en'] as const)(
-	'the evaluation step quotes the metrics in %s',
-	async (language) => {
-		const { rmse, mae, meanPrice, r2 } = figures();
-		await getI18n().changeLanguage(language);
-		const cards = RESULT.filter((step) => step.sectionId === 'codeEvaluate');
-		const explanations = await render(<>{cards.map((step) => step.card?.explanation)}</>);
-		const text = explanations.container.textContent ?? '';
-		expect(text).toContain(formatter(language, 2).format(rmse));
-		expect(text).toContain(formatter(language, 2).format(mae));
-		expect(text).toContain(formatter(language, 2).format(meanPrice));
-		expect(text).toContain(formatter(language, 3).format(r2));
 	},
 );

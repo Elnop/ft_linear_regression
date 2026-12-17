@@ -6,7 +6,7 @@ The app is first of all an animation, but everything it shows must stay usable w
 
 - The dashboard is the `<main>` landmark. It starts with an `h1` heading reserved for screen readers (`ft_linear_regression`).
 - The documentation is a `section` named by its `h2` heading ("How the line is found"). Each step is an `article` with its `h3` heading.
-- The dashboard groups are named: "Model parameters" (θ0, θ1, iteration), "Prediction and precision" (the right column), "Precision" (R², RMSE, MAE), "Training" (the bottom bar). The chips and the metrics are definition lists (`dl`), and it is the surrounding `section` that carries the name, because a `dl` cannot carry one.
+- The dashboard groups are named: "Model parameters" (θ0, θ1, iteration), "Prediction and precision" (the right column), "Precision" (R², RMSE), "Training" (the bottom bar). The chips and the metrics are definition lists (`dl`), and it is the surrounding `section` that carries the name, because a `dl` cannot carry one.
 - The charts have an `img` role and a name that says what they show ("Chart of the price (3k to 9k €) by mileage (0 to 250k km)", "Cost over 10000 iterations").
 - What carries no information is hidden from assistive technologies: the wall and its paint (the chart is described by the axis labels, the values are in the dashboard), the stickers, the spray can and its mist, the price marker on the wall (the value is already in the prediction field), the button icons and the strips of tape on the panels.
 - During the intro, the interface is not there yet: `Reveal` makes it `inert` and `aria-hidden`, so neither the mouse, nor the keyboard, nor a screen reader can reach it before it appears.

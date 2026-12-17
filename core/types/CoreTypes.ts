@@ -9,10 +9,8 @@ export type TrainOptions = {
 	iterations: number;
 };
 
-export type TrainStep = Thetas & { iteration: number; cost: number };
+export type TrainStep = Thetas & { iteration: number };
 
 export type Scale = { mean: number; std: number };
 
-export type Metrics = { r2: number; rmse: number; mae: number };
-
-export type CostPoint = { iteration: number; cost: number };
+export type Metrics = { r2: number; rmse: number };

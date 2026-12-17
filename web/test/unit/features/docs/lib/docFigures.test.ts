@@ -10,10 +10,9 @@ test('the figures of data.csv', () => {
 	expect(figures.firstSamples[0]).toStrictEqual({ km: 240000, price: 3650, line: 2 });
 	expect(figures.kmMin).toBe(22899);
 	expect(figures.kmMax).toBe(240000);
-	expect(figures.divergenceIteration).toBe(498);
+	expect(figures.divergenceIteration).toBe(998);
 	expect(figures.r2.toFixed(4)).toBe('0.7330');
 	expect(figures.rmse.toFixed(2)).toBe('667.57');
-	expect(figures.mae.toFixed(2)).toBe('557.84');
 	expect(figures.examplePrice.toFixed(2)).toBe('6354.70');
 	expect(figures.descent.cost.toFixed(2)).toBe('222822.62');
 });
@@ -30,7 +29,6 @@ test('the figures of the normalized space', () => {
 	expect(figures.initialCost.toFixed(2)).toBe('20880519.29');
 	expect(figures.normalizedDescent.theta0.toFixed(2)).toBe('6331.83');
 	expect(figures.normalizedDescent.theta1.toFixed(2)).toBe('-1106.02');
-	expect(figures.stableLearningRate.toFixed(6)).toBe('2.000000');
 });
 
 test('denormalizing the normalized descent gives the raw descent', () => {

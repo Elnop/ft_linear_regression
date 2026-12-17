@@ -1,6 +1,8 @@
-import type { CostPoint, TrainStep } from '@core/types/CoreTypes.ts';
-import { hasDiverged } from '@core/guards/hasDiverged.ts';
+import { hasFiniteThetas } from '@core/guards/hasFiniteThetas.ts';
+import type { Sample, TrainStep } from '@core/types/CoreTypes.ts';
 import type { Training } from '@/features/graffiti/features/animation-director/types/AnimationDirectorTypes.ts';
+import { cost } from '@/shared/features/cost/cost.ts';
+import type { CostPoint } from '@/shared/features/regression/RegressionTypes.ts';
 
 const DENSE_HISTORY_UNTIL = 64;
 
@@ -13,43 +15,47 @@ function nextPass(iteration: number) {
 }
 
 export class TrainingRecorder {
+	private readonly data: Sample[];
 	private readonly steps: TrainStep[] = [];
 	private readonly history: CostPoint[] = [];
-	private last: TrainStep | null = null;
+	private last: { step: TrainStep; cost: number } | null = null;
 	private firstCost = Infinity;
 	private nonFinite = false;
 	private passAt = 0;
 	private sampleAt = 0;
 
+	constructor(data: Sample[]) {
+		this.data = data;
+	}
+
 	record(step: TrainStep): boolean {
-		if (hasDiverged(step)) {
+		const stepCost = cost(this.data, step);
+		if (!hasFiniteThetas(step) || !Number.isFinite(stepCost)) {
 			this.nonFinite = true;
 			return false;
 		}
-		if (step.iteration === 0) this.firstCost = step.cost;
-		if (
-			(step.iteration <= DENSE_HISTORY_UNTIL || step.iteration >= this.sampleAt) &&
-			Number.isFinite(step.cost)
-		) {
-			this.history.push({ iteration: step.iteration, cost: step.cost });
+		if (step.iteration === 0) this.firstCost = stepCost;
+		if (step.iteration <= DENSE_HISTORY_UNTIL || step.iteration >= this.sampleAt) {
+			this.history.push({ iteration: step.iteration, cost: stepCost });
 			this.sampleAt = nextHistorySample(step.iteration);
 		}
 		if (step.iteration === this.passAt) {
 			this.steps.push(step);
 			this.passAt = nextPass(this.passAt);
 		}
-		this.last = step;
+		this.last = { step, cost: stepCost };
 		return true;
 	}
 
 	finish(): Training {
 		const { last } = this;
 		if (!last) throw new Error('training produced no step');
-		if (Number.isFinite(last.cost) && this.history.at(-1)?.iteration !== last.iteration) {
-			this.history.push({ iteration: last.iteration, cost: last.cost });
+		const { step, cost: lastCost } = last;
+		if (this.history.at(-1)?.iteration !== step.iteration) {
+			this.history.push({ iteration: step.iteration, cost: lastCost });
 		}
-		if (this.steps.at(-1)?.iteration !== last.iteration) this.steps.push(last);
-		const diverged = this.nonFinite || last.cost > this.firstCost;
+		if (this.steps.at(-1)?.iteration !== step.iteration) this.steps.push(step);
+		const diverged = this.nonFinite || lastCost > this.firstCost;
 		return { steps: this.steps, history: this.history, diverged };
 	}
 }

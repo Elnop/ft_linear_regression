@@ -29,7 +29,7 @@ J(θ0, θ1) = 1/(2m) * Σ (estimatePrice(mileage[i]) - price[i])²
 
 Training means looking for the `θ` that minimize `J`. The `1/2` is a convention: it simplifies the derivative and does not change the minimum.
 
-Code: `cost` in [`core/metrics/cost.ts`](../core/metrics/cost.ts).
+Code: `cost` in [`web/src/shared/features/cost/cost.ts`](../web/src/shared/features/cost/cost.ts). The cost is not needed to train: only the site computes it, for its curve.
 
 ## 3. Gradient descent
 
@@ -73,7 +73,7 @@ The subject does not impose any normalization. The z-score is the standard one (
 - the values are of order 1, so both gradients are of the same order of magnitude and a single learning rate suits both `θ`;
 - the values are centered on 0 (`mean(x) = 0`), which removes the coupling between `θ0` and `θ1`: the cost is then as curved in both directions (conditioning of 1.0 on `data.csv`, against 22.9 with a min-max normalization into `[0, 1]`), and gradient descent converges much faster.
 
-On this dataset, any learning rate below 2 converges. This bound is 2/λmax, where λmax is the largest eigenvalue of the matrix `[[1, mean(x)], [mean(x), mean(x²)]]` of the normalized km. Here this matrix is the identity, so λmax = 1. [`core/guards/maxStableLearningRate.ts`](../core/guards/maxStableLearningRate.ts) computes it, and the web slider uses it to warn before starting a training that will diverge. A learning rate of 1 even reaches the minimum in one iteration on this dataset: the default is 0.05 so that the descent stays visible in the web app.
+On this dataset, any learning rate below 2 converges. This bound is 2/λmax, where λmax is the largest eigenvalue of the matrix `[[1, mean(x)], [mean(x), mean(x²)]]` of the normalized km. Here this matrix is the identity, so λmax = 1. A learning rate of 1 even reaches the minimum in one iteration on this dataset: the default is 0.05 so that the descent stays visible in the web app.
 
 A constant mileage has a standard deviation of 0: the normalization then fails (`all mileages are identical`).
 
@@ -103,12 +103,11 @@ These `θ` (on real km) are the ones that are saved. `predict` therefore applies
 [`core/training/trainSteps.ts`](../core/training/trainSteps.ts) exposes the training as a generator. At each iteration, it yields:
 
 ```ts
-{ iteration, theta0, theta1, cost }   // θ already brought back to real km
+{ iteration, theta0, theta1 }   // θ already brought back to real km
 ```
 
 - Iteration `0` is the initial state (`θ0 = θ1 = 0`).
-- The cost is always computed on the raw data (original km), like the one we are trying to minimize.
-- If a `θ` or the cost becomes non-finite (`Infinity` or `NaN`), the generator yields that step then stops: this is the divergence signal. The cost overflows before the `θ`: at `--lr 2.1`, the cost is `Infinity` from iteration 3615 while the `θ` are still finite.
+- If a `θ` becomes non-finite (`Infinity` or `NaN`), the generator yields that step then stops: this is the divergence signal, checked with [`core/guards/hasFiniteThetas.ts`](../core/guards/hasFiniteThetas.ts). At `--lr 2.1`, the `θ` become non-finite at iteration 7253.
 
 The same generator serves two uses:
 - the CLI runs through it to the end and keeps the last step;
@@ -132,13 +131,12 @@ The project does not use it, since the subject requires gradient descent. It onl
 
 ## 7. Precision (bonus)
 
-[`core/metrics/r2.ts`](../core/metrics/r2.ts), [`core/metrics/rmse.ts`](../core/metrics/rmse.ts) and [`core/metrics/mae.ts`](../core/metrics/mae.ts) provide three measures, computed on the dataset:
+[`core/precision/r2.ts`](../core/precision/r2.ts) and [`core/precision/rmse.ts`](../core/precision/rmse.ts) provide two measures, computed on the dataset:
 
 | Measure | Value on `data.csv` | Meaning |
 |---|---|---|
 | R² | 0.733 | 73% of the price variance is explained by the mileage |
 | RMSE | ≈ 668 | typical error, penalizes large errors more |
-| MAE | ≈ 558 | mean absolute error |
 
 ## 8. Model limits
 

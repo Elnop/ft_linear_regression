@@ -16,6 +16,14 @@ const CORE_FILES = Object.entries(CORE_SOURCES).map(([key, source]) => ({
 	source: source,
 }));
 
+const COST_FILE = 'web/src/shared/features/cost/cost.ts';
+
+const COST_SOURCES = import.meta.glob('@/shared/features/cost/cost.ts', {
+	query: '?raw',
+	import: 'default',
+	eager: true,
+});
+
 const CARDS = CODE.flatMap((step) => (step.card ? [step.card] : []));
 
 test('core/ has files to show', () => {
@@ -28,35 +36,38 @@ test.each(CORE_FILES)('$file has exactly one card showing it whole', ({ file, so
 	expect(textOfLines(cards[0].lines)).toBe(source);
 });
 
-test('every card names a file of core/', () => {
-	const files = CORE_FILES.map((entry) => entry.file);
+test('the cost card shows the file of web/ that computes the cost', () => {
+	const cards = CARDS.filter((card) => card.file === COST_FILE);
+	expect(cards).toHaveLength(1);
+	expect(textOfLines(cards[0].lines)).toBe(Object.values(COST_SOURCES)[0]);
+});
+
+test('every card names a file of core/ or the cost file of web/', () => {
+	const files = [...CORE_FILES.map((entry) => entry.file), COST_FILE];
 	for (const card of CARDS) {
 		expect(files).toContain(card.file);
 	}
 });
 
-test('the cards follow the sections, one per file of core/', () => {
+test('the cards follow the sections, one per file of core/ plus the cost file', () => {
 	expect(CARDS.map((card) => card.file)).toStrictEqual([
+		'types/CoreTypes.ts',
 		'dataset/parseDataset.ts',
 		'dataset/parseMileage.ts',
-		'types/CoreTypes.ts',
 		'model/estimatePrice.ts',
-		'scaling/computeScale.ts',
-		'scaling/normalizeSamples.ts',
-		'metrics/errors/errors.ts',
-		'metrics/errors/sumOfSquaredErrors.ts',
-		'metrics/mean.ts',
-		'metrics/cost.ts',
-		'training/gradientStep.ts',
 		'training/trainSteps.ts',
 		'configs/TrainingConfig.ts',
-		'guards/hasFiniteThetas.ts',
-		'guards/hasDiverged.ts',
-		'guards/maxStableLearningRate.ts',
+		'scaling/computeScale.ts',
+		'scaling/normalizeSamples.ts',
+		'training/gradientStep.ts',
 		'scaling/denormalizeThetas.ts',
-		'metrics/rmse.ts',
-		'metrics/mae.ts',
-		'metrics/r2.ts',
+		'guards/hasFiniteThetas.ts',
+		'precision/errors/errors.ts',
+		'precision/errors/sumOfSquaredErrors.ts',
+		COST_FILE,
+		'precision/mean.ts',
+		'precision/rmse.ts',
+		'precision/r2.ts',
 	]);
 });
 
@@ -98,27 +109,42 @@ test('the code steps are listed in section order', () => {
 	expect(CODE.map((step) => step.id)).toStrictEqual([
 		'code-project',
 		'code-cli',
+		'code-types',
 		'code-parse-dataset',
 		'code-parse-mileage',
-		'code-types',
 		'code-estimate',
-		'code-compute-scale',
-		'code-normalize-samples',
-		'code-errors',
-		'code-sum-of-squared-errors',
-		'code-mean',
-		'code-cost',
-		'code-gradient',
 		'code-train',
 		'code-defaults',
-		'code-has-finite-thetas',
-		'code-has-diverged',
-		'code-max-stable-rate',
+		'code-compute-scale',
+		'code-normalize-samples',
+		'code-gradient',
 		'code-denormalize',
+		'code-has-finite-thetas',
+		'code-errors',
+		'code-sum-of-squared-errors',
+		'code-cost',
+		'code-mean',
 		'code-rmse',
-		'code-mae',
 		'code-r2',
 	]);
+});
+
+test('the five chapters follow the subject and no card is titled like its chapter', async () => {
+	expect([...new Set(CODE.map((step) => step.sectionId))]).toStrictEqual([
+		'codeProject',
+		'codeRead',
+		'codeModel',
+		'codeTraining',
+		'codeBonus',
+	]);
+	for (const language of ['en', 'fr']) {
+		await getI18n().changeLanguage(language);
+		for (const step of CODE) {
+			const chapter = getI18n().t(`sections.${step.sectionId}`, { ns: 'docs' });
+			const title = await render(<>{step.title}</>);
+			expect(title.container.textContent, `${step.id} in ${language}`).not.toBe(chapter);
+		}
+	}
 });
 
 test('the code tab opens with the project layout then the CLI', async () => {

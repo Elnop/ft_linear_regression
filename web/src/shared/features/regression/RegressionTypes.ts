@@ -1,4 +1,6 @@
-import type { CostPoint, DatasetSample, Metrics, Thetas } from '@core/types/CoreTypes.ts';
+import type { DatasetSample, Metrics, Thetas } from '@core/types/CoreTypes.ts';
+
+export type CostPoint = { iteration: number; cost: number };
 
 export type RegressionState = {
 	samples: DatasetSample[];
@@ -25,6 +27,5 @@ export type RegressionActions = {
 
 export type TrainingOptionsState = {
 	learningRate: number;
-	willDiverge: boolean;
 	setLearningRate: (learningRate: number) => void;
 };

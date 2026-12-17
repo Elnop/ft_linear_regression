@@ -44,7 +44,6 @@ export type DocFigures = {
 	leastSquares: Thetas;
 	r2: number;
 	rmse: number;
-	mae: number;
 	meanPrice: number;
 	exampleMileage: number;
 	examplePrice: number;
@@ -54,7 +53,6 @@ export type DocFigures = {
 	firstNormalizedKm: number;
 	initialCost: number;
 	normalizedDescent: Thetas;
-	stableLearningRate: number;
 };
 
 export type FigurePoint = { x: number; y: number };

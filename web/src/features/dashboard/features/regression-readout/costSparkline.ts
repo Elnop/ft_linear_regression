@@ -1,4 +1,4 @@
-import type { CostPoint } from '@core/types/CoreTypes.ts';
+import type { CostPoint } from '@/shared/features/regression/RegressionTypes.ts';
 import { COST_CHART } from '@/features/dashboard/features/regression-readout/CostChartConfig.ts';
 
 type LogPoint = { logIteration: number; logCost: number };

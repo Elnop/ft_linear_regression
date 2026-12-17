@@ -58,8 +58,7 @@
 			"theta0": "θ0",
 			"theta1": "θ1",
 			"r2": "R²",
-			"rmse": "RMSE",
-			"mae": "MAE"
+			"rmse": "RMSE"
 		},
 		"progress": {
 			"iteration": "ITÉRATION",

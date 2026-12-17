@@ -1,13 +1,13 @@
 import { DEFAULT_TRAIN } from '@core/configs/TrainingConfig.ts';
 import { estimatePrice } from '@core/model/estimatePrice.ts';
-import { mae } from '@core/metrics/mae.ts';
-import { mean } from '@core/metrics/mean.ts';
-import { r2 } from '@core/metrics/r2.ts';
-import { rmse } from '@core/metrics/rmse.ts';
+import { mean } from '@core/precision/mean.ts';
+import { r2 } from '@core/precision/r2.ts';
+import { rmse } from '@core/precision/rmse.ts';
 import { trainSteps } from '@core/training/trainSteps.ts';
 import type { Sample, Thetas, TrainOptions, TrainStep } from '@core/types/CoreTypes.ts';
 import { normalizedFigures } from '@/features/docs/lib/normalizedFigures.ts';
 import type { DocFigures } from '@/features/docs/DocsTypes.ts';
+import { cost } from '@/shared/features/cost/cost.ts';
 
 const EXAMPLE_MILEAGE = 100_000;
 const DIVERGENT_LEARNING_RATE = 3;
@@ -50,11 +50,10 @@ export function docFigures(samples: Sample[]): DocFigures {
 		kmMax: Math.max(...kms),
 		meanSquaredKm: mean(kms.map((km) => km * km)),
 		...trainingSettings(),
-		descent: { theta0: descent.theta0, theta1: descent.theta1, cost: descent.cost },
+		descent: { theta0: descent.theta0, theta1: descent.theta1, cost: cost(samples, descent) },
 		leastSquares: leastSquares(samples),
 		r2: r2(samples, descent),
 		rmse: rmse(samples, descent),
-		mae: mae(samples, descent),
 		meanPrice: mean(samples.map((sample) => sample.price)),
 		exampleMileage: EXAMPLE_MILEAGE,
 		examplePrice: estimatePrice(descent, EXAMPLE_MILEAGE),

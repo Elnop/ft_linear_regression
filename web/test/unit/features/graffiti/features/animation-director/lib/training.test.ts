@@ -31,7 +31,10 @@ test('keeps a cost history sorted by iteration that ends on the last one', () =>
 test('flags a divergent run and keeps only finite steps', () => {
 	const plan = runTraining(data, { learningRate: 3, iterations: 10000 });
 	expect(plan.diverged).toBe(true);
-	expect(plan.steps.every((step) => Number.isFinite(step.cost))).toBe(true);
+	expect(
+		plan.steps.every((step) => Number.isFinite(step.theta0) && Number.isFinite(step.theta1)),
+	).toBe(true);
+	expect(plan.history.every((point) => Number.isFinite(point.cost))).toBe(true);
 	expect(!isFinalPass(plan, plan.steps.length - 1)).toBe(true);
 });
 
@@ -49,7 +52,7 @@ test('a training run keeps the same steps and history', () => {
 		{ learningRate: 0.05, iterations: 777 },
 		{ learningRate: 0.5, iterations: 0 },
 	].map((options) => runTraining(data, options));
-	expect(fingerprint(runs)).toBe('457d3dfd-d819685b');
+	expect(fingerprint(runs)).toBe('7b521d19-1d4dc631');
 });
 
 test('one step at learning rate 1 reaches the least squares line on standardized km', () => {

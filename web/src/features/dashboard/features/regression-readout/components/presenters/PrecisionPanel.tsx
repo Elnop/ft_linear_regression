@@ -5,17 +5,15 @@ import '@/features/dashboard/features/regression-readout/regression-readout.css'
 type PrecisionPanelProps = {
 	r2: string;
 	rmse: string;
-	mae: string;
 };
 
-export function PrecisionPanel({ r2, rmse, mae }: PrecisionPanelProps) {
+export function PrecisionPanel({ r2, rmse }: PrecisionPanelProps) {
 	const { t } = useTranslation('dashboard');
 	return (
 		<section className="dashboard-panel glass dashboard-hit" aria-label={t('readout.precision')}>
 			<dl className="readout-metrics">
 				<Metric label={t('readout.metric.r2')} value={r2} color="var(--magenta)" />
 				<Metric label={t('readout.metric.rmse')} value={rmse} />
-				<Metric label={t('readout.metric.mae')} value={mae} />
 			</dl>
 		</section>
 	);

@@ -1,6 +1,5 @@
-import { mae } from '@core/metrics/mae.ts';
-import { r2 } from '@core/metrics/r2.ts';
-import { rmse } from '@core/metrics/rmse.ts';
+import { r2 } from '@core/precision/r2.ts';
+import { rmse } from '@core/precision/rmse.ts';
 import { trainSteps } from '@core/training/trainSteps.ts';
 import type { Sample, TrainOptions } from '@core/types/CoreTypes.ts';
 import { TrainingRecorder } from '@/features/graffiti/features/animation-director/lib/TrainingRecorder.ts';
@@ -8,7 +7,7 @@ import type { Training } from '@/features/graffiti/features/animation-director/t
 import type { RegressionSnapshot } from '@/shared/features/regression/RegressionTypes.ts';
 
 export function runTraining(data: Sample[], options: TrainOptions): Training {
-	const recorder = new TrainingRecorder();
+	const recorder = new TrainingRecorder(data);
 	for (const step of trainSteps(data, options)) {
 		if (!recorder.record(step)) break;
 	}
@@ -20,7 +19,7 @@ export function stepAt(data: Sample[], plan: Training, pass: number): Regression
 	return {
 		thetas: step,
 		iteration: step.iteration,
-		metrics: { r2: r2(data, step), rmse: rmse(data, step), mae: mae(data, step) },
+		metrics: { r2: r2(data, step), rmse: rmse(data, step) },
 		history: plan.history.filter((point) => point.iteration <= step.iteration),
 	};
 }
