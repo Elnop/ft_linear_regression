@@ -33,6 +33,7 @@ const SCALE_PARTS: CodeBlockPart[] = [
 			<Trans
 				i18nKey="code.scale.blocks.scaleHead"
 				ns="docs"
+				values={{ kmMin: FIGURES.kmMin, kmMax: FIGURES.kmMax }}
 				components={linkTo('project-normalize')}
 			/>
 		),

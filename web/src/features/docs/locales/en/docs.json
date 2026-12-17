@@ -249,7 +249,7 @@
 			"title": "Scaling the mileage",
 			"blocks": {
 				"imports": "The imports are the types <code>Sample</code>, <code>Thetas</code> and <code>Scale</code>: a scale is the mean and the standard deviation of the mileages.",
-				"scaleHead": "<strong>In short:</strong> <code>computeScale</code> turns a list of mileages into their mean and standard deviation. Mileages are around 10^5 and prices around 10^3: with such different sizes, the step α could not be tuned. <link>Why normalize</link>.",
+				"scaleHead": "<strong>In short:</strong> <code>computeScale</code> turns a list of mileages into their mean and standard deviation. Mileages go from {{kmMin, number}} to {{kmMax, number}} km: they multiply <code>θ1</code> while <code>θ0</code> is multiplied by 1, so the cost is far more curved along <code>θ1</code> and no single α suits both. <link>Why normalize</link>.",
 				"emptyGuard": "An empty set has no mean: it is an error.",
 				"meanLine": "The mean is the sum divided by the count: {{mean, number}} km here.",
 				"variance": "The variance is the mean of the squared distances to the mean, divided by <code>m</code> and not <code>m − 1</code>: it is the variance of the population.",
@@ -263,7 +263,7 @@
 		"cost": {
 			"title": "Measuring the error",
 			"blocks": {
-				"imports": "It reuses <code>estimatePrice</code> to compute the prediction of each sample.",
+				"imports": "The file reuses <code>estimatePrice</code> to compute the prediction of each sample.",
 				"meanHead": "<strong>In short:</strong> <code>mean</code> computes the average of a list of numbers.",
 				"meanBody": "The sum of the values divided by their count.",
 				"errorsHead": "<strong>In short:</strong> <code>errors</code> gives the error of each sample. It is not exported: it is an internal helper.",
