@@ -81,7 +81,7 @@ Code: [`core/scaling/computeScale.ts`](../core/scaling/computeScale.ts), [`core/
 
 ### Back to the original scale
 
-The `θ` learned on the normalized km (`θ0n`, `θ1n`) cannot be used as is on a raw km. We expand:
+The `θ` learned on the normalized km (`θ0n`, `θ1n`) cannot be used as is on a real km. We expand:
 
 ```
 price = θ0n + θ1n * (km - mean) / std
@@ -96,14 +96,14 @@ So:
 θ1 = θ1n / std
 ```
 
-These `θ` (on raw km) are the ones that are saved. `predict` therefore applies the subject's hypothesis as is, knowing nothing about the normalization.
+These `θ` (on real km) are the ones that are saved. `predict` therefore applies the subject's hypothesis as is, knowing nothing about the normalization.
 
 ## 5. The `trainSteps` generator
 
 [`core/training/trainSteps.ts`](../core/training/trainSteps.ts) exposes the training as a generator. At each iteration, it yields:
 
 ```ts
-{ iteration, theta0, theta1, cost }   // θ already brought back to raw km
+{ iteration, theta0, theta1, cost }   // θ already brought back to real km
 ```
 
 - Iteration `0` is the initial state (`θ0 = θ1 = 0`).

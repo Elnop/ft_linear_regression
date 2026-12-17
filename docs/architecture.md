@@ -95,4 +95,4 @@ The web app does not read `model.json`: it trains by itself in the browser, with
 }
 ```
 
-The `θ` are expressed on the raw mileage. The file is written at the project root, whatever the folder the command is launched from (the path is resolved from `cli/model.ts`).
+The `θ` are expressed on the real mileage. The file is written at the project root, whatever the folder the command is launched from (the path is resolved from `cli/model.ts`).

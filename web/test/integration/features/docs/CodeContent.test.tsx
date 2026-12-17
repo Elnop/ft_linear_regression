@@ -167,3 +167,20 @@ test.each(['en', 'fr'])(
 		}
 	},
 );
+
+test.each([
+	['en', 'In short:'],
+	['fr', 'En bref :'],
+])('every in-short text is exactly one sentence in %s', async (language, marker) => {
+	await getI18n().changeLanguage(language);
+	const explanation = await render(<>{CODE.map((step) => step.card?.explanation)}</>);
+	const inShorts = [...explanation.container.querySelectorAll('p')]
+		.map((paragraph) => paragraph.textContent ?? '')
+		.filter((text) => text.startsWith(marker));
+	expect(inShorts.length).toBeGreaterThan(0);
+	for (const text of inShorts) {
+		const sentence = text.slice(marker.length).trim();
+		expect(sentence.match(/[.!?](\s|$)/gu), text).toHaveLength(1);
+		expect(sentence.endsWith('.'), text).toBe(true);
+	}
+});
