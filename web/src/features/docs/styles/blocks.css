@@ -1,0 +1,25 @@
+.documentation-block-row {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 1.75rem;
+	align-items: start;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--glass-line);
+}
+.documentation-block-row:first-child {
+	padding-top: 0;
+	border-top: none;
+}
+.documentation-blocks {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	min-width: 0;
+}
+
+@media (max-width: 63.99em) {
+	.documentation-block-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-16);
+	}
+}

@@ -22,3 +22,21 @@ test('gradient descent lands on the least squares solution', () => {
 	expect(Math.abs(figures.descent.theta0 - figures.leastSquares.theta0) < 1e-6).toBe(true);
 	expect(Math.abs(figures.descent.theta1 - figures.leastSquares.theta1) < 1e-12).toBe(true);
 });
+
+test('the figures of the normalized space', () => {
+	expect(figures.scale.mean).toBe(101066.25);
+	expect(figures.scale.std.toFixed(2)).toBe('51565.19');
+	expect(figures.firstNormalizedKm.toFixed(4)).toBe('2.6943');
+	expect(figures.initialCost.toFixed(2)).toBe('20880519.29');
+	expect(figures.normalizedDescent.theta0.toFixed(2)).toBe('6331.83');
+	expect(figures.normalizedDescent.theta1.toFixed(2)).toBe('-1106.02');
+	expect(figures.stableLearningRate.toFixed(6)).toBe('2.000000');
+});
+
+test('denormalizing the normalized descent gives the raw descent', () => {
+	const { scale, normalizedDescent, descent } = figures;
+	const theta1 = normalizedDescent.theta1 / scale.std;
+	const theta0 = normalizedDescent.theta0 - (normalizedDescent.theta1 * scale.mean) / scale.std;
+	expect(Math.abs(theta1 - descent.theta1) < 1e-6).toBe(true);
+	expect(Math.abs(theta0 - descent.theta0) < 1e-6).toBe(true);
+});

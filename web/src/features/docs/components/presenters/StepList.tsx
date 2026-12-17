@@ -8,13 +8,17 @@ type StepListProps = {
 	prefix: string;
 };
 
+function stepClassName(step: DocStep) {
+	return step.blocks ? 'documentation-step documentation-step-blocks' : 'documentation-step';
+}
+
 export function StepList({ steps, prefix }: StepListProps) {
 	const { t } = useTranslation('docs');
 
 	return (
 		<div className="documentation-steps">
 			{steps.map((step, i) => (
-				<article key={step.id} id={stepId(prefix, i)} className="documentation-step" tabIndex={-1}>
+				<article key={step.id} id={stepId(prefix, i)} className={stepClassName(step)} tabIndex={-1}>
 					<div className="documentation-text">
 						<p className="documentation-step-label">
 							<span>{stepNumber(i)}</span>

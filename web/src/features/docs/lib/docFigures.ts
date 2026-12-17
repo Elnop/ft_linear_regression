@@ -3,6 +3,7 @@ import { estimatePrice } from '@core/estimatePrice.ts';
 import { mae, mean, r2, rmse } from '@core/metrics.ts';
 import { trainSteps } from '@core/trainSteps.ts';
 import type { Sample, Thetas, TrainOptions, TrainStep } from '@core/types/CoreTypes.ts';
+import { normalizedFigures } from '@/features/docs/lib/normalizedFigures.ts';
 import type { DocFigures } from '@/features/docs/DocsTypes.ts';
 
 const EXAMPLE_MILEAGE = 100_000;
@@ -30,6 +31,10 @@ function divergenceIteration(samples: Sample[]): number {
 	return lastStep(samples, { ...DEFAULT_TRAIN, learningRate: DIVERGENT_LEARNING_RATE }).iteration;
 }
 
+function trainingSettings(): Pick<DocFigures, 'learningRate' | 'iterations'> {
+	return { learningRate: DEFAULT_TRAIN.learningRate, iterations: DEFAULT_TRAIN.iterations };
+}
+
 export function docFigures(samples: Sample[]): DocFigures {
 	const [first, second] = samples;
 	if (!first || !second) throw new Error('the docs need at least two samples');
@@ -41,8 +46,7 @@ export function docFigures(samples: Sample[]): DocFigures {
 		kmMin: Math.min(...kms),
 		kmMax: Math.max(...kms),
 		meanSquaredKm: mean(kms.map((km) => km * km)),
-		learningRate: DEFAULT_TRAIN.learningRate,
-		iterations: DEFAULT_TRAIN.iterations,
+		...trainingSettings(),
 		descent: { theta0: descent.theta0, theta1: descent.theta1, cost: descent.cost },
 		leastSquares: leastSquares(samples),
 		r2: r2(samples, descent),
@@ -53,5 +57,6 @@ export function docFigures(samples: Sample[]): DocFigures {
 		examplePrice: estimatePrice(descent, EXAMPLE_MILEAGE),
 		divergentLearningRate: DIVERGENT_LEARNING_RATE,
 		divergenceIteration: divergenceIteration(samples),
+		...normalizedFigures(samples),
 	};
 }

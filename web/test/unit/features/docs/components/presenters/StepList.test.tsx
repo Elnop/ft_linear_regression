@@ -58,3 +58,18 @@ test('a step without a label of its own is labelled by its section', async () =>
 		.poll(() => labels(screen.container))
 		.toStrictEqual(['01Notions mathématiques', '02Sections de la documentation']);
 });
+
+test('a step with blocks gets the blocks layout class', async () => {
+	const steps: DocStep[] = [{ ...STEPS[0], blocks: [] }];
+	const screen = await render(<StepList steps={steps} prefix="code" />);
+	expect(screen.container.querySelector('article')?.classList).toContain(
+		'documentation-step-blocks',
+	);
+});
+
+test('a step without blocks keeps the two columns', async () => {
+	const screen = await render(<StepList steps={STEPS} prefix="theory" />);
+	expect(screen.container.querySelector('article')?.classList).not.toContain(
+		'documentation-step-blocks',
+	);
+});

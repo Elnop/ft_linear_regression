@@ -21,8 +21,15 @@
 		"descent": "Gradient descent",
 		"project": "The project",
 		"codeProject": "Using the project",
+		"codeRead": "Reading the data",
 		"codeModel": "The model",
-		"codeTraining": "Training"
+		"codeScale": "Scaling",
+		"codeError": "Measuring the error",
+		"codeStep": "One descent step",
+		"codeLoop": "The training loop",
+		"codeGuards": "The safeguards",
+		"codeDenormalize": "Back to kilometres",
+		"codeEvaluate": "Evaluating"
 	},
 	"sources": {
 		"title": "Sources",
@@ -194,35 +201,49 @@
 			"intro": "Mandatory part, Node ≥ 22.18, no build and no runtime dependency.",
 			"computed": "The transcript beside it is not written by hand: it is computed with <code>core/</code> on the dataset, so it matches what <code>npm run train</code>, <code>predict</code> and <code>precision</code> really print."
 		},
-		"parse": {
-			"title": "Reading the dataset",
-			"p1": "Takes the CSV text, not a path: <code>core/</code> uses no Node API. The CLI reads the file, the web app imports it at build time.",
-			"p2": "Any invalid line throws an error with its line number. The CLI prints it on the error output and exits with code 1."
+		"parseDataset": {
+			"title": "Reading the CSV file",
+			"blocks": {
+				"imports": "The only import is a type: <code>DatasetSample</code> is a sample plus its line number in the file. <code>core/</code> imports no package.",
+				"fieldHead": "<strong>In short:</strong> <code>parseField</code> turns one CSV field into a number. It trims the spaces, then converts with <code>Number</code>.",
+				"fieldGuard": "An empty field or a value that is not finite (<code>NaN</code>, <code>Infinity</code>) is refused, with the name of the field and the line number in the message.",
+				"fieldReturn": "Otherwise the value is returned. This is the end of the function.",
+				"head": "<strong>In short:</strong> <code>parseDataset</code> turns the CSV text into samples, or throws an error that tells which line to fix. It takes the text, not a path: the CLI reads the file, the web app imports it. The split accepts <code>\\n</code> and <code>\\r\\n</code>.",
+				"headerGuard": "The header must be <code>km,price</code> (case ignored), otherwise the error points at line 1.",
+				"loop": "The output array, then a loop with the index. The header and the empty lines are skipped. <code>number = index + 1</code> is the line as a human sees it.",
+				"fields": "The line is split on the comma, and there must be exactly 2 fields.",
+				"values": "The mileage and the price are parsed, a negative mileage is refused, and the sample is pushed with its <code>line</code>. Here it gives {{sampleCount, number}} samples, the first one being {{firstKm, number}} km for {{firstPrice, number}} € (line 2).",
+				"end": "A dataset without any sample is an error. Otherwise the list is returned."
+			}
 		},
-		"estimate": {
+		"parseMileage": {
+			"title": "Reading a typed mileage",
+			"blocks": {
+				"head": "<strong>In short:</strong> <code>parseMileage</code> turns the typed text into a mileage, or <code>null</code>. The spaces around are trimmed.",
+				"guard": "Only digits are accepted, with optional decimals: no sign, no exponent.",
+				"end": "The <code>Number</code> must be finite, otherwise <code>null</code>. <code>null</code> means invalid: no exception is thrown."
+			}
+		},
+		"estimatePrice": {
 			"title": "Estimating a price",
-			"p1": "The line <code>θ0 + θ1 × km</code>, as the subject writes it.",
-			"p2": "It is the only function <code>npm run predict</code> calls. On the wall, it also places the price marker."
+			"blocks": {
+				"imports": "The only import is the <code>Thetas</code> type, the two parameters of the model.",
+				"head": "<strong>In short:</strong> <code>estimatePrice</code> turns the parameters θ and a mileage into a price.",
+				"body": "θ0 + θ1 × km: the formula of the subject, the <link>linear model</link>. For {{mileage, number}} km it returns {{price, number}} €."
+			}
 		},
-		"metrics": {
-			"title": "Cost and precision",
-			"p1": "The cost <code>J</code> is the mean squared error divided by 2: it is what the descent minimizes, and the curve of the COST panel.",
-			"p2": "R² measures the share of the variance in prices explained by the line: {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} on this dataset. RMSE and MAE give the typical error in euros."
-		},
-		"step": {
-			"title": "One descent step",
-			"p1": "The formulas imposed by the subject. A single loop accumulates both sums of errors, then <code>tmpθ0</code> and <code>tmpθ1</code> are computed.",
-			"p2": "<strong>Simultaneous update</strong>: both sums use the same θ, the ones from before the iteration. The function returns a new object, the old one is never modified."
-		},
-		"normalize": {
-			"title": "Normalizing the mileage",
-			"p1": "Z-score on the km for training (subtract the mean, divide by the standard deviation), then conversion of the learned θ back to raw mileage.",
-			"p2": "The saved θ can therefore be used as is in <code>estimatePrice</code>."
-		},
-		"loop": {
-			"title": "The descent loop",
-			"p1": "A generator: it yields the state after each iteration (θ on raw km and cost). Iteration 0 is the initial state, <code>θ0 = θ1 = 0</code>. It stops as soon as a θ or the cost becomes infinite: that is divergence.",
-			"p2": "The CLI runs it to the end and writes <code>model.json</code>. The page reuses the <strong>same generator</strong> and paints a frame at iterations 0, 1, 2, 4, 8…: the final line is exactly the CLI's."
+		"types": {
+			"title": "The shared types",
+			"blocks": {
+				"sample": "<code>Sample</code>: a car, its mileage <code>km</code> and its <code>price</code>.",
+				"datasetSample": "<code>DatasetSample</code>: a sample plus its <code>line</code> in the file, used for the error messages.",
+				"thetas": "<code>Thetas</code>: the two parameters of the model, θ0 and θ1.",
+				"trainOptions": "<code>TrainOptions</code>: the learning rate α and the number of iterations.",
+				"trainStep": "<code>TrainStep</code>: θ, the iteration number and the cost. This is what the generator emits at each step.",
+				"scale": "<code>Scale</code>: the mean and the standard deviation of the z-score.",
+				"metrics": "<code>Metrics</code>: R², RMSE and MAE, the three ways to measure the quality of the model.",
+				"costPoint": "<code>CostPoint</code>: an iteration and its cost, one point of the cost curve."
+			}
 		}
 	}
 }

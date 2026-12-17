@@ -21,8 +21,15 @@
 		"descent": "Descente de gradient",
 		"project": "Le projet",
 		"codeProject": "Utiliser le projet",
+		"codeRead": "Lire les données",
 		"codeModel": "Le modèle",
-		"codeTraining": "L'entraînement"
+		"codeScale": "Mettre à l'échelle",
+		"codeError": "Mesurer l'erreur",
+		"codeStep": "Un pas de descente",
+		"codeLoop": "La boucle d'entraînement",
+		"codeGuards": "Les garde-fous",
+		"codeDenormalize": "Revenir aux km",
+		"codeEvaluate": "Évaluer"
 	},
 	"sources": {
 		"title": "Sources",
@@ -194,35 +201,49 @@
 			"intro": "Partie obligatoire, Node ≥ 22.18, sans build ni dépendance à l'exécution.",
 			"computed": "La transcription ci-contre n'est pas écrite à la main : elle est calculée avec <code>core/</code> sur le dataset, comme ce qu'affichent vraiment <code>npm run train</code>, <code>predict</code> et <code>precision</code>."
 		},
-		"parse": {
-			"title": "Lire le dataset",
-			"p1": "Reçoit le texte du CSV, pas un chemin : <code>core/</code> n'utilise aucune API Node. La CLI lit le fichier, le web l'importe au build.",
-			"p2": "Toute ligne invalide lève une erreur avec son numéro. La CLI l'affiche sur la sortie d'erreur et quitte avec le code 1."
+		"parseDataset": {
+			"title": "Lire le fichier CSV",
+			"blocks": {
+				"imports": "Le seul import est un type : <code>DatasetSample</code> est un échantillon avec son numéro de ligne dans le fichier. <code>core/</code> n'importe aucun paquet.",
+				"fieldHead": "<strong>En bref :</strong> <code>parseField</code> transforme un champ CSV en nombre. Elle retire les espaces avec <code>trim</code>, puis convertit avec <code>Number</code>.",
+				"fieldGuard": "Un champ vide ou une valeur non finie (<code>NaN</code>, <code>Infinity</code>) est refusé, avec le nom du champ et le numéro de ligne dans le message.",
+				"fieldReturn": "Sinon la valeur est renvoyée. C'est la fin de la fonction.",
+				"head": "<strong>En bref :</strong> <code>parseDataset</code> transforme le texte CSV en échantillons, ou lève une erreur qui dit quelle ligne corriger. Elle prend le texte et non un chemin : la CLI lit le fichier, le web l'importe. Le découpage accepte <code>\\n</code> et <code>\\r\\n</code>.",
+				"headerGuard": "L'en-tête doit être <code>km,price</code> (casse ignorée), sinon l'erreur désigne la ligne 1.",
+				"loop": "Le tableau de sortie, puis une boucle avec l'index. L'en-tête et les lignes vides sont sautés. <code>number = index + 1</code> est la ligne telle qu'un humain la voit.",
+				"fields": "La ligne est découpée sur la virgule, et il faut exactement 2 champs.",
+				"values": "Le kilométrage et le prix sont lus, un kilométrage négatif est refusé, et l'échantillon est ajouté avec sa <code>line</code>. Ici cela donne {{sampleCount, number}} échantillons, le premier étant {{firstKm, number}} km pour {{firstPrice, number}} € (ligne 2).",
+				"end": "Un dataset sans aucun échantillon est une erreur. Sinon la liste est renvoyée."
+			}
 		},
-		"estimate": {
+		"parseMileage": {
+			"title": "Lire un kilométrage saisi",
+			"blocks": {
+				"head": "<strong>En bref :</strong> <code>parseMileage</code> transforme le texte saisi en kilométrage, ou en <code>null</code>. Les espaces autour sont retirés.",
+				"guard": "Seuls les chiffres sont acceptés, avec des décimales optionnelles : ni signe, ni exposant.",
+				"end": "Le <code>Number</code> doit être fini, sinon <code>null</code>. <code>null</code> signifie invalide : aucune exception n'est levée."
+			}
+		},
+		"estimatePrice": {
 			"title": "Estimer un prix",
-			"p1": "La droite <code>θ0 + θ1 × km</code>, telle que le sujet l'écrit.",
-			"p2": "C'est la seule fonction qu'appelle <code>npm run predict</code>. Sur le mur, elle place aussi le marqueur de prix."
+			"blocks": {
+				"imports": "Le seul import est le type <code>Thetas</code>, les deux paramètres du modèle.",
+				"head": "<strong>En bref :</strong> <code>estimatePrice</code> transforme les paramètres θ et un kilométrage en prix.",
+				"body": "θ0 + θ1 × km : la formule du sujet, le <link>modèle linéaire</link>. Pour {{mileage, number}} km elle renvoie {{price, number}} €."
+			}
 		},
-		"metrics": {
-			"title": "Coût et précision",
-			"p1": "Le coût <code>J</code> est l'erreur quadratique moyenne divisée par 2 : c'est ce que la descente minimise, et la courbe du panneau COÛT.",
-			"p2": "Le R² mesure la part de la variance des prix expliquée par la droite : {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} sur ce dataset. RMSE et MAE donnent l'erreur typique en euros."
-		},
-		"step": {
-			"title": "Une étape de descente",
-			"p1": "Les formules imposées par le sujet. Une seule boucle accumule les deux sommes d'erreurs, puis <code>tmpθ0</code> et <code>tmpθ1</code> sont calculés.",
-			"p2": "<strong>Mise à jour simultanée</strong> : les deux sommes utilisent les mêmes θ, ceux d'avant l'itération. La fonction renvoie un nouvel objet, l'ancien n'est jamais modifié."
-		},
-		"normalize": {
-			"title": "Normaliser le kilométrage",
-			"p1": "Z-score sur les km pour l'entraînement (on soustrait la moyenne, on divise par l'écart-type), puis conversion des θ appris vers le kilométrage brut.",
-			"p2": "Les θ sauvegardés s'utilisent donc tels quels dans <code>estimatePrice</code>."
-		},
-		"loop": {
-			"title": "La boucle de descente",
-			"p1": "Un générateur : il produit l'état après chaque itération (θ sur km brut et coût). L'itération 0 est l'état initial, <code>θ0 = θ1 = 0</code>. Il s'arrête dès qu'un θ ou le coût devient infini : c'est la divergence.",
-			"p2": "La CLI le parcourt jusqu'au bout et écrit <code>model.json</code>. La page reprend le <strong>même générateur</strong> et peint un passage aux itérations 0, 1, 2, 4, 8… : la droite finale est exactement celle de la CLI."
+		"types": {
+			"title": "Les types partagés",
+			"blocks": {
+				"sample": "<code>Sample</code> : une voiture, son kilométrage <code>km</code> et son <code>price</code>.",
+				"datasetSample": "<code>DatasetSample</code> : un échantillon avec sa <code>line</code> dans le fichier, pour les messages d'erreur.",
+				"thetas": "<code>Thetas</code> : les deux paramètres du modèle, θ0 et θ1.",
+				"trainOptions": "<code>TrainOptions</code> : le learning rate α et le nombre d'itérations.",
+				"trainStep": "<code>TrainStep</code> : θ, le numéro d'itération et le coût. C'est ce que le générateur émet à chaque étape.",
+				"scale": "<code>Scale</code> : la moyenne et l'écart-type du z-score.",
+				"metrics": "<code>Metrics</code> : R², RMSE et MAE, les trois façons de mesurer la qualité du modèle.",
+				"costPoint": "<code>CostPoint</code> : une itération et son coût, un point de la courbe de coût."
+			}
 		}
 	}
 }

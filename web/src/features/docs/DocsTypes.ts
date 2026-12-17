@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode, RefObject } from 'react';
-import type { Sample, Thetas } from '@core/types/CoreTypes.ts';
+import type { Sample, Scale, Thetas } from '@core/types/CoreTypes.ts';
 import type { SECTIONS } from '@/features/docs/configs/SectionsConfig.ts';
 import type { TABS } from '@/features/docs/configs/TabsConfig.ts';
 
@@ -12,6 +12,7 @@ export type DocStep = {
 	title: ReactNode;
 	aside: ReactNode;
 	children: ReactNode;
+	blocks?: CodeBlock[];
 };
 
 export type TabId = (typeof TABS)[number];
@@ -24,6 +25,12 @@ export type TableOfContentsSection = {
 type AnnotatedToken = { text: string; color?: string; hover?: string };
 
 export type AnnotatedLine = AnnotatedToken[];
+
+export type CodeBlockPart = { lines: number; explanation: ReactNode };
+
+export type CodeBlock = { file: string; lines: AnnotatedLine[]; explanation: ReactNode };
+
+export type LineRange = { from?: number; to?: number };
 
 export type CodeCell = { key: string; text: string; style?: CSSProperties; hover?: string };
 
@@ -47,6 +54,11 @@ export type DocFigures = {
 	examplePrice: number;
 	divergentLearningRate: number;
 	divergenceIteration: number;
+	scale: Scale;
+	firstNormalizedKm: number;
+	initialCost: number;
+	normalizedDescent: Thetas;
+	stableLearningRate: number;
 };
 
 export type FigurePoint = { x: number; y: number };

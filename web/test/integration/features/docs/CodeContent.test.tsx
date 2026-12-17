@@ -2,10 +2,42 @@ import { getI18n } from 'react-i18next';
 import { afterEach, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { CODE } from '@/features/docs/CodeContent.tsx';
+import { textOfLines } from '@test-support/textOfLines.ts';
 import { rawTagsInSteps } from '@test-support/rawTags.tsx';
-import { figures } from '@/features/docs/lib/figures.ts';
 
-const FIGURES = figures();
+const CORE_SOURCES = import.meta.glob('@core/**/*.ts', {
+	query: '?raw',
+	import: 'default',
+	eager: true,
+});
+
+const CORE_FILES = Object.entries(CORE_SOURCES).map(([key, source]) => ({
+	file: key.slice(key.indexOf('core/') + 'core/'.length),
+	source: source,
+}));
+
+const CODE_BLOCKS = CODE.flatMap((step) => step.blocks ?? []);
+
+test('core/ has files to show', () => {
+	expect(CORE_FILES.length).toBeGreaterThan(0);
+});
+
+test.each(CORE_FILES)(
+	'$file is shown in order, without a gap, by the code steps',
+	({ file, source }) => {
+		const shown = textOfLines(
+			CODE_BLOCKS.filter((block) => block.file === file).flatMap((block) => block.lines),
+		);
+		expect(source.startsWith(shown)).toBe(true);
+	},
+);
+
+test('every block names a file of core/', () => {
+	const files = CORE_FILES.map((entry) => entry.file);
+	for (const block of CODE_BLOCKS) {
+		expect(files).toContain(block.file);
+	}
+});
 
 afterEach(async () => {
 	await getI18n().changeLanguage('en');
@@ -24,39 +56,15 @@ async function renderedStep(language: string, id: string) {
 	};
 }
 
-test('the estimate step is translated and its source code is untouched', async () => {
-	const english = await renderedStep('en', 'code-estimate');
-	expect(english.titleText).toBe('Estimating a price');
-	expect(english.bodyText).toContain('The line');
-	const french = await renderedStep('fr', 'code-estimate');
-	expect(french.titleText).toBe('Estimer un prix');
-	expect(french.bodyText).toContain('La droite');
-	expect(english.sourceText).not.toBe('');
-	expect(english.sourceText).toBe(french.sourceText);
-});
-
-test('the metrics step formats the r2 by language', async () => {
-	expect(FIGURES.r2).toBeGreaterThan(0);
-	const english = await renderedStep('en', 'code-metrics');
-	expect(english.bodyText).toContain(`${FIGURES.r2.toFixed(3)} on this dataset`);
-	const french = await renderedStep('fr', 'code-metrics');
-	expect(french.bodyText).toContain(`${FIGURES.r2.toFixed(3).replace('.', ',')} sur ce dataset`);
-});
-
-test('the code steps keep the same source in both languages', async () => {
-	for (const { id } of CODE.filter((step) => step.id !== 'code-project')) {
-		const english = await renderedStep('en', id);
-		const french = await renderedStep('fr', id);
-		expect(english.sourceText).toBe(french.sourceText);
-	}
-});
-
-test('the steps keep their bold and code formatting', async () => {
-	await getI18n().changeLanguage('en');
-	const step = CODE.find((candidate) => candidate.id === 'code-step');
-	const body = await render(<>{step?.children}</>);
-	expect(body.container.querySelector('strong')?.textContent).toBe('Simultaneous update');
-	expect(body.container.querySelectorAll('code').length).toBe(2);
+test('the code steps are listed in section order', () => {
+	expect(CODE.map((step) => step.id)).toStrictEqual([
+		'code-project',
+		'code-cli',
+		'code-parse-dataset',
+		'code-parse-mileage',
+		'code-estimate',
+		'code-types',
+	]);
 });
 
 test('the code tab opens with the project layout then the CLI', async () => {
@@ -71,4 +79,23 @@ test('the code tab opens with the project layout then the CLI', async () => {
 
 test.each(['fr', 'en'])('no code step shows a raw tag in %s', async (language) => {
 	expect(await rawTagsInSteps(language, CODE)).toStrictEqual([]);
+});
+
+test('every function opening gets one in-short sentence', async () => {
+	const openings = /^(export )?function\*? /u;
+	for (const [language, marker] of [
+		['en', 'In short:'],
+		['fr', 'En bref :'],
+	]) {
+		await getI18n().changeLanguage(language);
+		for (const step of CODE.filter((candidate) => candidate.blocks)) {
+			const blocks = step.blocks ?? [];
+			const functions = blocks
+				.flatMap((block) => block.lines)
+				.filter((line) => openings.test(textOfLines([line]))).length;
+			const explanations = await render(<>{blocks.map((block) => block.explanation)}</>);
+			const sentences = (explanations.container.textContent ?? '').split(marker).length - 1;
+			expect(sentences, `${step.id} in ${language}`).toBe(functions);
+		}
+	}
 });
