@@ -1,6 +1,7 @@
 import { Trans } from 'react-i18next';
 import { CLI } from '@/features/docs/CliContent.ts';
 import { READ_MODEL } from '@/features/docs/ReadModelContent.tsx';
+import { SCALE_ERROR } from '@/features/docs/ScaleErrorContent.tsx';
 import { REPOSITORY } from '@/features/docs/SourcesContent.ts';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
 
@@ -53,4 +54,5 @@ export const CODE: DocStep[] = [
 		),
 	},
 	...READ_MODEL,
+	...SCALE_ERROR,
 ];

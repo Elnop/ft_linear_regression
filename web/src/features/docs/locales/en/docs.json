@@ -135,7 +135,7 @@
 				"label": "Step 3",
 				"title": "The cost function",
 				"formula": "J(θ0, θ1) = 1/(2m) · Σ ( f(x[i]) − y[i] )²",
-				"p1": "We sum up all these errors in a single number: the mean of the squared errors, the <strong>mean squared error</strong> (MSE). The <code>½</code> is only there to simplify the derivative.",
+				"p1": "We sum up all these errors in a single number: the mean of the squared errors, divided by 2: half the <strong>mean squared error</strong> (MSE). The <code>½</code> is only there to simplify the derivative.",
 				"p2": "<code>J</code> only depends on <code>θ0</code> and <code>θ1</code>: the dataset does not change. Finding the best line comes down to finding the θ that minimize <code>J</code>."
 			},
 			"minimize": {
@@ -243,6 +243,35 @@
 				"scale": "<code>Scale</code>: the mean and the standard deviation of the z-score.",
 				"metrics": "<code>Metrics</code>: R², RMSE and MAE, the three ways to measure the quality of the model.",
 				"costPoint": "<code>CostPoint</code>: an iteration and its cost, one point of the cost curve."
+			}
+		},
+		"scale": {
+			"title": "Scaling the mileage",
+			"blocks": {
+				"imports": "The imports are the types <code>Sample</code>, <code>Thetas</code> and <code>Scale</code>: a scale is the mean and the standard deviation of the mileages.",
+				"scaleHead": "<strong>In short:</strong> <code>computeScale</code> turns a list of mileages into their mean and standard deviation. Mileages are around 10^5 and prices around 10^3: with such different sizes, the step α could not be tuned. <link>Why normalize</link>.",
+				"emptyGuard": "An empty set has no mean: it is an error.",
+				"meanLine": "The mean is the sum divided by the count: {{mean, number}} km here.",
+				"variance": "The variance is the mean of the squared distances to the mean, divided by <code>m</code> and not <code>m − 1</code>: it is the variance of the population.",
+				"stdLine": "The standard deviation is the square root of the variance: {{std, number}} km here.",
+				"stdGuard": "If all the mileages are equal, the standard deviation is 0 and the later division would be by zero: a clear error is thrown instead.",
+				"scaleReturn": "It returns the <code>{ mean, std }</code> pair, the end of the function.",
+				"normalizeHead": "<strong>In short:</strong> <code>normalizeSamples</code> turns every mileage into a z-score and leaves the prices untouched.",
+				"normalizeBody": "Each mileage becomes <code>(km − mean) / std</code>: afterwards the mileages have a mean of 0 and a standard deviation of 1. The first one becomes {{firstNormalizedKm, number}}. Only the <code>km</code> change, the <code>price</code> stays as it is."
+			}
+		},
+		"cost": {
+			"title": "Measuring the error",
+			"blocks": {
+				"imports": "It reuses <code>estimatePrice</code> to compute the prediction of each sample.",
+				"meanHead": "<strong>In short:</strong> <code>mean</code> computes the average of a list of numbers.",
+				"meanBody": "The sum of the values divided by their count.",
+				"errorsHead": "<strong>In short:</strong> <code>errors</code> gives the error of each sample. It is not exported: it is an internal helper.",
+				"errorsBody": "For each sample, the predicted price minus the real price: that is the <link>error</link>, negative when the line is too low.",
+				"sumHead": "<strong>In short:</strong> <code>sumOfSquaredErrors</code> adds up the squares of all the errors.",
+				"sumBody": "Each error is squared before the sum, so the sign disappears and an overshoot counts like an undershoot.",
+				"costHead": "<strong>In short:</strong> <code>cost</code> is the number that the descent minimizes.",
+				"costBody": "The sum is divided by <code>2m</code>, so the cost is J = MSE / 2, half the mean squared error. The <code>½</code> simplifies the derivative. It is {{initialCost, number}} at θ = 0 and {{finalCost, number}} after the training. See <link>the cost function</link>."
 			}
 		}
 	}

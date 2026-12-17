@@ -53,3 +53,13 @@ test('the error formula formats its numbers in french', async () => {
 	expect(formula).toContain(`→ erreur +1${THIN_SPACE}000`);
 	expect(formula).toContain(`→ 1${THIN_SPACE}000${THIN_SPACE}000 dans les deux cas`);
 });
+
+test.each([
+	['en', 'divided by 2'],
+	['fr', 'divisée par 2'],
+])('the cost step says J is half the MSE in %s', async (language, wording) => {
+	await getI18n().changeLanguage(language);
+	const step = REGRESSION.find((candidate) => candidate.id === 'regression-cost');
+	const screen = await render(<>{step?.children}</>);
+	expect(screen.container.textContent).toContain(wording);
+});

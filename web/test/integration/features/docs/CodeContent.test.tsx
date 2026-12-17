@@ -64,6 +64,8 @@ test('the code steps are listed in section order', () => {
 		'code-parse-mileage',
 		'code-estimate',
 		'code-types',
+		'code-scale',
+		'code-cost',
 	]);
 });
 
