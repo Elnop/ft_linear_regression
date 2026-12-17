@@ -56,7 +56,7 @@ The root of a feature assembles its sub-features, and `App.tsx` only uses these 
 - `web/src/features/graffiti/GraffitiLayout.tsx` places the canvas, the stickers and the spray can, and starts the animation (`useAnimationDirector`);
 - `web/src/features/dashboard/components/orchestrators/DashboardLayout.tsx` places all the dashboard panels and receives the documentation as a prop (`documentation={<DocumentationPage />}`), which spares it from importing the docs feature.
 
-The result type shared with the CLI (`Metrics`) is in `core/types/CoreTypes.ts`. The cost (`core/cost/cost.ts`) comes from `core/`: the animation director computes the cost of each state with it, and the docs too. The `CostPoint` type is in `web/src/shared/features/regression/RegressionTypes.ts`.
+The precision result type (`Metrics`) is in `core/types/CoreTypes.ts`. The cost (`core/cost/cost.ts`) comes from `core/`: the animation director computes the cost of each state with it, and the docs too. The `CostPoint` type is in `web/src/shared/features/regression/RegressionTypes.ts`.
 
 ## Texts and language
 

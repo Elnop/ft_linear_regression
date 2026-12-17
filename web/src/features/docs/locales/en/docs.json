@@ -252,7 +252,7 @@
 		"cost": {
 			"title": "Measuring the error",
 			"inShort": "<strong>In short:</strong> <code>cost</code> is the number that measures how wrong the line is, the J that gradient descent minimizes.",
-			"p1": "The sum of squared errors is divided by <code>2m</code>, so J = MSE / 2, half the mean squared error. Squaring keeps the errors positive and makes large ones weigh more; the <code>½</code> cancels the factor 2 that the derivative of a square brings. The cost is {{initialCost, number}} at θ = 0 and {{finalCost, number}} after the training. The subject does not require it, it only imposes the update formulas: <code>trainSteps</code> computes the cost at each step only to detect a divergence (see <code>hasDiverged</code>) and never emits it. See <theory>the cost function</theory>."
+			"p1": "The sum of squared errors is divided by <code>2m</code>, so J = MSE / 2, half the mean squared error. Squaring keeps the errors positive and makes large ones weigh more; the <code>½</code> cancels the factor 2 that the derivative of a square brings. The cost is {{initialCost, number}} at θ = 0 and {{finalCost, number}} after the training. The subject does not require it; it only imposes the update formulas: <code>trainSteps</code> computes the cost at each step only to detect a divergence (see <code>hasDiverged</code>) and never emits it. See <theory>the cost function</theory>."
 		},
 		"denormalize": {
 			"title": "Back to kilometres",
@@ -280,7 +280,7 @@
 			"title": "One descent step",
 			"inShort": "<strong>In short:</strong> <code>gradientStep</code> makes one descent step: from the current θ, the data (normalized by the training) and α, it returns the new θ.",
 			"p1": "It is a single step; the loop is in <code>trainSteps</code>. The file reuses <code>estimatePrice</code> for the prediction of each sample. <code>m</code> is the number of samples, and the two accumulators start at 0: they will hold the sum of the errors and the sum of the errors multiplied by the mileage. For each sample, the error is the predicted price minus the real price, the same computation as in <code>errors</code>.",
-			"p2": "Both sums accumulate: <code>error</code> for θ0, and <code>error * km</code> for θ1. They are the partial derivatives of the cost J = MSE / 2: the square comes down and cancels the <code>½</code>, and the factor <code>km</code> is the derivative of the inside with respect to θ1 (it is 1 for θ0). See <theory>computing the gradient</theory>.",
+			"p2": "Both sums accumulate: <code>error</code> for θ0, and <code>error * km</code> for θ1. Divided by <code>m</code>, they are the partial derivatives of the cost J = MSE / 2 (on the normalized data): the square comes down and cancels the <code>½</code>, and the factor <code>km</code> is the derivative of the inside with respect to θ1 (it is 1 for θ0). See <theory>computing the gradient</theory>.",
 			"p3": "<code>tmpTheta0</code> is <code>α · (1/m) · Σ error</code>: the formula of the subject for tmpθ0, which is therefore this derivative times α. <code>tmpTheta1</code> is the same with <code>Σ error × km</code>, the tmpθ1 of the subject. Here <code>km</code> is the normalized km, standing in for the subject's <code>mileage</code>; see <code>denormalizeThetas</code>. See <theory>the formula</theory>.",
 			"p4": "The function returns the new θ: each parameter is its old value minus its <code>tmp</code>. This is the <strong>simultaneous update</strong>: both sums were computed with the old θ, before either parameter changed. A new object is returned and the <code>thetas</code> passed in is never modified."
 		},
@@ -304,7 +304,7 @@
 		"hasDiverged": {
 			"title": "Detecting a divergence",
 			"inShort": "<strong>In short:</strong> <code>hasDiverged</code> tells whether a step has run off to infinity, because a θ or the cost is no longer finite.",
-			"p1": "It takes the θ of a step and its cost, and reuses <code>hasFiniteThetas</code> for the θ. With a learning rate that is too large (see <theory>the learning rate</theory>), the values grow at every iteration until they overflow: JavaScript then gives <code>Infinity</code> and throws no exception, and <code>Infinity − Infinity</code> gives <code>NaN</code>. Checking the θ is not enough: the cost is a sum of squares, so it overflows sooner than the θ do. For a learning rate around 2.05, both θ are still finite while the cost is already <code>Infinity</code>. This is why the cost is checked too. For α = {{divergentLearningRate, number}}, the training stops at iteration {{divergenceIteration, number}}."
+			"p1": "It takes the θ of a step and its cost, and reuses <code>hasFiniteThetas</code> for the θ. With a learning rate that is too large (see <theory>the learning rate</theory>), the values grow at every iteration until they overflow: JavaScript then gives <code>Infinity</code> and throws no exception, and <code>Infinity − Infinity</code> gives <code>NaN</code>. Checking the θ is not enough: the cost is a sum of squares, so it overflows sooner than the θ do. With a learning rate just above the limit, both θ can still be finite while the cost is already <code>Infinity</code>: this is why the cost is checked too. For α = {{divergentLearningRate, number}}, the training stops at iteration {{divergenceIteration, number}}."
 		}
 	}
 }

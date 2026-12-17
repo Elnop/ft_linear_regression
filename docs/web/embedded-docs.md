@@ -63,6 +63,6 @@ If `data.csv` or the default settings change, the docs follow by themselves. `we
 | `web/src/features/docs/lib/theoryHref.ts` | anchor of a theory step, for the links of the Code tab |
 | `web/src/features/docs/lib/normalizedFigures.ts` | the figures computed on normalized data |
 | `web/src/features/docs/hooks/useHashTabSync.ts` | opens the tab of the address on `hashchange` and scrolls to the step |
-| `web/src/features/docs/ReadModelContent.tsx`, `ScaleErrorContent.tsx`, `TrainingContent.tsx`, `ResultContent.tsx` | the Code steps of `core/`, by section |
+| `web/src/features/docs/ReadModelContent.tsx`, `CostContent.tsx`, `TrainingContent.tsx`, `PrecisionContent.tsx` | the Code steps of `core/`, by chapter |
 | `web/src/features/docs/components/orchestrators/CodeFunctionContainer.tsx` | renders the card of a step: the whole file, then its text |
 | `web/src/features/docs/components/presenters/CodeFunctionCard.tsx` | the card layout, code above text (`styles/function-card.css`) |
