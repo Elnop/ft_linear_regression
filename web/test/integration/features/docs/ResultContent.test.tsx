@@ -23,7 +23,7 @@ function formatter(language: string, digits: number) {
 test.each(['fr', 'en'] as const)(
 	'the denormalization step quotes the figures and the derivation in %s',
 	async (language) => {
-		const { scale, descent } = figures();
+		const { scale, descent, normalizedDescent } = figures();
 		await getI18n().changeLanguage(language);
 		const blocks = RESULT.find((step) => step.id === 'code-denormalize')?.blocks ?? [];
 		const explanations = await render(<>{blocks.map((block) => block.explanation)}</>);
@@ -32,6 +32,8 @@ test.each(['fr', 'en'] as const)(
 		expect(text).toContain(formatter(language, 2).format(scale.mean));
 		expect(text).toContain(formatter(language, 2).format(descent.theta0));
 		expect(text).toContain(formatter(language, 6).format(descent.theta1));
+		expect(text).toContain(formatter(language, 2).format(normalizedDescent.theta0));
+		expect(text).toContain(formatter(language, 2).format(normalizedDescent.theta1));
 		expect(text).toContain(DERIVATION[language]);
 	},
 );
