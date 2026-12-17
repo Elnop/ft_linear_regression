@@ -162,7 +162,7 @@
 				"title": "The learning rate",
 				"formula": "α too large  →  jumps over the minimum, diverges\nα too small  →  converges, but very slowly\n\non this dataset (normalized km):\nα = {{learningRate, number}}  →  converges\nα = {{divergentLearningRate, number}}     →  diverges at iteration {{divergenceIteration, number}}",
 				"p1": "<code>α</code> sets the size of the step. Too large, and we bounce from one side of the valley to the other, higher and higher. Too small, and the number of iterations needed is huge.",
-				"p2": "It cannot be computed in advance, so we try several values. The slider on the wall is for that."
+				"p2": "The good α cannot be computed in advance, so we try several values; only its upper limit, the one beyond which it diverges, can be computed (see the safeguards section). The slider on the wall is for that."
 			},
 			"gradient": {
 				"title": "Computing the gradient",
@@ -212,7 +212,7 @@
 				"headerGuard": "The header must be <code>km,price</code> (case ignored), otherwise the error points at line 1.",
 				"loop": "The output array, then a loop with the index. The header and the empty lines are skipped. <code>number = index + 1</code> is the line as a human sees it.",
 				"fields": "The line is split on the comma, and there must be exactly 2 fields.",
-				"values": "The mileage and the price are parsed, a negative mileage is refused, and the sample is pushed with its <code>line</code>. Here it gives {{sampleCount, number}} samples, the first one being {{firstKm, number}} km for {{firstPrice, number}} € (line 2).",
+				"values": "The mileage and the price are parsed, a negative mileage is refused, and the sample is pushed with its <code>line</code>. Here it gives {{sampleCount, number}} samples, the first one being {{firstKm, number}} km for {{firstPrice, number}} €.",
 				"end": "A dataset without any sample is an error. Otherwise the list is returned."
 			}
 		},
@@ -229,7 +229,7 @@
 			"blocks": {
 				"imports": "The only import is the <code>Thetas</code> type, the two parameters of the model.",
 				"head": "<strong>In short:</strong> <code>estimatePrice</code> turns the parameters θ and a mileage into a price.",
-				"body": "θ0 + θ1 × km: the formula of the subject, the <theory>linear model</theory>. For {{mileage, number}} km it returns {{price, number}} €."
+				"body": "θ0 + θ1 × km: the subject's formula, the <theory>linear model</theory>. For {{mileage, number}} km it returns {{price, number}} €."
 			}
 		},
 		"types": {
@@ -297,7 +297,7 @@
 				"r2Total": "The total sum of squares is the error of that naive model: how far the prices are from their mean.",
 				"r2Residual": "The residual sum of squares is the error of our line, the same <code>sumOfSquaredErrors</code> as for the cost.",
 				"r2Guard": "If all the prices are equal, the total is 0 and the division below would be impossible. The function then returns 1 when the line is perfect (zero residual) and 0 otherwise.",
-				"r2Return": "<code>1 − residual / total</code>: 1 means a perfect line, 0 means no better than the mean. After the training, <code>r2</code> is {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. See <theory>checking the result</theory>. It is the end of <code>metrics.ts</code>."
+				"r2Return": "<code>1 − residual / total</code>: 1 means a perfect line, 0 means no better than the mean, and a line worse than the mean gives a negative <code>r2</code>. After the training, <code>r2</code> is {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. See <theory>checking the result</theory>. It is the end of <code>metrics.ts</code>."
 			}
 		},
 		"gradientStep": {
@@ -307,9 +307,9 @@
 				"head": "<strong>In short:</strong> <code>gradientStep</code> takes the current θ, the data (normalized by the training) and α, and returns the new θ. It is one descent step, not the loop.",
 				"init": "<code>m</code> is the number of samples. The two accumulators start at 0: they will hold the sum of the errors and the sum of the errors multiplied by the mileage.",
 				"loopHead": "For each sample, the error is the predicted price minus the real price: the same computation as in <code>cost</code>.",
-				"accumulate": "Both sums grow: <code>error</code> for θ0, and <code>error * km</code> for θ1. The factor <code>km</code> comes from the derivative of the inside of J with respect to θ1 (it is 1 for θ0). The loop ends here. See <theory>computing the gradient</theory>.",
+				"accumulate": "Both sums accumulate: <code>error</code> for θ0, and <code>error * km</code> for θ1. The factor <code>km</code> comes from the derivative of the inside of J with respect to θ1 (it is 1 for θ0). The loop ends here. See <theory>computing the gradient</theory>.",
 				"tmp0": "<code>tmpTheta0</code> is <code>α · (1/m) · Σ error</code>: the formula of the subject for tmpθ0. See <theory>the formula</theory>.",
-				"tmp1": "The same with <code>Σ error × km</code> for <code>tmpTheta1</code>, the tmpθ1 of the subject.",
+				"tmp1": "The same with <code>Σ error × km</code> for <code>tmpTheta1</code>, the tmpθ1 of the subject. Here <code>km</code> is the normalized km, standing in for the subject's <code>mileage</code>; see the section \"Back to kilometres\".",
 				"returnOpen": "The function returns the new θ. The first parameter, θ0, is the old θ0 minus <code>tmpTheta0</code>.",
 				"returnTheta1": "θ1 is the old θ1 minus <code>tmpTheta1</code>.",
 				"close": "This is the <strong>simultaneous update</strong>: both sums were computed with the old θ, before either parameter changed. A new object is returned and the <code>thetas</code> passed in is never modified."
@@ -319,10 +319,10 @@
 			"title": "The training loop",
 			"blocks": {
 				"imports": "The file assembles everything seen so far: <code>gradientStep</code>, <code>cost</code>, the scaling functions, <code>hasDiverged</code> (detailed with the safeguards) and the types.",
-				"head": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is θ in km and the cost.",
+				"head": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is the iteration number, θ in km and the cost.",
 				"options": "It reads the learning rate α and the number of iterations from the options.",
 				"emptyGuard": "Without data there is nothing to train on: it is an error.",
-				"rateGuard": "α must be a finite number, strictly positive. Writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every comparison is false.",
+				"rateGuard": "α must be a finite number, strictly positive. Writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every order comparison (<, >, <=, >=) with <code>NaN</code> is false.",
 				"iterGuard": "The number of iterations must be an integer, at least 0.",
 				"normalize": "The scale is computed once, and the training runs on the normalized mileages, so that a single α suits both θ. See <theory>normalizing the mileage</theory>.",
 				"init": "θ starts at 0 and the loop runs from 0 to <code>iterations</code> included: iteration 0 is the initial state, before any step, with a cost of {{initialCost, number}}.",

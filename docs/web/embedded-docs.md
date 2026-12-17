@@ -21,7 +21,7 @@ A step of the Code tab is a list of blocks, and a block is a slice of a file fol
 
 The counts include the empty last line the plugin adds, so the parts of a file sum to its line count plus one. If they do not, `codeBlocks` throws when the module loads: the build still passes, but the tests and the e2e tests fail. `web/test/unit/features/docs/lib/splitBlocks.test.ts` checks the cutting.
 
-The template of a function is always the same: a block that opens it (the signature), whose explanation starts with "In short:" (English) or "En bref :" (French) followed by one sentence, then the blocks of the body, each with one to three sentences. A test counts one "In short" per function opening, in both languages.
+The template of a function is always the same: a block that opens it (the signature), whose explanation starts with "In short:" (English) or "En bref :" (French) followed by one sentence, then the blocks of the body, each with usually one to three sentences, more where a derivation needs it (back to kilometres). A test counts one "In short" per function opening, in both languages.
 
 The content is split by section, one file per group of steps: `ReadModelContent.tsx` (reading, model), `ScaleErrorContent.tsx` (scaling, error), `TrainingContent.tsx` (step, loop, safeguards), `ResultContent.tsx` (back to kilometres, evaluating). `CodeContent.tsx` puts them after the project and CLI steps. Each step renders its blocks with `CodeBlocksContainer` (a row per block, built by the presenter `CodeBlockRow`, styled in `styles/blocks.css`): the code on the left (7fr) and the explanation on the right (5fr), stacked under 64 em with the code first. A long line scrolls inside its block, never the page.
 

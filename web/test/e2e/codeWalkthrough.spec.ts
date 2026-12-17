@@ -33,7 +33,9 @@ test.describe('on a narrow screen', () => {
 			await row.scrollIntoViewIfNeeded();
 			const code = await row.locator('.documentation-code').first().boundingBox();
 			const text = await row.locator('.documentation-block-text').boundingBox();
-			expect((code?.y ?? 0) + (code?.height ?? 0)).toBeLessThanOrEqual(text?.y ?? 0);
+			expect(code).not.toBeNull();
+			expect(text).not.toBeNull();
+			expect(code!.y + code!.height).toBeLessThanOrEqual(text!.y);
 			const overflow = await page.evaluate(
 				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
 			);

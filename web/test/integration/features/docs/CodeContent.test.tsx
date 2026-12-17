@@ -113,6 +113,7 @@ test.each(['en', 'fr'])(
 		const aside = await render(<>{CODE.map((step) => step.aside)}</>);
 		const links = [...aside.container.querySelectorAll('.documentation-block-text a')];
 		expect(links.length).toBeGreaterThan(0);
+		expect(aside.container.textContent).not.toContain('<theory');
 		for (const link of links) {
 			expect(link.textContent?.trim().length).toBeGreaterThan(0);
 		}
