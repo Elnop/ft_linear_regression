@@ -1,0 +1,43 @@
+import { expect, openApp, test } from '@test-e2e/fixtures.ts';
+
+const PHONE = { width: 390, height: 844 };
+
+test(
+	'a theory link in a code explanation opens the theory tab on its step',
+	{ tag: '@paintless' },
+	async ({ page }) => {
+		await openApp(page);
+		await page.getByRole('tab', { name: 'Code' }).click();
+		const link = page.locator('.documentation-block-text a').first();
+		const target = (await link.getAttribute('href'))?.slice(1) ?? '';
+		await link.click();
+		await expect(page.getByRole('tab', { name: 'Théorie' })).toHaveAttribute(
+			'aria-selected',
+			'true',
+		);
+		await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe(target);
+		expect(page.url().endsWith(`#${target}`)).toBe(true);
+	},
+);
+
+test.describe('on a narrow screen', () => {
+	test.use({ viewport: PHONE });
+
+	test(
+		'the code sits above its explanation and the page does not scroll sideways',
+		{ tag: '@paintless' },
+		async ({ page }) => {
+			await openApp(page);
+			await page.getByRole('tab', { name: 'Code' }).click();
+			const row = page.locator('.documentation-block-row').first();
+			await row.scrollIntoViewIfNeeded();
+			const code = await row.locator('.documentation-code').first().boundingBox();
+			const text = await row.locator('.documentation-block-text').boundingBox();
+			expect((code?.y ?? 0) + (code?.height ?? 0)).toBeLessThanOrEqual(text?.y ?? 0);
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+			);
+			expect(overflow).toBeLessThanOrEqual(0);
+		},
+	);
+});

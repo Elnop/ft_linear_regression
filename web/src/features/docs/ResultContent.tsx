@@ -16,7 +16,7 @@ const COMPONENTS = { code: <code />, strong: <strong /> };
 
 const VERIFY_COMPONENTS = {
 	...COMPONENTS,
-	link: <a className="documentation-link" href={theoryHref(THEORY, 'project-verify')} />,
+	theory: <a className="documentation-link" href={theoryHref(THEORY, 'project-verify')} />,
 };
 
 const DENORMALIZE_PARTS: CodeBlockPart[] = [

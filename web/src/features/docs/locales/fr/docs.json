@@ -229,7 +229,7 @@
 			"blocks": {
 				"imports": "Le seul import est le type <code>Thetas</code>, les deux paramètres du modèle.",
 				"head": "<strong>En bref :</strong> <code>estimatePrice</code> transforme les paramètres θ et un kilométrage en prix.",
-				"body": "θ0 + θ1 × km : la formule du sujet, le <link>modèle linéaire</link>. Pour {{mileage, number}} km elle renvoie {{price, number}} €."
+				"body": "θ0 + θ1 × km : la formule du sujet, le <theory>modèle linéaire</theory>. Pour {{mileage, number}} km elle renvoie {{price, number}} €."
 			}
 		},
 		"types": {
@@ -249,7 +249,7 @@
 			"title": "Mettre le kilométrage à l'échelle",
 			"blocks": {
 				"imports": "Les imports sont les types <code>Sample</code>, <code>Thetas</code> et <code>Scale</code> : une échelle est la moyenne et l'écart-type des kilométrages.",
-				"scaleHead": "<strong>En bref :</strong> <code>computeScale</code> transforme une liste de kilométrages en leur moyenne et leur écart-type. Les km vont de {{kmMin, number}} à {{kmMax, number}} : ils multiplient <code>θ1</code> alors que <code>θ0</code> est multiplié par 1, donc le coût est bien plus courbé selon <code>θ1</code> et aucun α ne convient aux deux. <link>Pourquoi normaliser</link>.",
+				"scaleHead": "<strong>En bref :</strong> <code>computeScale</code> transforme une liste de kilométrages en leur moyenne et leur écart-type. Les km vont de {{kmMin, number}} à {{kmMax, number}} : ils multiplient <code>θ1</code> alors que <code>θ0</code> est multiplié par 1, donc le coût est bien plus courbé selon <code>θ1</code> et aucun α ne convient aux deux. <theory>Pourquoi normaliser</theory>.",
 				"emptyGuard": "Un ensemble vide n'a pas de moyenne : c'est une erreur.",
 				"meanLine": "La moyenne est la somme divisée par le nombre : {{mean, number}} km ici.",
 				"variance": "La variance est la moyenne des carrés des écarts à la moyenne, divisée par <code>m</code> et non <code>m − 1</code> : c'est la variance de la population.",
@@ -267,11 +267,11 @@
 				"meanHead": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres.",
 				"meanBody": "La somme des valeurs divisée par leur nombre.",
 				"errorsHead": "<strong>En bref :</strong> <code>errors</code> donne l'erreur de chaque exemple. Elle n'est pas exportée : c'est une aide interne.",
-				"errorsBody": "Pour chaque exemple, le prix prédit moins le prix réel : c'est l'<link>erreur</link>, négative quand la droite est trop basse.",
+				"errorsBody": "Pour chaque exemple, le prix prédit moins le prix réel : c'est l'<theory>erreur</theory>, négative quand la droite est trop basse.",
 				"sumHead": "<strong>En bref :</strong> <code>sumOfSquaredErrors</code> additionne les carrés de toutes les erreurs.",
 				"sumBody": "Chaque erreur est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation.",
 				"costHead": "<strong>En bref :</strong> <code>cost</code> est le nombre que la descente minimise.",
-				"costBody": "La somme est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> simplifie la dérivée. Il vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <link>la fonction coût</link>."
+				"costBody": "La somme est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> simplifie la dérivée. Il vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <theory>la fonction coût</theory>."
 			}
 		},
 		"denormalize": {
@@ -282,7 +282,7 @@
 				"theta0Formula": "prix = θ0n + θ1n · (x − moyenne) / σ\n     = (θ0n − θ1n · moyenne / σ) + (θ1n / σ) · x",
 				"theta0": "Une droite sur le kilométrage normalisé reste une droite sur le kilométrage réel : en développant, l'ordonnée à l'origine vaut <code>θ0n − θ1n · mean / std</code>, cette ligne de code. Ici θ0n = {{n0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, θ1n = {{n1, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, moyenne = {{mean, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} et σ = {{std, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} donnent θ0 = {{d0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}.",
 				"theta1": "La pente vaut <code>θ1n / std</code>, le coefficient de <code>x</code> dans le même développement : θ1 = {{d1, number(minimumFractionDigits: 6; maximumFractionDigits: 6)}}. Le prix est le même pour chaque kilométrage, sur un axe recentré et remis à l'échelle, donc chaque droite normalisée a une jumelle en km réels avec les mêmes erreurs et le même J. Et la correspondance va dans les deux sens (σ ≠ 0, garanti par l'erreur levée dans <code>computeScale</code>) : toute droite en km réels est aussi une droite sur les km normalisés (θ1n = θ1 · σ, θ0n = θ0 + θ1 · moyenne), aucune ne peut donc faire mieux. Le minimum de l'une est l'image du minimum de l'autre, et le point atteint par la descente a le même J dans les deux repères (<code>trainSteps</code> calcule le coût directement en km réels).",
-				"close": "<code>trainSteps</code> appelle cette fonction à chaque itération : les θ normalisés ne sortent jamais de <code>core/</code>, et <code>estimatePrice</code> s'utilise tel quel sur le kilométrage réel, comme le demande le sujet. Voir <link>vérifier le résultat</link>."
+				"close": "<code>trainSteps</code> appelle cette fonction à chaque itération : les θ normalisés ne sortent jamais de <code>core/</code>, et <code>estimatePrice</code> s'utilise tel quel sur le kilométrage réel, comme le demande le sujet. Voir <theory>vérifier le résultat</theory>."
 			}
 		},
 		"evaluate": {
@@ -297,7 +297,7 @@
 				"r2Total": "La somme totale des carrés est l'erreur de ce modèle naïf : l'écart des prix à leur moyenne.",
 				"r2Residual": "La somme des carrés résiduels est l'erreur de notre droite, le même <code>sumOfSquaredErrors</code> que pour le coût.",
 				"r2Guard": "Si tous les prix sont égaux, le total vaut 0 et la division suivante serait impossible. La fonction renvoie alors 1 si la droite est parfaite (résiduel nul) et 0 sinon.",
-				"r2Return": "<code>1 − résiduel / total</code> : 1 veut dire une droite parfaite, 0 pas mieux que la moyenne. Après l'entraînement, <code>r2</code> vaut {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. Voir <link>vérifier le résultat</link>. C'est la fin de <code>metrics.ts</code>."
+				"r2Return": "<code>1 − résiduel / total</code> : 1 veut dire une droite parfaite, 0 pas mieux que la moyenne. Après l'entraînement, <code>r2</code> vaut {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. Voir <theory>vérifier le résultat</theory>. C'est la fin de <code>metrics.ts</code>."
 			}
 		},
 		"gradientStep": {
@@ -307,8 +307,8 @@
 				"head": "<strong>En bref :</strong> <code>gradientStep</code> prend le θ courant, les données (normalisées par l'entraînement) et α, et renvoie le nouveau θ. C'est un pas de descente, pas la boucle.",
 				"init": "<code>m</code> est le nombre d'exemples. Les deux accumulateurs partent de 0 : ils contiendront la somme des erreurs et la somme des erreurs multipliées par le kilométrage.",
 				"loopHead": "Pour chaque exemple, l'erreur est le prix prédit moins le prix réel : le même calcul que dans <code>cost</code>.",
-				"accumulate": "Les deux sommes grandissent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Le facteur <code>km</code> vient de la dérivée de l'intérieur de J par rapport à θ1 (elle vaut 1 pour θ0). La boucle se termine ici. Voir <link>le calcul du gradient</link>.",
-				"tmp0": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0. Voir <link>la formule</link>.",
+				"accumulate": "Les deux sommes grandissent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Le facteur <code>km</code> vient de la dérivée de l'intérieur de J par rapport à θ1 (elle vaut 1 pour θ0). La boucle se termine ici. Voir <theory>le calcul du gradient</theory>.",
+				"tmp0": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0. Voir <theory>la formule</theory>.",
 				"tmp1": "Pareil avec <code>Σ erreurs × km</code> pour <code>tmpTheta1</code>, le tmpθ1 du sujet.",
 				"returnOpen": "La fonction renvoie le nouveau θ. Le premier paramètre, θ0, est l'ancien θ0 moins <code>tmpTheta0</code>.",
 				"returnTheta1": "θ1 est l'ancien θ1 moins <code>tmpTheta1</code>.",
@@ -324,7 +324,7 @@
 				"emptyGuard": "Sans données, il n'y a rien à entraîner : c'est une erreur.",
 				"rateGuard": "α doit être un nombre fini, strictement positif. Écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison est fausse.",
 				"iterGuard": "Le nombre d'itérations doit être un entier, au moins égal à 0.",
-				"normalize": "L'échelle est calculée une seule fois, et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <link>normaliser le kilométrage</link>.",
+				"normalize": "L'échelle est calculée une seule fois, et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <theory>normaliser le kilométrage</theory>.",
 				"init": "θ part de 0 et la boucle va de 0 à <code>iterations</code> inclus : l'itération 0 est l'état initial, avant tout pas, avec un coût de {{initialCost, number}}.",
 				"gradient": "Après l'état initial, chaque itération applique un pas de descente à θ sur les données normalisées. L'état initial l'ignore.",
 				"denormalize": "À chaque itération, θ est reconverti en km bruts (voir l'étape « Revenir aux km »), pour que chaque état émis décrive une droite sur les données réelles.",
@@ -345,7 +345,7 @@
 			"blocks": {
 				"imports": "Elle réutilise <code>hasFiniteThetas</code>, décrite à l'étape suivante, et le type <code>TrainStep</code> : l'état émis à chaque itération.",
 				"head": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini.",
-				"body": "Un pas a divergé si un θ ou le coût n'est plus fini. Avec un taux d'apprentissage trop grand (voir <link>le learning rate</link>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. <code>Number.isFinite</code> rejette les deux, il faut donc le tester. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
+				"body": "Un pas a divergé si un θ ou le coût n'est plus fini. Avec un taux d'apprentissage trop grand (voir <theory>le learning rate</theory>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. <code>Number.isFinite</code> rejette les deux, il faut donc le tester. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
 			}
 		},
 		"hasFiniteThetas": {

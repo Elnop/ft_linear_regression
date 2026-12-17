@@ -18,7 +18,7 @@ const COMPONENTS = { code: <code />, strong: <strong /> };
 
 const MODEL_COMPONENTS = {
 	...COMPONENTS,
-	link: <a className="documentation-link" href={theoryHref(THEORY, 'regression-model')} />,
+	theory: <a className="documentation-link" href={theoryHref(THEORY, 'regression-model')} />,
 };
 
 const DATASET_PARTS: CodeBlockPart[] = [

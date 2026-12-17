@@ -105,3 +105,16 @@ test('every function opening gets one in-short sentence', async () => {
 		}
 	}
 });
+
+test.each(['en', 'fr'])(
+	'every theory link of the code explanations has a text in %s',
+	async (language) => {
+		await getI18n().changeLanguage(language);
+		const aside = await render(<>{CODE.map((step) => step.aside)}</>);
+		const links = [...aside.container.querySelectorAll('.documentation-block-text a')];
+		expect(links.length).toBeGreaterThan(0);
+		for (const link of links) {
+			expect(link.textContent?.trim().length).toBeGreaterThan(0);
+		}
+	},
+);

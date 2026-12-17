@@ -19,7 +19,7 @@ const COMPONENTS = { code: <code />, strong: <strong /> };
 function linkTo(id: string) {
 	return {
 		...COMPONENTS,
-		link: <a className="documentation-link" href={theoryHref(THEORY, id)} />,
+		theory: <a className="documentation-link" href={theoryHref(THEORY, id)} />,
 	};
 }
 
