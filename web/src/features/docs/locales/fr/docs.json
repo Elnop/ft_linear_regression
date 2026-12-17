@@ -242,17 +242,17 @@
 		"sumOfSquaredErrors": {
 			"title": "La somme des erreurs au carré",
 			"inShort": "<strong>En bref :</strong> <code>sumOfSquaredErrors</code> additionne les carrés de toutes les erreurs.",
-			"p1": "Chaque erreur renvoyée par <code>errors</code> est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation. <code>cost</code>, <code>rmse</code> et <code>r2</code> partent tous de cette somme."
+			"p1": "Chaque erreur renvoyée par <code>errors</code> est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation. Cette somme est la base de la fonction coût : <code>cost</code> la divise, et les mesures de précision <code>rmse</code> et <code>r2</code> partent aussi d'elle."
 		},
 		"mean": {
 			"title": "La moyenne",
-			"inShort": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres.",
-			"p1": "Elle additionne les valeurs avec <code>reduce</code> et divise la somme par leur nombre."
+			"inShort": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres, dont <code>r2</code> a besoin.",
+			"p1": "Elle additionne les valeurs avec <code>reduce</code> et divise la somme par leur nombre. C'est la première des trois petites fonctions du bonus : le programme de précision du sujet, lancé avec <code>npm run precision</code>."
 		},
 		"cost": {
 			"title": "Mesurer l'erreur",
-			"inShort": "<strong>En bref :</strong> <code>cost</code> est le nombre que la descente minimise.",
-			"p1": "La somme des erreurs au carré est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> annule le facteur 2 qu'apporte la dérivée d'un carré, c'est pourquoi <code>gradientStep</code> ne contient aucun 2. Le coût vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <theory>la fonction coût</theory>."
+			"inShort": "<strong>En bref :</strong> <code>cost</code> est le nombre qui mesure l'erreur de la droite, le J que la descente de gradient minimise.",
+			"p1": "La somme des erreurs au carré est divisée par <code>2m</code>, donc J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le carré garde les erreurs positives et fait peser les grosses plus que les petites ; le <code>½</code> annule le facteur 2 qu'apporte la dérivée d'un carré. Le coût vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Le sujet ne l'exige pas, il n'impose que les formules de mise à jour : <code>trainSteps</code> calcule le coût à chaque pas uniquement pour détecter une divergence (voir <code>hasDiverged</code>) et ne l'émet jamais. Voir <theory>la fonction coût</theory>."
 		},
 		"denormalize": {
 			"title": "Revenir aux kilomètres",
@@ -267,30 +267,30 @@
 		"rmse": {
 			"title": "L'erreur typique",
 			"inShort": "<strong>En bref :</strong> <code>rmse</code> donne l'erreur typique de la droite, en euros.",
-			"p1": "C'est la racine de la moyenne des erreurs au carré. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
+			"p1": "C'est la racine de la moyenne des erreurs au carré : <code>sumOfSquaredErrors</code> divisée par le nombre d'échantillons. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
 		},
 		"r2": {
 			"title": "La part de variance expliquée",
 			"inShort": "<strong>En bref :</strong> <code>r2</code> donne la part de la variance des prix que la droite explique.",
 			"p1": "La fonction extrait les prix et calcule leur moyenne. Le modèle le plus simple qui soit prédirait toujours cette moyenne, quel que soit le kilométrage : ici {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. La somme totale des carrés est l'erreur de ce modèle naïf : l'écart des prix à leur moyenne.",
-			"p2": "La somme des carrés résiduels est l'erreur de notre droite, le même <code>sumOfSquaredErrors</code> que pour le coût. Si tous les prix sont égaux, le total vaut 0 et la division suivante serait impossible : la fonction renvoie alors 1 si la droite est parfaite (résiduel nul) et 0 sinon.",
+			"p2": "La somme des carrés résiduels est l'erreur de notre droite, le même <code>sumOfSquaredErrors</code> que dans la fonction coût. Si tous les prix sont égaux, le total vaut 0 et la division suivante serait impossible : la fonction renvoie alors 1 si la droite est parfaite (résiduel nul) et 0 sinon.",
 			"p3": "Sinon elle renvoie <code>1 − résiduel / total</code> : 1 veut dire une droite parfaite, 0 pas mieux que la moyenne, et une droite pire que la moyenne donne un <code>r2</code> négatif. Après l'entraînement, <code>r2</code> vaut {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. Voir <theory>vérifier le résultat</theory>."
 		},
 		"gradientStep": {
 			"title": "Un pas de descente",
 			"inShort": "<strong>En bref :</strong> <code>gradientStep</code> fait un pas de descente : à partir du θ courant, des données (normalisées par l'entraînement) et de α, elle renvoie le nouveau θ.",
 			"p1": "C'est un seul pas ; la boucle est dans <code>trainSteps</code>. Le fichier réutilise <code>estimatePrice</code> pour la prédiction de chaque échantillon. <code>m</code> est le nombre d'échantillons, et les deux accumulateurs partent de 0 : ils contiendront la somme des erreurs et la somme des erreurs multipliées par le kilométrage. Pour chaque échantillon, l'erreur est le prix prédit moins le prix réel, le même calcul que dans <code>errors</code>.",
-			"p2": "Les deux sommes s'accumulent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Le facteur <code>km</code> vient de la dérivée de l'intérieur de J par rapport à θ1 (elle vaut 1 pour θ0). Voir <theory>le calcul du gradient</theory>.",
-			"p3": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0. <code>tmpTheta1</code> suit la même formule avec <code>Σ erreurs × km</code>, le tmpθ1 du sujet. Ici <code>km</code> est le km normalisé, qui tient la place du <code>mileage</code> du sujet ; voir <code>denormalizeThetas</code>. Voir <theory>la formule</theory>.",
+			"p2": "Les deux sommes s'accumulent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Ce sont les dérivées partielles du coût J = MSE / 2 : le carré descend et annule le <code>½</code>, et le facteur <code>km</code> est la dérivée de l'intérieur par rapport à θ1 (elle vaut 1 pour θ0). Voir <theory>le calcul du gradient</theory>.",
+			"p3": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0, qui est donc cette dérivée multipliée par α. <code>tmpTheta1</code> suit la même formule avec <code>Σ erreurs × km</code>, le tmpθ1 du sujet. Ici <code>km</code> est le km normalisé, qui tient la place du <code>mileage</code> du sujet ; voir <code>denormalizeThetas</code>. Voir <theory>la formule</theory>.",
 			"p4": "La fonction renvoie le nouveau θ : chaque paramètre est son ancienne valeur moins son <code>tmp</code>. C'est la <strong>mise à jour simultanée</strong> : les deux sommes ont été calculées avec l'ancien θ, avant qu'aucun paramètre ne change. Un nouvel objet est renvoyé et le <code>thetas</code> reçu n'est jamais modifié."
 		},
 		"trainSteps": {
 			"title": "La boucle d'entraînement",
-			"inShort": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur : après chaque itération, il émet l'état, c'est-à-dire le numéro d'itération et θ pour les km réels.",
-			"p1": "Le fichier assemble les pièces de l'entraînement : <code>gradientStep</code>, les fonctions d'échelle et <code>hasDiverged</code>, avec <code>cost</code> pour l'alimenter. La fonction lit α et le nombre d'itérations dans les options, puis les vérifie. Sans données, il n'y a rien sur quoi s'entraîner : c'est une erreur. α doit être un nombre fini, strictement positif : écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison d'ordre (<, >, <=, >=) est fausse. Le nombre d'itérations doit être un entier, au moins égal à 0.",
+			"inShort": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur qui exécute la descente de gradient et, après chaque itération, émet l'état : le numéro d'itération et θ pour les km réels.",
+			"p1": "Le fichier assemble les pièces décrites dans ce chapitre : les fonctions d'échelle, <code>gradientStep</code>, <code>denormalizeThetas</code> et le garde-fou de divergence <code>hasDiverged</code>, alimenté par <code>cost</code>. La fonction lit α et le nombre d'itérations dans les options, puis les vérifie. Sans données, il n'y a rien sur quoi s'entraîner : c'est une erreur. α doit être un nombre fini, strictement positif : écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison d'ordre (<, >, <=, >=) est fausse. Le nombre d'itérations doit être un entier, au moins égal à 0.",
 			"p2": "L'échelle est calculée une seule fois et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <theory>normaliser le kilométrage</theory>. θ part de 0 et la boucle va de 0 à <code>iterations</code> inclus : l'itération 0 est l'état initial, avant tout pas.",
 			"p3": "Après l'état initial, chaque itération applique un pas de descente à θ sur les données normalisées. θ est ensuite reconverti en km réels (voir <code>denormalizeThetas</code>), pour que chaque état émis décrive une droite sur les données réelles.",
-			"p4": "<code>yield</code> remet l'état à l'appelant. Si l'entraînement a divergé (un θ ou le coût n'est plus fini, ce que vérifie <code>hasDiverged</code> ; le coût n'est calculé que pour cette vérification et n'est pas émis), le générateur s'arrête : c'est à l'appelant de décider quoi faire. La page et la CLI consomment ce même générateur."
+			"p4": "<code>yield</code> remet l'état à l'appelant, puis la boucle vérifie la divergence : elle calcule le coût sur les données réelles et le passe avec θ à <code>hasDiverged</code>. Le coût ne sert qu'à cette vérification et n'est pas émis. Si l'entraînement a divergé, le générateur s'arrête et c'est à l'appelant de décider quoi faire. La page et la CLI consomment ce même générateur."
 		},
 		"defaults": {
 			"title": "Les réglages par défaut",
@@ -298,13 +298,13 @@
 		},
 		"hasFiniteThetas": {
 			"title": "Paramètres finis",
-			"inShort": "<strong>En bref :</strong> <code>hasFiniteThetas</code> dit si les deux θ sont des nombres finis.",
-			"p1": "Le seul import est le type <code>Thetas</code>. <code>Number.isFinite</code> n'est vrai que pour un nombre qui n'est ni <code>NaN</code> ni <code>Infinity</code> ni <code>-Infinity</code>, et θ0 et θ1 doivent tous deux le vérifier."
+			"inShort": "<strong>En bref :</strong> <code>hasFiniteThetas</code> dit si les deux θ sont des nombres finis, la première moitié de la vérification de divergence.",
+			"p1": "Le seul import est le type <code>Thetas</code>. <code>Number.isFinite</code> n'est vrai que pour un nombre qui n'est ni <code>NaN</code> ni <code>Infinity</code> ni <code>-Infinity</code>, et θ0 et θ1 doivent tous deux le vérifier. Elle ne suffit pas seule, car le coût peut déborder alors que les deux θ sont encore finis : c'est pourquoi <code>hasDiverged</code> vérifie aussi le coût. La fonction sert aussi seule là où seuls les paramètres sont disponibles."
 		},
 		"hasDiverged": {
 			"title": "Détecter une divergence",
-			"inShort": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini.",
-			"p1": "Elle réutilise <code>hasFiniteThetas</code> et prend le θ d'un pas et son coût. Un pas a divergé si un θ ou le coût n'est plus fini. Avec un learning rate trop grand (voir <theory>le learning rate</theory>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. <code>Number.isFinite</code> rejette les deux, on vérifie donc avec elle les deux θ et le coût. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
+			"inShort": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini, parce qu'un θ ou le coût n'est plus fini.",
+			"p1": "Elle prend le θ d'un pas et son coût, et réutilise <code>hasFiniteThetas</code> pour les θ. Avec un learning rate trop grand (voir <theory>le learning rate</theory>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. Vérifier les θ ne suffit pas : le coût est une somme de carrés, il déborde donc avant les θ. Pour un learning rate autour de 2,05, les deux θ sont encore finis alors que le coût vaut déjà <code>Infinity</code>. C'est pourquoi le coût est vérifié aussi. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
 		}
 	}
 }
