@@ -9,7 +9,7 @@ import { figures } from '@/features/docs/lib/figures.ts';
 import { theoryHref } from '@/features/docs/lib/theoryHref.ts';
 
 export const NORMALIZE_SPLIT = 16;
-const METRICS_SPLIT = 19;
+export const METRICS_SPLIT = 19;
 
 const FIGURES = figures();
 

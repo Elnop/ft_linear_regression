@@ -37,3 +37,18 @@ test.each(['fr', 'en'] as const)(
 		expect(text).toContain(DERIVATION[language]);
 	},
 );
+
+test.each(['fr', 'en'] as const)(
+	'the evaluation step quotes the metrics in %s',
+	async (language) => {
+		const { rmse, mae, meanPrice, r2 } = figures();
+		await getI18n().changeLanguage(language);
+		const blocks = RESULT.find((step) => step.id === 'code-evaluate')?.blocks ?? [];
+		const explanations = await render(<>{blocks.map((block) => block.explanation)}</>);
+		const text = explanations.container.textContent ?? '';
+		expect(text).toContain(formatter(language, 2).format(rmse));
+		expect(text).toContain(formatter(language, 2).format(mae));
+		expect(text).toContain(formatter(language, 2).format(meanPrice));
+		expect(text).toContain(formatter(language, 3).format(r2));
+	},
+);

@@ -285,6 +285,21 @@
 				"close": "<code>trainSteps</code> appelle cette fonction à chaque itération : les θ normalisés ne sortent jamais de <code>core/</code>, et <code>estimatePrice</code> s'utilise tel quel sur le kilométrage réel, comme le demande le sujet. Voir <link>vérifier le résultat</link>."
 			}
 		},
+		"evaluate": {
+			"title": "Évaluer la droite",
+			"blocks": {
+				"rmseHead": "<strong>En bref :</strong> <code>rmse</code> donne l'erreur typique de la droite, en euros.",
+				"rmseBody": "La racine de la moyenne des erreurs au carré. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
+				"maeHead": "<strong>En bref :</strong> <code>mae</code> donne l'erreur moyenne de la droite, en euros.",
+				"maeBody": "La moyenne des erreurs en valeur absolue : chaque erreur compte pour sa taille, quel que soit son signe. Après l'entraînement, elle vaut {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. Elle n'est jamais au-dessus de <code>rmse</code>.",
+				"r2Head": "<strong>En bref :</strong> <code>r2</code> donne la part de la variance des prix que la droite explique.",
+				"r2Prices": "On prend les prix et leur moyenne. Le modèle le plus simple qui soit prédirait toujours cette moyenne, quel que soit le kilométrage : ici {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
+				"r2Total": "La somme totale des carrés est l'erreur de ce modèle naïf : l'écart des prix à leur moyenne.",
+				"r2Residual": "La somme des carrés résiduels est l'erreur de notre droite, le même <code>sumOfSquaredErrors</code> que pour le coût.",
+				"r2Guard": "Si tous les prix sont égaux, le total vaut 0 et la division suivante serait impossible. La fonction renvoie alors 1 si la droite est parfaite (résiduel nul) et 0 sinon.",
+				"r2Return": "<code>1 − résiduel / total</code> : 1 veut dire une droite parfaite, 0 pas mieux que la moyenne. Après l'entraînement, <code>r2</code> vaut {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. Voir <link>vérifier le résultat</link>. C'est la fin de <code>metrics.ts</code>."
+			}
+		},
 		"gradientStep": {
 			"title": "Un pas de descente",
 			"blocks": {

@@ -22,15 +22,11 @@ test('core/ has files to show', () => {
 	expect(CORE_FILES.length).toBeGreaterThan(0);
 });
 
-test.each(CORE_FILES)(
-	'$file is shown in order, without a gap, by the code steps',
-	({ file, source }) => {
-		const shown = textOfLines(
-			CODE_BLOCKS.filter((block) => block.file === file).flatMap((block) => block.lines),
-		);
-		expect(source.startsWith(shown)).toBe(true);
-	},
-);
+test.each(CORE_FILES)('$file is shown whole, in order, by the code steps', ({ file, source }) => {
+	const blocks = CODE_BLOCKS.filter((block) => block.file === file);
+	expect(blocks.length).toBeGreaterThan(0);
+	expect(textOfLines(blocks.flatMap((block) => block.lines))).toBe(source);
+});
 
 test('every block names a file of core/', () => {
 	const files = CORE_FILES.map((entry) => entry.file);
@@ -73,6 +69,7 @@ test('the code steps are listed in section order', () => {
 		'code-has-finite-thetas',
 		'code-max-stable-rate',
 		'code-denormalize',
+		'code-evaluate',
 	]);
 });
 

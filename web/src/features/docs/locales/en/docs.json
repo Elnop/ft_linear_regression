@@ -285,6 +285,21 @@
 				"close": "<code>trainSteps</code> calls this function at each iteration: the normalized θ never leave <code>core/</code>, and <code>estimatePrice</code> is used as is on the real mileage, as the subject asks. See <link>checking the result</link>."
 			}
 		},
+		"evaluate": {
+			"title": "Evaluating the line",
+			"blocks": {
+				"rmseHead": "<strong>In short:</strong> <code>rmse</code> gives the typical error of the line, in euros.",
+				"rmseBody": "The square root of the mean of the squared errors. It is in the same unit as the price, and squaring makes large errors weigh more than small ones. After the training, it is {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
+				"maeHead": "<strong>In short:</strong> <code>mae</code> gives the mean error of the line, in euros.",
+				"maeBody": "The mean of the errors in absolute value: every error counts for its size, whatever its sign. After the training, it is {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. It is never above <code>rmse</code>.",
+				"r2Head": "<strong>In short:</strong> <code>r2</code> gives the share of the variance of the prices that the line explains.",
+				"r2Prices": "We take the prices and their mean. The simplest model there is would always predict this mean, whatever the mileage: here {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
+				"r2Total": "The total sum of squares is the error of that naive model: how far the prices are from their mean.",
+				"r2Residual": "The residual sum of squares is the error of our line, the same <code>sumOfSquaredErrors</code> as for the cost.",
+				"r2Guard": "If all the prices are equal, the total is 0 and the division below would be impossible. The function then returns 1 when the line is perfect (zero residual) and 0 otherwise.",
+				"r2Return": "<code>1 − residual / total</code>: 1 means a perfect line, 0 means no better than the mean. After the training, <code>r2</code> is {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. See <link>checking the result</link>. It is the end of <code>metrics.ts</code>."
+			}
+		},
 		"gradientStep": {
 			"title": "One descent step",
 			"blocks": {
