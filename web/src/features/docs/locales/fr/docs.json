@@ -176,7 +176,7 @@
 				"title": "Normaliser le kilométrage",
 				"formula": "x_norm = (x − moyenne) / σ      moyenne ≈ 0, σ = 1\n\naprès l'entraînement :\nθ0 = θ0n − θ1n · moyenne / σ\nθ1 = θ1n / σ",
 				"p1": "Les km vont de {{kmMin, number}} à {{kmMax, number}}. Le coût est alors des milliards de fois plus courbé selon <code>θ1</code> que selon <code>θ0</code> (la moyenne de <code>x²</code> vaut {{mantissa, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} × 10{{exponent}}) : aucun α ne convient aux deux.",
-				"p2": "On standardise donc les km pour l'entraînement (z-score) : on soustrait la moyenne et on divise par l'écart-type σ. Les valeurs sont alors d'ordre 1, donc un seul α convient aux deux θ, et centrées sur 0, ce qui découple <code>θ0</code> et <code>θ1</code> et accélère la descente. On convertit ensuite les θ appris vers les km bruts. La prédiction applique la formule du sujet telle quelle."
+				"p2": "On standardise donc les km pour l'entraînement (z-score) : on soustrait la moyenne et on divise par l'écart-type σ. Les valeurs sont alors d'ordre 1, donc un seul α convient aux deux θ, et centrées sur 0, ce qui découple <code>θ0</code> et <code>θ1</code> et accélère la descente. On convertit ensuite les θ appris vers les km réels. La prédiction applique la formule du sujet telle quelle."
 			},
 			"verify": {
 				"title": "Vérifier le résultat",
@@ -203,200 +203,125 @@
 		},
 		"parseDataset": {
 			"title": "Lire le fichier CSV",
-			"blocks": {
-				"imports": "Le seul import est un type : <code>DatasetSample</code> est un échantillon avec son numéro de ligne dans le fichier. <code>core/</code> n'importe aucun paquet.",
-				"fieldHead": "<strong>En bref :</strong> <code>parseField</code> transforme un champ CSV en nombre. Elle retire les espaces avec <code>trim</code>, puis convertit avec <code>Number</code>.",
-				"fieldGuard": "Elle refuse un champ vide ou une valeur non finie (<code>NaN</code>, <code>Infinity</code>), avec le nom du champ et le numéro de ligne dans le message.",
-				"fieldReturn": "Sinon la valeur est renvoyée. C'est la fin de la fonction.",
-				"head": "<strong>En bref :</strong> <code>parseDataset</code> transforme le texte CSV en échantillons, ou lève une erreur qui dit quelle ligne corriger. Elle prend le texte et non un chemin : la CLI lit le fichier, l'application web l'importe. Le découpage accepte <code>\\n</code> et <code>\\r\\n</code>.",
-				"headerGuard": "L'en-tête doit être <code>km,price</code> (casse ignorée), sinon l'erreur désigne la ligne 1.",
-				"loop": "Le tableau de sortie, puis une boucle avec l'index. L'en-tête et les lignes vides sont sautés. <code>number = index + 1</code> est la ligne telle qu'un humain la voit.",
-				"fields": "La ligne est découpée sur la virgule, et il faut exactement 2 champs.",
-				"values": "Le kilométrage et le prix sont convertis, un kilométrage négatif est refusé, et l'échantillon est ajouté avec sa <code>line</code>. Ici cela donne {{sampleCount, number}} échantillons, le premier étant {{firstKm, number}} km pour {{firstPrice, number}} €.",
-				"end": "Un dataset sans aucun échantillon est une erreur. Sinon la liste est renvoyée."
-			}
+			"fieldInShort": "<strong>En bref :</strong> <code>parseField</code> transforme un champ CSV en nombre, ou lève une erreur qui nomme le champ et la ligne.",
+			"fieldBody": "Le seul import est un type : <code>DatasetSample</code> est un échantillon avec son numéro de ligne dans le fichier, et <code>core/</code> n'importe aucun paquet. La fonction retire les espaces avec <code>trim</code>, puis convertit avec <code>Number</code>. Un champ vide ou une valeur non finie (<code>NaN</code>, <code>Infinity</code>) est refusé, avec le nom du champ et le numéro de ligne dans le message. Sinon la valeur est renvoyée.",
+			"inShort": "<strong>En bref :</strong> <code>parseDataset</code> transforme le texte CSV en échantillons, ou lève une erreur qui dit quelle ligne corriger.",
+			"p1": "Elle prend le texte, pas un chemin : la CLI lit le fichier, l'application web l'importe. Le découpage accepte <code>\\n</code> et <code>\\r\\n</code>. L'en-tête doit être <code>km,price</code> (casse ignorée), sinon l'erreur désigne la ligne 1.",
+			"p2": "Vient ensuite une boucle sur les lignes avec leur indice : l'en-tête et les lignes vides sont ignorés, et <code>number = index + 1</code> est la ligne telle qu'un humain la compte. Chaque ligne est découpée sur la virgule et doit avoir exactement 2 champs. Le kilométrage et le prix sont lus avec <code>parseField</code>, un kilométrage négatif est refusé, et l'échantillon est ajouté avec sa <code>line</code>.",
+			"p3": "Un dataset sans aucun échantillon est une erreur, sinon la liste est renvoyée. Ici cela donne {{sampleCount, number}} échantillons, le premier étant {{firstKm, number}} km pour {{firstPrice, number}} €."
 		},
 		"parseMileage": {
 			"title": "Lire un kilométrage saisi",
-			"blocks": {
-				"head": "<strong>En bref :</strong> <code>parseMileage</code> transforme le texte saisi en kilométrage, ou en <code>null</code>. Les espaces autour sont retirés.",
-				"guard": "Seuls les chiffres sont acceptés, avec des décimales optionnelles : ni signe, ni exposant.",
-				"end": "Le <code>Number</code> doit être fini, sinon <code>null</code>. <code>null</code> signifie invalide : aucune exception n'est levée."
-			}
-		},
-		"estimatePrice": {
-			"title": "Estimer un prix",
-			"blocks": {
-				"imports": "Le seul import est le type <code>Thetas</code>, les deux paramètres du modèle.",
-				"head": "<strong>En bref :</strong> <code>estimatePrice</code> transforme les paramètres θ et un kilométrage en prix.",
-				"body": "θ0 + θ1 × km : la formule du sujet, le <theory>modèle linéaire</theory>. Pour {{mileage, number}} km elle renvoie {{price, number}} €."
-			}
+			"inShort": "<strong>En bref :</strong> <code>parseMileage</code> transforme le texte saisi par l'utilisateur en kilométrage, ou en <code>null</code> s'il est invalide.",
+			"p1": "Les espaces autour du texte sont retirés, puis seuls les chiffres sont acceptés, avec des décimales optionnelles : ni signe, ni exposant. Le <code>Number</code> doit aussi être fini. Dans tous les autres cas la fonction renvoie <code>null</code> et ne lève aucune exception : <code>null</code> signifie invalide."
 		},
 		"types": {
 			"title": "Les types partagés",
-			"blocks": {
-				"sample": "<code>Sample</code> : une voiture, son kilométrage <code>km</code> et son <code>price</code>.",
-				"datasetSample": "<code>DatasetSample</code> : un échantillon avec sa <code>line</code> dans le fichier, pour les messages d'erreur.",
-				"thetas": "<code>Thetas</code> : les deux paramètres du modèle, θ0 et θ1.",
-				"trainOptions": "<code>TrainOptions</code> : le learning rate α et le nombre d'itérations.",
-				"trainStep": "<code>TrainStep</code> : θ, le numéro d'itération et le coût. C'est ce que le générateur émet à chaque étape.",
-				"scale": "<code>Scale</code> : la moyenne et l'écart-type du z-score.",
-				"metrics": "<code>Metrics</code> : R², RMSE et MAE, les trois façons de mesurer la qualité du modèle.",
-				"costPoint": "<code>CostPoint</code> : une itération et son coût, un point de la courbe de coût."
-			}
+			"p1": "Ce fichier ne contient que des types. <code>Sample</code> est une voiture : son kilométrage <code>km</code> et son <code>price</code>. <code>DatasetSample</code> y ajoute sa <code>line</code> dans le fichier, pour les messages d'erreur. <code>Thetas</code> sont les deux paramètres du modèle, θ0 et θ1.",
+			"p2": "<code>TrainOptions</code> contient le learning rate α et le nombre d'itérations. <code>TrainStep</code> est ce que le générateur d'entraînement émet à chaque étape : θ, le numéro d'itération et le coût. <code>Scale</code> est la moyenne et l'écart-type du z-score.",
+			"p3": "<code>Metrics</code> regroupe R², RMSE et MAE, les trois façons de mesurer la qualité du modèle. <code>CostPoint</code> est une itération et son coût, un point de la courbe de coût."
+		},
+		"estimatePrice": {
+			"title": "Estimer un prix",
+			"inShort": "<strong>En bref :</strong> <code>estimatePrice</code> transforme les paramètres θ et un kilométrage en prix.",
+			"p1": "Le seul import est le type <code>Thetas</code>. La fonction calcule θ0 + θ1 × km : la formule du sujet, le <theory>modèle linéaire</theory>. Pour {{mileage, number}} km elle renvoie {{price, number}} €."
 		},
 		"scale": {
 			"title": "Mettre le kilométrage à l'échelle",
-			"blocks": {
-				"imports": "Les imports sont les types <code>Sample</code>, <code>Thetas</code> et <code>Scale</code> : une échelle est la moyenne et l'écart-type des kilométrages.",
-				"scaleHead": "<strong>En bref :</strong> <code>computeScale</code> transforme une liste de kilométrages en leur moyenne et leur écart-type. Les km vont de {{kmMin, number}} à {{kmMax, number}} : ils multiplient <code>θ1</code> alors que <code>θ0</code> est multiplié par 1, donc le coût est bien plus courbé selon <code>θ1</code> et aucun α ne convient aux deux. <theory>Pourquoi normaliser</theory>.",
-				"emptyGuard": "Un ensemble vide n'a pas de moyenne : c'est une erreur.",
-				"meanLine": "La moyenne est la somme divisée par le nombre : {{mean, number}} km ici.",
-				"variance": "La variance est la moyenne des carrés des écarts à la moyenne, divisée par <code>m</code> et non <code>m − 1</code> : c'est la variance de la population.",
-				"stdLine": "L'écart-type est la racine carrée de la variance : {{std, number}} km ici.",
-				"stdGuard": "Si tous les kilométrages sont égaux, l'écart-type vaut 0 et la division qui suit serait une division par zéro : une erreur claire est levée à la place.",
-				"scaleReturn": "Elle renvoie le couple <code>{ mean, std }</code>, fin de la fonction."
-			}
+			"inShort": "<strong>En bref :</strong> <code>computeScale</code> transforme une liste de kilométrages en leur moyenne et leur écart-type, les deux nombres qui les normalisent.",
+			"p1": "Les km vont de {{kmMin, number}} à {{kmMax, number}} : ils multiplient <code>θ1</code> alors que <code>θ0</code> est multiplié par 1, donc le coût est bien plus courbé selon <code>θ1</code> et aucun α ne convient aux deux. <theory>Pourquoi normaliser</theory>. Le seul import est le type <code>Scale</code> : la moyenne et l'écart-type des kilométrages.",
+			"p2": "Une liste vide n'a pas de moyenne : c'est une erreur. La moyenne est la somme divisée par le nombre, {{mean, number}} km ici. La variance est la moyenne des carrés des écarts à la moyenne, divisée par <code>m</code> et non <code>m − 1</code> : c'est la variance de la population. L'écart-type en est la racine carrée, {{std, number}} km ici.",
+			"p3": "Si tous les kilométrages sont égaux, l'écart-type vaut 0 et la division qui suit serait une division par zéro : une erreur claire est levée à la place. Sinon la fonction renvoie le couple <code>{ mean, std }</code>."
 		},
 		"normalizeSamples": {
 			"title": "Normaliser les échantillons",
-			"blocks": {
-				"normalizeHead": "<strong>En bref :</strong> <code>normalizeSamples</code> transforme chaque kilométrage en z-score et laisse les prix intacts.",
-				"normalizeBody": "Chaque kilométrage devient <code>(km − mean) / std</code> : ensuite les kilométrages ont une moyenne de 0 et un écart-type de 1. Le premier devient {{firstNormalizedKm, number}}. Seuls les <code>km</code> changent, le <code>price</code> reste tel quel."
-			}
+			"inShort": "<strong>En bref :</strong> <code>normalizeSamples</code> transforme chaque kilométrage en z-score et laisse les prix intacts.",
+			"p1": "Chaque kilométrage devient <code>(km − mean) / std</code> : ensuite les kilométrages ont une moyenne de 0 et un écart-type de 1. Le premier devient {{firstNormalizedKm, number}}. Seuls les <code>km</code> changent, le <code>price</code> reste tel quel."
 		},
 		"errors": {
 			"title": "L'erreur de chaque échantillon",
-			"blocks": {
-				"errorsHead": "<strong>En bref :</strong> <code>errors</code> donne l'erreur de chaque échantillon. Elle n'est pas exportée : c'est une aide interne.",
-				"errorsBody": "Pour chaque échantillon, le prix prédit moins le prix réel : c'est l'<theory>erreur</theory>, négative quand la droite est trop basse."
-			}
+			"inShort": "<strong>En bref :</strong> <code>errors</code> donne l'erreur de chaque échantillon : le prix prédit moins le prix réel.",
+			"p1": "Pour chaque échantillon, la fonction calcule <code>estimatePrice(thetas, km) − price</code> : c'est l'<theory>erreur</theory>, négative quand la droite est trop basse. <code>sumOfSquaredErrors</code> et <code>mae</code> s'appuient dessus."
 		},
 		"sumOfSquaredErrors": {
 			"title": "La somme des erreurs au carré",
-			"blocks": {
-				"sumHead": "<strong>En bref :</strong> <code>sumOfSquaredErrors</code> additionne les carrés de toutes les erreurs.",
-				"sumBody": "Chaque erreur est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation."
-			}
+			"inShort": "<strong>En bref :</strong> <code>sumOfSquaredErrors</code> additionne les carrés de toutes les erreurs.",
+			"p1": "Chaque erreur renvoyée par <code>errors</code> est élevée au carré avant la somme : le signe disparaît et une surestimation compte comme une sous-estimation. <code>cost</code>, <code>rmse</code> et <code>r2</code> partent tous de cette somme."
 		},
 		"mean": {
 			"title": "La moyenne",
-			"blocks": {
-				"imports": "Le fichier réutilise <code>estimatePrice</code> pour calculer la prédiction de chaque échantillon.",
-				"meanHead": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres.",
-				"meanBody": "La somme des valeurs divisée par leur nombre."
-			}
+			"inShort": "<strong>En bref :</strong> <code>mean</code> calcule la moyenne d'une liste de nombres.",
+			"p1": "Elle additionne les valeurs avec <code>reduce</code> et divise la somme par leur nombre."
 		},
 		"cost": {
 			"title": "Mesurer l'erreur",
-			"blocks": {
-				"costHead": "<strong>En bref :</strong> <code>cost</code> est le nombre que la descente minimise.",
-				"costBody": "La somme est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> simplifie la dérivée. Il vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <theory>la fonction coût</theory>."
-			}
+			"inShort": "<strong>En bref :</strong> <code>cost</code> est le nombre que la descente minimise.",
+			"p1": "La somme des erreurs au carré est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> annule le facteur 2 qu'apporte la dérivée d'un carré, c'est pourquoi <code>gradientStep</code> ne contient aucun 2. Le coût vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <theory>la fonction coût</theory>."
 		},
 		"denormalize": {
 			"title": "Revenir aux kilomètres",
-			"blocks": {
-				"head": "<strong>En bref :</strong> <code>denormalizeThetas</code> transforme les θ appris sur les kilométrages normalisés en θ pour les kilométrages réels. Le sujet impose ses formules sur le <code>mileage</code>, mais on s'entraîne sur le kilométrage normalisé : cette fonction réconcilie les deux.",
-				"returnOpen": "Le retour va montrer que la conversion est exacte, pas approchée.",
-				"theta0Formula": "prix = θ0n + θ1n · (x − moyenne) / σ\n     = (θ0n − θ1n · moyenne / σ) + (θ1n / σ) · x",
-				"theta0": "Une droite sur le kilométrage normalisé reste une droite sur le kilométrage réel : en développant, l'ordonnée à l'origine vaut <code>θ0n − θ1n · mean / std</code>, cette ligne de code. Ici θ0n = {{n0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, θ1n = {{n1, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, moyenne = {{mean, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} et σ = {{std, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} donnent θ0 = {{d0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}.",
-				"theta1": "La pente vaut <code>θ1n / std</code>, le coefficient de <code>x</code> dans le même développement : θ1 = {{d1, number(minimumFractionDigits: 6; maximumFractionDigits: 6)}}. Le prix est le même pour chaque kilométrage, sur un axe recentré et remis à l'échelle, donc chaque droite normalisée a une jumelle en km réels avec les mêmes erreurs et le même J. Et la correspondance va dans les deux sens (σ ≠ 0, garanti par l'erreur levée dans <code>computeScale</code>) : toute droite en km réels est aussi une droite sur les km normalisés (θ1n = θ1 · σ, θ0n = θ0 + θ1 · moyenne), aucune ne peut donc faire mieux. Le minimum de l'une est l'image du minimum de l'autre, et le point atteint par la descente a le même J dans les deux repères (<code>trainSteps</code> calcule le coût directement en km réels).",
-				"close": "<code>trainSteps</code> appelle cette fonction à chaque itération : les θ normalisés ne sortent jamais de <code>core/</code>, et <code>estimatePrice</code> s'utilise tel quel sur le kilométrage réel, comme le demande le sujet. Voir <theory>vérifier le résultat</theory>."
-			}
+			"inShort": "<strong>En bref :</strong> <code>denormalizeThetas</code> transforme les θ appris sur les kilométrages normalisés en θ pour les kilométrages réels.",
+			"p1": "Le sujet impose ses formules sur le <code>mileage</code>, mais on s'entraîne sur le kilométrage normalisé : cette fonction réconcilie les deux. La conversion est exacte, pas approchée : une droite sur le kilométrage normalisé reste une droite sur le kilométrage réel.",
+			"formula": "prix = θ0n + θ1n · (x − moyenne) / σ\n     = (θ0n − θ1n · moyenne / σ) + (θ1n / σ) · x",
+			"p2": "En développant, l'ordonnée à l'origine vaut <code>θ0n − θ1n · mean / std</code>, la première ligne renvoyée. Ici θ0n = {{n0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, θ1n = {{n1, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}, moyenne = {{mean, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} et σ = {{std, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} donnent θ0 = {{d0, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}.",
+			"p3": "La pente vaut <code>θ1n / std</code>, le coefficient de <code>x</code> dans le même développement : θ1 = {{d1, number(minimumFractionDigits: 6; maximumFractionDigits: 6)}}. Le prix est le même pour chaque kilométrage, sur un axe recentré et remis à l'échelle, donc chaque droite normalisée a une jumelle en km réels avec les mêmes erreurs et le même J.",
+			"p4": "La correspondance va aussi dans l'autre sens, car σ ≠ 0 (garanti par l'erreur levée dans <code>computeScale</code>) fait de cette transformation une bijection : toute droite en km réels est aussi une droite sur les km normalisés (θ1n = θ1 · σ, θ0n = θ0 + θ1 · moyenne), aucune ne peut donc faire mieux. Le minimum de l'une est l'image du minimum de l'autre, et le point atteint par la descente a le même J dans les deux repères (<code>trainSteps</code> calcule le coût directement en km réels).",
+			"p5": "<code>trainSteps</code> appelle cette fonction à chaque itération : les θ normalisés ne sortent jamais de <code>core/</code>, et <code>estimatePrice</code> s'utilise tel quel sur le kilométrage réel, comme le demande le sujet. Voir <theory>vérifier le résultat</theory>."
 		},
 		"rmse": {
 			"title": "L'erreur typique",
-			"blocks": {
-				"rmseHead": "<strong>En bref :</strong> <code>rmse</code> donne l'erreur typique de la droite, en euros.",
-				"rmseBody": "La racine de la moyenne des erreurs au carré. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
-			}
+			"inShort": "<strong>En bref :</strong> <code>rmse</code> donne l'erreur typique de la droite, en euros.",
+			"p1": "C'est la racine de la moyenne des erreurs au carré. Elle est dans la même unité que le prix, et le carré fait peser les grosses erreurs plus que les petites. Après l'entraînement, elle vaut {{rmse, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €."
 		},
 		"mae": {
 			"title": "L'erreur moyenne",
-			"blocks": {
-				"maeHead": "<strong>En bref :</strong> <code>mae</code> donne l'erreur moyenne de la droite, en euros.",
-				"maeBody": "La moyenne des erreurs en valeur absolue : chaque erreur compte pour sa taille, quel que soit son signe. Après l'entraînement, elle vaut {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. Elle n'est jamais au-dessus de <code>rmse</code>."
-			}
+			"inShort": "<strong>En bref :</strong> <code>mae</code> donne l'erreur moyenne de la droite, en euros.",
+			"p1": "C'est la moyenne des erreurs en valeur absolue : chaque erreur compte pour sa taille, quel que soit son signe. Après l'entraînement, elle vaut {{mae, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. Elle n'est jamais au-dessus de <code>rmse</code>."
 		},
 		"r2": {
 			"title": "La part de variance expliquée",
-			"blocks": {
-				"r2Head": "<strong>En bref :</strong> <code>r2</code> donne la part de la variance des prix que la droite explique.",
-				"r2Prices": "On prend les prix et leur moyenne. Le modèle le plus simple qui soit prédirait toujours cette moyenne, quel que soit le kilométrage : ici {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €.",
-				"r2Total": "La somme totale des carrés est l'erreur de ce modèle naïf : l'écart des prix à leur moyenne.",
-				"r2Residual": "La somme des carrés résiduels est l'erreur de notre droite, le même <code>sumOfSquaredErrors</code> que pour le coût.",
-				"r2Guard": "Si tous les prix sont égaux, le total vaut 0 et la division suivante serait impossible. La fonction renvoie alors 1 si la droite est parfaite (résiduel nul) et 0 sinon.",
-				"r2Return": "<code>1 − résiduel / total</code> : 1 veut dire une droite parfaite, 0 pas mieux que la moyenne, et une droite pire que la moyenne donne un <code>r2</code> négatif. Après l'entraînement, <code>r2</code> vaut {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. Voir <theory>vérifier le résultat</theory>. C'est la fin de <code>metrics.ts</code>."
-			}
+			"inShort": "<strong>En bref :</strong> <code>r2</code> donne la part de la variance des prix que la droite explique.",
+			"p1": "La fonction prend les prix et leur moyenne. Le modèle le plus simple qui soit prédirait toujours cette moyenne, quel que soit le kilométrage : ici {{meanPrice, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} €. La somme totale des carrés est l'erreur de ce modèle naïf : l'écart des prix à leur moyenne.",
+			"p2": "La somme des carrés résiduels est l'erreur de notre droite, le même <code>sumOfSquaredErrors</code> que pour le coût. Si tous les prix sont égaux, le total vaut 0 et la division suivante serait impossible : la fonction renvoie alors 1 si la droite est parfaite (résiduel nul) et 0 sinon.",
+			"p3": "Sinon elle renvoie <code>1 − résiduel / total</code> : 1 veut dire une droite parfaite, 0 pas mieux que la moyenne, et une droite pire que la moyenne donne un <code>r2</code> négatif. Après l'entraînement, <code>r2</code> vaut {{r2, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}}. Voir <theory>vérifier le résultat</theory>."
 		},
 		"gradientStep": {
 			"title": "Un pas de descente",
-			"blocks": {
-				"imports": "Le fichier réutilise <code>estimatePrice</code> pour calculer la prédiction de chaque échantillon, et importe les types <code>Sample</code> et <code>Thetas</code>.",
-				"head": "<strong>En bref :</strong> <code>gradientStep</code> prend le θ courant, les données (normalisées par l'entraînement) et α, et renvoie le nouveau θ. C'est un pas de descente, pas la boucle.",
-				"init": "<code>m</code> est le nombre d'échantillons. Les deux accumulateurs partent de 0 : ils contiendront la somme des erreurs et la somme des erreurs multipliées par le kilométrage.",
-				"loopHead": "Pour chaque échantillon, l'erreur est le prix prédit moins le prix réel : le même calcul que dans <code>cost</code>.",
-				"accumulate": "Les deux sommes s'accumulent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Le facteur <code>km</code> vient de la dérivée de l'intérieur de J par rapport à θ1 (elle vaut 1 pour θ0). La boucle se termine ici. Voir <theory>le calcul du gradient</theory>.",
-				"tmp0": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0. Voir <theory>la formule</theory>.",
-				"tmp1": "De même avec <code>Σ erreurs × km</code> pour <code>tmpTheta1</code>, le tmpθ1 du sujet. Ici <code>km</code> est le km normalisé, qui tient la place du <code>mileage</code> du sujet ; voir la section « Revenir aux km ».",
-				"returnOpen": "La fonction renvoie le nouveau θ. Le premier paramètre, θ0, est l'ancien θ0 moins <code>tmpTheta0</code>.",
-				"returnTheta1": "θ1 est l'ancien θ1 moins <code>tmpTheta1</code>.",
-				"close": "C'est la <strong>mise à jour simultanée</strong> : les deux sommes ont été calculées avec l'ancien θ, avant qu'aucun paramètre ne change. Un nouvel objet est renvoyé et le <code>thetas</code> reçu n'est jamais modifié."
-			}
+			"inShort": "<strong>En bref :</strong> <code>gradientStep</code> prend le θ courant, les données (normalisées par l'entraînement) et α, et renvoie le nouveau θ. C'est un pas de descente, pas la boucle.",
+			"p1": "Le fichier réutilise <code>estimatePrice</code> pour la prédiction de chaque échantillon. <code>m</code> est le nombre d'échantillons, et les deux accumulateurs partent de 0 : ils contiendront la somme des erreurs et la somme des erreurs multipliées par le kilométrage. Pour chaque échantillon, l'erreur est le prix prédit moins le prix réel, le même calcul que dans <code>errors</code>.",
+			"p2": "Les deux sommes s'accumulent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Le facteur <code>km</code> vient de la dérivée de l'intérieur de J par rapport à θ1 (elle vaut 1 pour θ0). Voir <theory>le calcul du gradient</theory>.",
+			"p3": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0. <code>tmpTheta1</code> est la même avec <code>Σ erreurs × km</code>, le tmpθ1 du sujet. Ici <code>km</code> est le km normalisé, qui tient la place du <code>mileage</code> du sujet ; voir la section « Revenir aux kilomètres ». Voir <theory>la formule</theory>.",
+			"p4": "La fonction renvoie le nouveau θ : chaque paramètre est son ancienne valeur moins son <code>tmp</code>. C'est la <strong>mise à jour simultanée</strong> : les deux sommes ont été calculées avec l'ancien θ, avant qu'aucun paramètre ne change. Un nouvel objet est renvoyé et le <code>thetas</code> reçu n'est jamais modifié."
 		},
 		"trainSteps": {
 			"title": "La boucle d'entraînement",
-			"blocks": {
-				"imports": "Le fichier assemble tout ce qui précède : <code>gradientStep</code>, <code>cost</code>, les fonctions d'échelle, <code>hasDiverged</code> (détaillée avec les garde-fous) et les types.",
-				"head": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur : après chaque itération, elle émet l'état, c'est-à-dire le numéro d'itération, θ en km et le coût.",
-				"options": "Elle lit le learning rate α et le nombre d'itérations dans les options.",
-				"emptyGuard": "Sans données, il n'y a rien à entraîner : c'est une erreur.",
-				"rateGuard": "α doit être un nombre fini, strictement positif. Écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison d'ordre (<, >, <=, >=) avec <code>NaN</code> est fausse.",
-				"iterGuard": "Le nombre d'itérations doit être un entier, au moins égal à 0.",
-				"normalize": "L'échelle est calculée une seule fois, et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <theory>normaliser le kilométrage</theory>.",
-				"init": "θ part de 0 et la boucle va de 0 à <code>iterations</code> inclus : l'itération 0 est l'état initial, avant tout pas, avec un coût de {{initialCost, number}}.",
-				"gradient": "Après l'état initial, chaque itération applique un pas de descente à θ sur les données normalisées.",
-				"denormalize": "À chaque itération, θ est reconverti en km bruts (voir l'étape « Revenir aux km »), pour que chaque état émis décrive une droite sur les données réelles.",
-				"cost": "Le coût est calculé sur les données brutes avec le θ brut : c'est le même nombre que <code>cost</code> donne pour la vraie droite, comparable quelle que soit l'échelle utilisée pour l'entraînement.",
-				"yieldStop": "<code>yield</code> remet l'état à l'appelant. Si l'entraînement a divergé (un θ ou le coût n'est plus fini), elle s'arrête : c'est à l'appelant de décider quoi faire.",
-				"close": "Fin de la boucle et de la fonction. La page et la CLI consomment ce même générateur."
-			}
+			"inShort": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur : après chaque itération, il émet l'état, c'est-à-dire le numéro d'itération, θ en km réels et le coût.",
+			"p1": "Le fichier assemble tout ce qui précède : <code>gradientStep</code>, <code>cost</code>, les fonctions d'échelle et <code>hasDiverged</code> (détaillée avec les garde-fous). La fonction lit α et le nombre d'itérations dans les options, puis les vérifie. Sans données, il n'y a rien à entraîner. α doit être un nombre fini, strictement positif : écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison d'ordre (<, >, <=, >=) est fausse. Le nombre d'itérations doit être un entier, au moins égal à 0.",
+			"p2": "L'échelle est calculée une seule fois et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <theory>normaliser le kilométrage</theory>. θ part de 0 et la boucle va de 0 à <code>iterations</code> inclus : l'itération 0 est l'état initial, avant tout pas, avec un coût de {{initialCost, number}}.",
+			"p3": "Après l'état initial, chaque itération applique un pas de descente à θ sur les données normalisées. θ est ensuite reconverti en km réels (voir la section « Revenir aux kilomètres »), pour que chaque état émis décrive une droite sur les données réelles. Le coût est calculé sur les données réelles avec le θ réel : c'est le même nombre que <code>cost</code> donne pour la vraie droite, comparable quelle que soit l'échelle utilisée pour l'entraînement.",
+			"p4": "<code>yield</code> remet l'état à l'appelant. Si l'entraînement a divergé (un θ ou le coût n'est plus fini), le générateur s'arrête : c'est à l'appelant de décider quoi faire. La page et la CLI consomment ce même générateur."
 		},
 		"defaults": {
 			"title": "Les réglages par défaut",
-			"blocks": {
-				"imports": "Le seul import est le type <code>TrainOptions</code>, les deux réglages de l'entraînement.",
-				"constant": "<code>DEFAULT_TRAIN</code> fixe α à {{learningRate, number}} et le nombre d'itérations à {{iterations, number}}. α est assez petit pour rester sous la limite de stabilité, voir les garde-fous. Le coût après cet entraînement vaut {{cost, number}}."
-			}
-		},
-		"hasDiverged": {
-			"title": "Détecter une divergence",
-			"blocks": {
-				"imports": "Elle réutilise <code>hasFiniteThetas</code>, décrite à l'étape suivante, et le type <code>TrainStep</code> : l'état émis à chaque itération.",
-				"head": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini.",
-				"body": "Un pas a divergé si un θ ou le coût n'est plus fini. Avec un learning rate trop grand (voir <theory>le learning rate</theory>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. <code>Number.isFinite</code> rejette les deux, il faut donc le tester. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
-			}
+			"p1": "Le seul import est le type <code>TrainOptions</code>, les deux réglages de l'entraînement. <code>DEFAULT_TRAIN</code> fixe α à {{learningRate, number}} et le nombre d'itérations à {{iterations, number}}. α est assez petit pour rester sous la limite de stabilité, voir les garde-fous. Le coût après cet entraînement vaut {{cost, number}}."
 		},
 		"hasFiniteThetas": {
 			"title": "Paramètres finis",
-			"blocks": {
-				"imports": "Le seul import est le type <code>Thetas</code>, les deux paramètres du modèle.",
-				"head": "<strong>En bref :</strong> <code>hasFiniteThetas</code> dit si les deux θ sont des nombres finis.",
-				"body": "<code>Number.isFinite</code> n'est vrai que pour un nombre qui n'est ni <code>NaN</code> ni <code>Infinity</code> ni <code>-Infinity</code>. θ0 et θ1 doivent tous deux le vérifier."
-			}
+			"inShort": "<strong>En bref :</strong> <code>hasFiniteThetas</code> dit si les deux θ sont des nombres finis.",
+			"p1": "Le seul import est le type <code>Thetas</code>. <code>Number.isFinite</code> n'est vrai que pour un nombre qui n'est ni <code>NaN</code> ni <code>Infinity</code> ni <code>-Infinity</code>, et θ0 et θ1 doivent tous deux le vérifier."
+		},
+		"hasDiverged": {
+			"title": "Détecter une divergence",
+			"inShort": "<strong>En bref :</strong> <code>hasDiverged</code> dit si un pas est parti à l'infini.",
+			"p1": "Elle réutilise <code>hasFiniteThetas</code> et le type <code>TrainStep</code>, l'état émis à chaque itération. Un pas a divergé si un θ ou le coût n'est plus fini. Avec un learning rate trop grand (voir <theory>le learning rate</theory>), les valeurs grandissent à chaque itération jusqu'à dépasser ce qu'un nombre peut contenir : JavaScript donne alors <code>Infinity</code> et ne lève aucune exception, et <code>Infinity − Infinity</code> donne <code>NaN</code>. <code>Number.isFinite</code> rejette les deux, il faut donc lui faire vérifier les deux θ et le coût. Pour α = {{divergentLearningRate, number}}, l'entraînement s'arrête à l'itération {{divergenceIteration, number}}."
 		},
 		"maxStableLearningRate": {
 			"title": "Le plus grand learning rate stable",
-			"blocks": {
-				"imports": "Elle réutilise <code>mean</code>, l'échelle et la normalisation vues plus haut, et le type <code>Sample</code>.",
-				"head": "<strong>En bref :</strong> <code>maxStableLearningRate</code> donne la limite du learning rate : le plus grand α qui ne diverge pas sur ces données. Seule cette limite est calculée à partir des données, sans entraînement ; le bon α en dessous reste choisi en essayant plusieurs valeurs.",
-				"kms": "Les kilométrages sont normalisés exactement comme à l'entraînement, et seuls les km sont gardés : les prix ne changent pas la courbure de <code>J</code> dans les θ normalisés.",
-				"meanKm": "Les dérivées secondes de <code>J</code>, moyennées sur les données, forment la matrice [[1, <code>meanKm</code>], [<code>meanKm</code>, <code>meanSquaredKm</code>]]. Voici la moyenne des km normalisés, son terme hors diagonale.",
-				"meanSquaredKm": "La moyenne des km normalisés au carré : le terme en bas à droite de la matrice, la dérivée seconde selon θ1. Le 1 en haut à gauche est celle selon θ0 : θ0 est multiplié par la constante 1, dont le carré a pour moyenne 1.",
-				"curvature": "La plus grande valeur propre de cette matrice est la courbure de <code>J</code> dans les θ normalisés, dans la direction où elle se courbe le plus : (1 + <code>meanSquaredKm</code> + √((1 − <code>meanSquaredKm</code>)² + 4 · <code>meanKm</code>²)) / 2. <code>Math.hypot(a, b)</code> calcule √(a² + b²).",
-				"return": "<code>2 / largestCurvature</code> : sur une fonction quadratique, la descente converge depuis n'importe quel point de départ si et seulement si α < 2 / courbure. Avec le z-score la moyenne vaut 0 et la moyenne des carrés vaut 1, donc la courbure est 1 et la limite vaut environ {{stableLearningRate, number}} : α = {{divergentLearningRate, number}} est au-dessus et diverge, α = {{learningRate, number}} est très en dessous."
-			}
+			"inShort": "<strong>En bref :</strong> <code>maxStableLearningRate</code> donne la limite du learning rate : le plus grand α qui ne diverge pas sur ces données. Seule cette limite est calculée à partir des données, sans entraînement ; le bon α en dessous reste choisi en essayant plusieurs valeurs.",
+			"p1": "Le fichier réutilise <code>mean</code>, l'échelle et la normalisation vues plus haut. Les kilométrages sont normalisés exactement comme à l'entraînement, et seuls les km sont gardés : les prix ne changent pas la courbure de <code>J</code> dans les θ normalisés.",
+			"p2": "Les dérivées secondes de <code>J</code>, moyennées sur les données, forment la matrice [[1, <code>meanKm</code>], [<code>meanKm</code>, <code>meanSquaredKm</code>]]. <code>meanKm</code> est la moyenne des km normalisés, son terme hors diagonale. <code>meanSquaredKm</code> est la moyenne des km normalisés au carré : le terme en bas à droite, la dérivée seconde selon θ1. Le 1 en haut à gauche est celle selon θ0 : θ0 est multiplié par la constante 1, dont le carré a pour moyenne 1.",
+			"p3": "La plus grande valeur propre de cette matrice est la courbure de <code>J</code> dans les θ normalisés, dans la direction où elle se courbe le plus : (1 + <code>meanSquaredKm</code> + √((1 − <code>meanSquaredKm</code>)² + 4 · <code>meanKm</code>²)) / 2. <code>Math.hypot(a, b)</code> calcule √(a² + b²).",
+			"p4": "La fonction renvoie <code>2 / largestCurvature</code> : sur une fonction quadratique, la descente converge depuis n'importe quel point de départ si et seulement si α < 2 / courbure. Avec le z-score la moyenne vaut 0 et la moyenne des carrés vaut 1, donc la courbure est 1 et la limite vaut environ {{stableLearningRate, number}} : α = {{divergentLearningRate, number}} est au-dessus et diverge, α = {{learningRate, number}} est très en dessous."
 		}
 	}
 }

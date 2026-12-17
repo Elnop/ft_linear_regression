@@ -33,7 +33,7 @@ ft_linear_regression/
 
 ### `core/` depends on nothing
 
-Each file of `core/` holds one exported function and is named after it; the files are grouped by domain in folders (`dataset/`, `model/`, `scaling/`, `training/`, `guards/`, `metrics/`). `core/` only contains pure functions: no Node API (`fs`, `process`, `readline`), no npm dependency. This is what allows it to be used both:
+Each function file of `core/` holds one exported function and is named after it (`types/CoreTypes.ts` holds the types and `configs/TrainingConfig.ts` one constant); the files are grouped by domain in folders (`dataset/`, `model/`, `scaling/`, `training/`, `guards/`, `metrics/`). `core/` only contains pure functions: no Node API (`fs`, `process`, `readline`), no npm dependency. This is what allows it to be used both:
 
 - in the CLI, under Node;
 - in the browser, via Vite.

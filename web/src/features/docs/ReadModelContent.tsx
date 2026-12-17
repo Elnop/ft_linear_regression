@@ -26,32 +26,23 @@ const DATASET_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.parseDataset.blocks.imports" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseDataset.fieldInShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.parseDataset.blocks.fieldHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseDataset.fieldBody" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.parseDataset.blocks.fieldGuard" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseDataset.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.parseDataset.blocks.fieldReturn" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseDataset.p1" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.parseDataset.blocks.head" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.parseDataset.blocks.headerGuard" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.parseDataset.blocks.loop" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.parseDataset.blocks.fields" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseDataset.p2" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.parseDataset.blocks.values"
+					i18nKey="code.parseDataset.p3"
 					ns="docs"
 					values={{
 						sampleCount: FIGURES.sampleCount,
@@ -60,9 +51,6 @@ const DATASET_CARD: CodeCard = {
 					}}
 					components={COMPONENTS}
 				/>
-			</p>
-			<p>
-				<Trans i18nKey="code.parseDataset.blocks.end" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -74,13 +62,10 @@ const MILEAGE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.parseMileage.blocks.head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseMileage.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.parseMileage.blocks.guard" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.parseMileage.blocks.end" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.parseMileage.p1" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -92,28 +77,13 @@ const TYPES_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.types.blocks.sample" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.types.p1" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.types.blocks.datasetSample" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.types.p2" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.types.blocks.thetas" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.types.blocks.trainOptions" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.types.blocks.trainStep" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.types.blocks.scale" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.types.blocks.metrics" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.types.blocks.costPoint" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.types.p3" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -125,14 +95,11 @@ const ESTIMATE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.estimatePrice.blocks.imports" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.estimatePrice.blocks.head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.estimatePrice.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.estimatePrice.blocks.body"
+					i18nKey="code.estimatePrice.p1"
 					ns="docs"
 					values={{ mileage: FIGURES.exampleMileage, price: FIGURES.examplePrice }}
 					components={MODEL_COMPONENTS}

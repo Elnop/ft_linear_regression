@@ -28,42 +28,19 @@ const GRADIENT_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.gradientStep.blocks.imports" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.gradientStep.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.gradientStep.blocks.head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.gradientStep.p1" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.gradientStep.blocks.init" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.gradientStep.p2" ns="docs" components={linkTo('descent-gradient')} />
 			</p>
 			<p>
-				<Trans i18nKey="code.gradientStep.blocks.loopHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.gradientStep.p3" ns="docs" components={linkTo('descent-formula')} />
 			</p>
 			<p>
-				<Trans
-					i18nKey="code.gradientStep.blocks.accumulate"
-					ns="docs"
-					components={linkTo('descent-gradient')}
-				/>
-			</p>
-			<p>
-				<Trans
-					i18nKey="code.gradientStep.blocks.tmp0"
-					ns="docs"
-					components={linkTo('descent-formula')}
-				/>
-			</p>
-			<p>
-				<Trans i18nKey="code.gradientStep.blocks.tmp1" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.gradientStep.blocks.returnOpen" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.gradientStep.blocks.returnTheta1" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.gradientStep.blocks.close" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.gradientStep.p4" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -75,52 +52,24 @@ const TRAIN_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.trainSteps.blocks.imports" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.trainSteps.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.trainSteps.blocks.head" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.options" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.emptyGuard" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.rateGuard" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.iterGuard" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.trainSteps.p1" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.trainSteps.blocks.normalize"
+					i18nKey="code.trainSteps.p2"
 					ns="docs"
+					values={{ initialCost: FIGURES.initialCost }}
 					components={linkTo('project-normalize')}
 				/>
 			</p>
 			<p>
-				<Trans
-					i18nKey="code.trainSteps.blocks.init"
-					ns="docs"
-					values={{ initialCost: FIGURES.initialCost }}
-					components={COMPONENTS}
-				/>
+				<Trans i18nKey="code.trainSteps.p3" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.trainSteps.blocks.gradient" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.denormalize" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.cost" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.yieldStop" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.trainSteps.blocks.close" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.trainSteps.p4" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -132,11 +81,8 @@ const DEFAULTS_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.defaults.blocks.imports" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
 				<Trans
-					i18nKey="code.defaults.blocks.constant"
+					i18nKey="code.defaults.p1"
 					ns="docs"
 					values={{
 						learningRate: FIGURES.learningRate,
@@ -156,13 +102,10 @@ const FINITE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.hasFiniteThetas.blocks.imports" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.hasFiniteThetas.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.hasFiniteThetas.blocks.head" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.hasFiniteThetas.blocks.body" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.hasFiniteThetas.p1" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -174,14 +117,11 @@ const DIVERGED_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.hasDiverged.blocks.imports" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.hasDiverged.blocks.head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.hasDiverged.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.hasDiverged.blocks.body"
+					i18nKey="code.hasDiverged.p1"
 					ns="docs"
 					values={{
 						divergentLearningRate: FIGURES.divergentLearningRate,
@@ -200,42 +140,20 @@ const STABLE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans
-					i18nKey="code.maxStableLearningRate.blocks.imports"
-					ns="docs"
-					components={COMPONENTS}
-				/>
+				<Trans i18nKey="code.maxStableLearningRate.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.maxStableLearningRate.blocks.head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.maxStableLearningRate.p1" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.maxStableLearningRate.blocks.kms" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.maxStableLearningRate.p2" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans
-					i18nKey="code.maxStableLearningRate.blocks.meanKm"
-					ns="docs"
-					components={COMPONENTS}
-				/>
+				<Trans i18nKey="code.maxStableLearningRate.p3" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.maxStableLearningRate.blocks.meanSquaredKm"
-					ns="docs"
-					components={COMPONENTS}
-				/>
-			</p>
-			<p>
-				<Trans
-					i18nKey="code.maxStableLearningRate.blocks.curvature"
-					ns="docs"
-					components={COMPONENTS}
-				/>
-			</p>
-			<p>
-				<Trans
-					i18nKey="code.maxStableLearningRate.blocks.return"
+					i18nKey="code.maxStableLearningRate.p4"
 					ns="docs"
 					values={{
 						stableLearningRate: FIGURES.stableLearningRate,

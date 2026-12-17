@@ -28,43 +28,26 @@ const COMPUTE_SCALE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.scale.blocks.imports" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.scale.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.scale.blocks.scaleHead"
+					i18nKey="code.scale.p1"
 					ns="docs"
 					values={{ kmMin: FIGURES.kmMin, kmMax: FIGURES.kmMax }}
 					components={linkTo('project-normalize')}
 				/>
 			</p>
 			<p>
-				<Trans i18nKey="code.scale.blocks.emptyGuard" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
 				<Trans
-					i18nKey="code.scale.blocks.meanLine"
+					i18nKey="code.scale.p2"
 					ns="docs"
-					values={{ mean: FIGURES.scale.mean }}
+					values={{ mean: FIGURES.scale.mean, std: FIGURES.scale.std }}
 					components={COMPONENTS}
 				/>
 			</p>
 			<p>
-				<Trans i18nKey="code.scale.blocks.variance" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans
-					i18nKey="code.scale.blocks.stdLine"
-					ns="docs"
-					values={{ std: FIGURES.scale.std }}
-					components={COMPONENTS}
-				/>
-			</p>
-			<p>
-				<Trans i18nKey="code.scale.blocks.stdGuard" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.scale.blocks.scaleReturn" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.scale.p3" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -76,15 +59,11 @@ const NORMALIZE_SAMPLES_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans
-					i18nKey="code.normalizeSamples.blocks.normalizeHead"
-					ns="docs"
-					components={COMPONENTS}
-				/>
+				<Trans i18nKey="code.normalizeSamples.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.normalizeSamples.blocks.normalizeBody"
+					i18nKey="code.normalizeSamples.p1"
 					ns="docs"
 					values={{ firstNormalizedKm: FIGURES.firstNormalizedKm }}
 					components={COMPONENTS}
@@ -100,14 +79,10 @@ const ERRORS_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.errors.blocks.errorsHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.errors.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans
-					i18nKey="code.errors.blocks.errorsBody"
-					ns="docs"
-					components={linkTo('regression-error')}
-				/>
+				<Trans i18nKey="code.errors.p1" ns="docs" components={linkTo('regression-error')} />
 			</p>
 		</>
 	),
@@ -119,10 +94,10 @@ const SUM_OF_SQUARED_ERRORS_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.sumOfSquaredErrors.blocks.sumHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.sumOfSquaredErrors.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.sumOfSquaredErrors.blocks.sumBody" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.sumOfSquaredErrors.p1" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -134,13 +109,10 @@ const MEAN_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.mean.blocks.imports" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.mean.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.mean.blocks.meanHead" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.mean.blocks.meanBody" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.mean.p1" ns="docs" components={COMPONENTS} />
 			</p>
 		</>
 	),
@@ -152,11 +124,11 @@ const COST_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.cost.blocks.costHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.cost.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.cost.blocks.costBody"
+					i18nKey="code.cost.p1"
 					ns="docs"
 					values={{ initialCost: FIGURES.initialCost, finalCost: FIGURES.descent.cost }}
 					components={linkTo('regression-cost')}

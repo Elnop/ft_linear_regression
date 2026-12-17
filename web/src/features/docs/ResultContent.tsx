@@ -25,17 +25,17 @@ const DENORMALIZE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.denormalize.blocks.head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.denormalize.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
-				<Trans i18nKey="code.denormalize.blocks.returnOpen" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.denormalize.p1" ns="docs" components={COMPONENTS} />
 			</p>
 			<Formula>
-				<Trans i18nKey="code.denormalize.blocks.theta0Formula" ns="docs" />
+				<Trans i18nKey="code.denormalize.formula" ns="docs" />
 			</Formula>
 			<p>
 				<Trans
-					i18nKey="code.denormalize.blocks.theta0"
+					i18nKey="code.denormalize.p2"
 					ns="docs"
 					values={{
 						n0: FIGURES.normalizedDescent.theta0,
@@ -49,14 +49,17 @@ const DENORMALIZE_CARD: CodeCard = {
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.denormalize.blocks.theta1"
+					i18nKey="code.denormalize.p3"
 					ns="docs"
 					values={{ d1: FIGURES.descent.theta1 }}
 					components={COMPONENTS}
 				/>
 			</p>
 			<p>
-				<Trans i18nKey="code.denormalize.blocks.close" ns="docs" components={VERIFY_COMPONENTS} />
+				<Trans i18nKey="code.denormalize.p4" ns="docs" components={COMPONENTS} />
+			</p>
+			<p>
+				<Trans i18nKey="code.denormalize.p5" ns="docs" components={VERIFY_COMPONENTS} />
 			</p>
 		</>
 	),
@@ -68,11 +71,11 @@ const RMSE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.rmse.blocks.rmseHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.rmse.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.rmse.blocks.rmseBody"
+					i18nKey="code.rmse.p1"
 					ns="docs"
 					values={{ rmse: FIGURES.rmse }}
 					components={COMPONENTS}
@@ -88,11 +91,11 @@ const MAE_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.mae.blocks.maeHead" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.mae.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.mae.blocks.maeBody"
+					i18nKey="code.mae.p1"
 					ns="docs"
 					values={{ mae: FIGURES.mae }}
 					components={COMPONENTS}
@@ -108,28 +111,22 @@ const R2_CARD: CodeCard = {
 	explanation: (
 		<>
 			<p>
-				<Trans i18nKey="code.r2.blocks.r2Head" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.r2.inShort" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.r2.blocks.r2Prices"
+					i18nKey="code.r2.p1"
 					ns="docs"
 					values={{ meanPrice: FIGURES.meanPrice }}
 					components={COMPONENTS}
 				/>
 			</p>
 			<p>
-				<Trans i18nKey="code.r2.blocks.r2Total" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.r2.blocks.r2Residual" ns="docs" components={COMPONENTS} />
-			</p>
-			<p>
-				<Trans i18nKey="code.r2.blocks.r2Guard" ns="docs" components={COMPONENTS} />
+				<Trans i18nKey="code.r2.p2" ns="docs" components={COMPONENTS} />
 			</p>
 			<p>
 				<Trans
-					i18nKey="code.r2.blocks.r2Return"
+					i18nKey="code.r2.p3"
 					ns="docs"
 					values={{ r2: FIGURES.r2 }}
 					components={VERIFY_COMPONENTS}
