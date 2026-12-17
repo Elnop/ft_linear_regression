@@ -273,6 +273,46 @@
 				"costHead": "<strong>In short:</strong> <code>cost</code> is the number that the descent minimizes.",
 				"costBody": "The sum is divided by <code>2m</code>, so the cost is J = MSE / 2, half the mean squared error. The <code>½</code> simplifies the derivative. It is {{initialCost, number}} at θ = 0 and {{finalCost, number}} after the training. See <link>the cost function</link>."
 			}
+		},
+		"gradientStep": {
+			"title": "One descent step",
+			"blocks": {
+				"imports": "The file reuses <code>estimatePrice</code> to compute the prediction of each sample, and imports the types <code>Sample</code> and <code>Thetas</code>.",
+				"head": "<strong>In short:</strong> <code>gradientStep</code> takes the current θ, the data (normalized by the training) and α, and returns the new θ. It is one descent step, not the loop.",
+				"init": "<code>m</code> is the number of samples. The two accumulators start at 0: they will hold the sum of the errors and the sum of the errors multiplied by the mileage.",
+				"loopHead": "For each sample, the error is the predicted price minus the real price: the same computation as in <code>cost</code>.",
+				"accumulate": "Both sums grow: <code>error</code> for θ0, and <code>error * km</code> for θ1. The factor <code>km</code> comes from the derivative of the inside of J with respect to θ1 (it is 1 for θ0). The loop ends here. See <link>computing the gradient</link>.",
+				"tmp0": "<code>tmpTheta0</code> is <code>α · (1/m) · Σ error</code>: the formula of the subject for tmpθ0. See <link>the formula</link>.",
+				"tmp1": "The same with <code>Σ error × km</code> for <code>tmpTheta1</code>, the tmpθ1 of the subject.",
+				"returnOpen": "The function returns the new θ. The first parameter, θ0, is the old θ0 minus <code>tmpTheta0</code>.",
+				"returnTheta1": "θ1 is the old θ1 minus <code>tmpTheta1</code>.",
+				"close": "This is the <strong>simultaneous update</strong>: both sums were computed with the old θ, before either parameter changed. A new object is returned and the <code>thetas</code> passed in is never modified."
+			}
+		},
+		"trainSteps": {
+			"title": "The training loop",
+			"blocks": {
+				"imports": "The file assembles everything seen so far: <code>gradientStep</code>, <code>cost</code>, the scaling functions, <code>hasDiverged</code> (detailed with the safeguards) and the types.",
+				"head": "<strong>In short:</strong> <code>trainSteps</code> is a generator: after each iteration it yields the state, that is θ in km and the cost.",
+				"options": "It reads the learning rate α and the number of iterations from the options.",
+				"emptyGuard": "Without data there is nothing to train on: it is an error.",
+				"rateGuard": "α must be a finite number, strictly positive. Writing <code>!(learningRate > 0)</code> also catches <code>NaN</code>, for which every comparison is false.",
+				"iterGuard": "The number of iterations must be an integer, at least 0.",
+				"normalize": "The scale is computed once, and the training runs on the normalized mileages, so that a single α suits both θ. See <link>normalizing the mileage</link>.",
+				"init": "θ starts at 0 and the loop runs from 0 to <code>iterations</code> included: iteration 0 is the initial state, before any step, with a cost of {{initialCost, number}}.",
+				"gradient": "After the initial state, each iteration applies one descent step to θ on the normalized data. The initial state skips it.",
+				"denormalize": "At each iteration, θ is converted back to raw km (see the step \"Back to kilometres\"), so that every yielded state describes a line on the real data.",
+				"cost": "The cost is computed on the raw data with the raw θ: it is the same number that <code>cost</code> gives for the real line, comparable whatever the scaling used for the training.",
+				"yieldStop": "<code>yield</code> hands the state to the caller. If the training diverged (a θ or the cost is no longer finite), the generator stops: the caller decides what to do.",
+				"close": "End of the loop and of the function. The page and the CLI consume this same generator."
+			}
+		},
+		"defaults": {
+			"title": "The default settings",
+			"blocks": {
+				"imports": "The only import is the <code>TrainOptions</code> type, the two settings of the training.",
+				"constant": "<code>DEFAULT_TRAIN</code> sets α to {{learningRate, number}} and the number of iterations to {{iterations, number}}. α is small enough to stay under the stability limit, see the safeguards. The cost after this training is {{cost, number}}."
+			}
 		}
 	}
 }

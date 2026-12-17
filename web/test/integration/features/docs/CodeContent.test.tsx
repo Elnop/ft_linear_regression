@@ -66,6 +66,9 @@ test('the code steps are listed in section order', () => {
 		'code-types',
 		'code-scale',
 		'code-cost',
+		'code-gradient',
+		'code-train',
+		'code-defaults',
 	]);
 });
 

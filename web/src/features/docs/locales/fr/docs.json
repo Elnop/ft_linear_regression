@@ -273,6 +273,46 @@
 				"costHead": "<strong>En bref :</strong> <code>cost</code> est le nombre que la descente minimise.",
 				"costBody": "La somme est divisée par <code>2m</code>, donc le coût vaut J = MSE / 2, la moitié de l'erreur quadratique moyenne. Le <code>½</code> simplifie la dérivée. Il vaut {{initialCost, number}} à θ = 0 et {{finalCost, number}} après l'entraînement. Voir <link>la fonction coût</link>."
 			}
+		},
+		"gradientStep": {
+			"title": "Un pas de descente",
+			"blocks": {
+				"imports": "Le fichier réutilise <code>estimatePrice</code> pour calculer la prédiction de chaque exemple, et importe les types <code>Sample</code> et <code>Thetas</code>.",
+				"head": "<strong>En bref :</strong> <code>gradientStep</code> prend le θ courant, les données (normalisées par l'entraînement) et α, et renvoie le nouveau θ. C'est un pas de descente, pas la boucle.",
+				"init": "<code>m</code> est le nombre d'exemples. Les deux accumulateurs partent de 0 : ils contiendront la somme des erreurs et la somme des erreurs multipliées par le kilométrage.",
+				"loopHead": "Pour chaque exemple, l'erreur est le prix prédit moins le prix réel : le même calcul que dans <code>cost</code>.",
+				"accumulate": "Les deux sommes grandissent : <code>error</code> pour θ0, et <code>error * km</code> pour θ1. Le facteur <code>km</code> vient de la dérivée de l'intérieur de J par rapport à θ1 (elle vaut 1 pour θ0). La boucle se termine ici. Voir <link>le calcul du gradient</link>.",
+				"tmp0": "<code>tmpTheta0</code> vaut <code>α · (1/m) · Σ erreurs</code> : la formule du sujet pour tmpθ0. Voir <link>la formule</link>.",
+				"tmp1": "Pareil avec <code>Σ erreurs × km</code> pour <code>tmpTheta1</code>, le tmpθ1 du sujet.",
+				"returnOpen": "La fonction renvoie le nouveau θ. Le premier paramètre, θ0, est l'ancien θ0 moins <code>tmpTheta0</code>.",
+				"returnTheta1": "θ1 est l'ancien θ1 moins <code>tmpTheta1</code>.",
+				"close": "C'est la <strong>mise à jour simultanée</strong> : les deux sommes ont été calculées avec l'ancien θ, avant qu'aucun paramètre ne change. Un nouvel objet est renvoyé et le <code>thetas</code> reçu n'est jamais modifié."
+			}
+		},
+		"trainSteps": {
+			"title": "La boucle d'entraînement",
+			"blocks": {
+				"imports": "Le fichier assemble tout ce qui précède : <code>gradientStep</code>, <code>cost</code>, les fonctions d'échelle, <code>hasDiverged</code> (détaillée avec les garde-fous) et les types.",
+				"head": "<strong>En bref :</strong> <code>trainSteps</code> est un générateur : après chaque itération il émet l'état, c'est-à-dire θ en km et le coût.",
+				"options": "Elle lit le taux d'apprentissage α et le nombre d'itérations dans les options.",
+				"emptyGuard": "Sans données, il n'y a rien à entraîner : c'est une erreur.",
+				"rateGuard": "α doit être un nombre fini, strictement positif. Écrire <code>!(learningRate > 0)</code> attrape aussi <code>NaN</code>, pour lequel toute comparaison est fausse.",
+				"iterGuard": "Le nombre d'itérations doit être un entier, au moins égal à 0.",
+				"normalize": "L'échelle est calculée une seule fois, et l'entraînement se fait sur les km normalisés, pour qu'un seul α convienne aux deux θ. Voir <link>normaliser le kilométrage</link>.",
+				"init": "θ part de 0 et la boucle va de 0 à <code>iterations</code> inclus : l'itération 0 est l'état initial, avant tout pas, avec un coût de {{initialCost, number}}.",
+				"gradient": "Après l'état initial, chaque itération applique un pas de descente à θ sur les données normalisées. L'état initial l'ignore.",
+				"denormalize": "À chaque itération, θ est reconverti en km bruts (voir l'étape « Revenir aux km »), pour que chaque état émis décrive une droite sur les données réelles.",
+				"cost": "Le coût est calculé sur les données brutes avec le θ brut : c'est le même nombre que <code>cost</code> donne pour la vraie droite, comparable quelle que soit l'échelle utilisée pour l'entraînement.",
+				"yieldStop": "<code>yield</code> remet l'état à l'appelant. Si l'entraînement a divergé (un θ ou le coût n'est plus fini), le générateur s'arrête : c'est à l'appelant de décider quoi faire.",
+				"close": "Fin de la boucle et de la fonction. La page et le CLI consomment ce même générateur."
+			}
+		},
+		"defaults": {
+			"title": "Les réglages par défaut",
+			"blocks": {
+				"imports": "Le seul import est le type <code>TrainOptions</code>, les deux réglages de l'entraînement.",
+				"constant": "<code>DEFAULT_TRAIN</code> fixe α à {{learningRate, number}} et le nombre d'itérations à {{iterations, number}}. α est assez petit pour rester sous la limite de stabilité, voir les garde-fous. Le coût après cet entraînement vaut {{cost, number}}."
+			}
 		}
 	}
 }

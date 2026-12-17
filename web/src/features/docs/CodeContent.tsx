@@ -3,6 +3,7 @@ import { CLI } from '@/features/docs/CliContent.ts';
 import { READ_MODEL } from '@/features/docs/ReadModelContent.tsx';
 import { SCALE_ERROR } from '@/features/docs/ScaleErrorContent.tsx';
 import { REPOSITORY } from '@/features/docs/SourcesContent.ts';
+import { TRAINING } from '@/features/docs/TrainingContent.tsx';
 import type { DocStep } from '@/features/docs/DocsTypes.ts';
 
 export const CODE: DocStep[] = [
@@ -55,4 +56,5 @@ export const CODE: DocStep[] = [
 	},
 	...READ_MODEL,
 	...SCALE_ERROR,
+	...TRAINING,
 ];
